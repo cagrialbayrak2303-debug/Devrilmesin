@@ -18,6 +18,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 ## Dosyalar
 - `js/veri.js` dünyalar, bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
 - `js/uc.js` dört dünyanın 3D sahnesi (three.js, `lib/`), `js/modeller.js` 3D modeller; yalnız çizer, kural içermez. Ekran sade kalır: yol kenarına küçük süs, çiçek konmaz, renkler yumuşaktır. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
+- `js/ses.js` müzik ve efekt çalar; `ses/` dosyalarını `araclar/muzik.py` üretir (özgün beste, hazır kayıt yok). Ses değişince `ses.js` içindeki `?v=` de artar
 - `test/oyun.test.js` bütün bölümleri tarayıcısız oynatıp denetler
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript.
 

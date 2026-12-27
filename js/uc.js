@@ -1,7 +1,7 @@
 /* 3D sahne (three.js). Kuralları bilmez: oyun.js'in g durumunu okur ve çizer. Modeller modeller.js'te.
    Dengo hep z=0'da durur, dünya ona doğru akar. Cihaz açamazsa oyun 2D çizime döner. */
 import {RoomEnvironment} from '../lib/RoomEnvironment.js';
-import * as M3 from './modeller.js?v=10';
+import * as M3 from './modeller.js?v=11';
 const {T,PI,clamp,hash,cy,to,FR,KAT}=M3;
 /* Her yerin görünüşü. Ekran sade kalsın: yolun yanına yalnız iri ve az sayıda nesne konur.
    yan: [geometri üreten, yola en az uzaklık, ağırlık]; adim: iki nesne arası */
