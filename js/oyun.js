@@ -45,7 +45,8 @@ function build(i){
  const tk=it.filter(o=>o.k==='kasa').length;L.need=[.15,.36,.56].map(k=>Math.round(tk*k));
  const pr=[];if(L.sik)for(let z=-2;z<L.len+90;z+=3.7)for(const e of[-1,1])pr.push({z,x:e*(ROAD+2.35),k:L.props[Math.floor(r()*L.props.length)],q:1.15,c:Math.floor(r()*5),e});
  else for(let z=2;z<L.len+90;z+=4.5)for(const e of[-1,1])if(r()<.8)pr.push({z:z+r()*3,x:e*(ROAD+1.5+r()*r()*13),k:L.props[Math.floor(r()*L.props.length)],q:.8+r()*.5,c:Math.floor(r()*5),e});
- g={z:0,x:0,tx:0,vx:0,l:0,lv:0,dam:0,st:Array.from({length:(L.tur==='pasta'?0:2)+save.basla},(_,i)=>i%5),it,pr,bits:[],txt:[],t:0,sp:0,hurt:0,shake:0,over:0,pop:0,curve:0,drag:false,warn:0};
+ const uc=!!(self.UC&&L.tur==='cay');if(self.UC)UC.goster(uc);
+ g={uc,z:0,x:0,tx:0,vx:0,l:0,lv:0,dam:0,st:Array.from({length:(L.tur==='pasta'?0:2)+save.basla},(_,i)=>i%5),it,pr,bits:[],txt:[],t:0,sp:0,hurt:0,shake:0,over:0,pop:0,curve:0,drag:false,warn:0};
 }
 const curveAt=z=>L.curve*Math.sin(z*.021)*(z<40?z/40:1);
 
@@ -109,7 +110,8 @@ function finish(ok){
 const yildiz=s=>[1,2,3].map(k=>k<=s?'<b>★</b>':'★').join('');
 const ucret=k=>k==='arac'?(ARAC[save.arac+1]||{}).fiyat:FIYAT[save[k]];
 const alinir=()=>[...Object.keys(UP),'arac'].some(k=>ucret(k)<=save.money);
-function start(){build(li);mode='play';yuk=0;size();for(const i of['menu','end','title','dur'])$(i).hidden=true;$('hud').hidden=$('pause').hidden=false;$('need').textContent='★ '+L.need.join(' · ');$('birim').textContent=L.birim;$('bol').textContent=L.name+' '+L.no;$('para').textContent=save.money+' lira'}
+function start(){if(LV[li].tur==='cay'&&!self.UC&&self.UCyuk&&!start.bek){start.bek=1;$('play').textContent=$('next').textContent='Sahne hazırlanıyor…';Promise.race([self.UCyuk,new Promise(r=>setTimeout(r,9000))]).then(start);return}
+ start.bek=0;build(li);mode='play';yuk=0;size();for(const i of['menu','end','title','dur'])$(i).hidden=true;$('hud').hidden=$('pause').hidden=false;$('need').textContent='★ '+L.need.join(' · ');$('birim').textContent=L.birim;$('bol').textContent=L.name+' '+L.no;$('para').textContent=save.money+' lira'}
 function pause(){if(mode!=='play')return;mode='dur';px=null;$('dur').hidden=false;$('pause').hidden=true}
 function resume(){wake();mode='play';$('dur').hidden=true;$('pause').hidden=false}
 let tab='yol';
@@ -269,7 +271,8 @@ function cart(){if(L.tur==='cay'||L.tur==='pasta')return garson();if(L.tur==='mo
  if(Math.abs(g.l)>.6)for(let i=0;i<2;i++)ell('#bfeaff',(i?1:-1)*s*(.42+.05*Math.sin(g.t*20)),-s*1.42,s*.05,s*.09);
  c.restore();
 }
-function draw(){
+/* 2D çizim: 3D'ye geçmemiş dünyalar ve 3D açamayan cihazlar */
+function cizim2(){
  c.save();if(g.shake&&!calm)c.translate((Math.random()-.5)*16*g.shake,(Math.random()-.5)*12*g.shake);
  scenery();road();
  const list=[...g.pr.filter(o=>o.z>g.z-2&&o.z<g.z+92).map(o=>({o,p:1})),...g.it.filter(o=>!o.dead&&o.z>g.z-4&&o.z<g.z+88&&mode!=='menu').map(o=>({o}))];
@@ -281,6 +284,9 @@ function draw(){
  if(mode==='play'&&(g.st.length>2||!kule()))for(const o of g.it){const z=o.z-g.z;if(o.dead||o.k==='kasa'||z<.6||z>22)continue;const[x,y,s]=P(o.x,z),kx=W/2+(g.x-cam())*s0;if(Math.abs(x-kx)>s0*.62+s*.9||y<yukUst())continue;c.save();c.translate(x,y);c.globalAlpha=.72;thing[o.k](s,o);c.globalAlpha=1;ell('#d8342b',0,-s*.6,s0*.24);rr('#fff',-s0*.035,-s*.6-s0*.15,s0*.07,s0*.17,2);ell('#fff',0,-s*.6+s0*.1,s0*.045);c.restore()}
  for(const b of g.bits){c.globalAlpha=clamp((1.6-b.t)*3,0,1);if(L.tur==='kasa')box(b.x,b.y+10,s0*1.3,s0*.56,b.f,b.a);else{c.save();c.translate(b.x,b.y);c.rotate(b.a);b.pasta?katCiz(s0,b.f%4):yuk1(s0,b.f);c.restore()}}c.globalAlpha=1;
  c.restore();
+}
+function draw(){
+ if(g.uc){c.clearRect(0,0,W,H);UC.ciz(g,L,{mode,W,H,B,calm})}else cizim2()
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
  for(const t of g.txt){c.globalAlpha=clamp((1-t.t)*3,0,1);c.font=`800 ${U*.11}px "Baloo 2",sans-serif`;c.lineWidth=9;c.strokeStyle='#3a1d10';c.strokeText(t.s,W/2,H*.21-t.t*20);c.fillStyle=t.col;c.fillText(t.s,W/2,H*.21-t.t*20)}c.globalAlpha=1;
  if(mode==='play'){
@@ -296,5 +302,5 @@ function frame(t){
  requestAnimationFrame(frame);
 }
 li=Math.max(0,save.stars.indexOf(0));menu();requestAnimationFrame(frame);
-self.oyun={get g(){return g},get mode(){return mode},get L(){return L},get gorunum(){return{ust:yukUst(),yol:tavan(),kasa:boxH()}},step,save,git(i){li=i;start()}};
+self.oyun={get g(){return g},get mode(){return mode},menu,get L(){return L},get gorunum(){return{ust:yukUst(),yol:tavan(),kasa:boxH()}},step,save,git(i){li=i;start()}};
 }

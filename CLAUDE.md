@@ -15,6 +15,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 
 ## Dosyalar
 - `js/veri.js` dünyalar, bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
+- `js/uc.js` Çarşı'nın 3D sahnesi (three.js, `lib/`); yalnız çizer, kural içermez. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
 - `test/oyun.test.js` bütün bölümleri tarayıcısız oynatıp denetler
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript.
 
