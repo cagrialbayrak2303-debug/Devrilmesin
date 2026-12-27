@@ -7,7 +7,7 @@
 <link rel="icon" href="simge/dengo-192.png">
 <link rel="apple-touch-icon" href="simge/dengo-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=9">
 </head><body>
 <div id="app">
 <canvas id="cv3" aria-hidden="true" hidden></canvas>
@@ -17,6 +17,7 @@
 <button id="pause" aria-label="Duraklat" hidden><svg viewBox="0 0 24 24" fill="#3a1d10"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
 <button id="mute" aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1d10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="#3a1d10"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 
+<button id="hali" aria-label="Uçan halıyı kullan" hidden><svg viewBox="0 0 48 48"><path d="M5 27q9-8 19-3t19-4l2 10q-9 8-20 3T7 37z" fill="#a3283a"/><path d="M10 29q7-5 14-1t15-3l1 4q-7 5-15 1t-14 3z" fill="#f2c14a"/><path d="M14 13h9M10 19h7M29 14h8" stroke="#1f94a6" stroke-width="3" stroke-linecap="round"/></svg><b id="hn">1</b></button>
 <h1 id="title" aria-label="Dengo, sakın devirme!"><span class="ad" aria-hidden="true"><i>D</i><i>e</i><i>n</i><i>g</i><i>o</i></span><span class="alt" aria-hidden="true">Sakın devirme!</span></h1>
 <section id="menu" class="panel">
 <p id="cash"><span id="toplam"></span><span id="money"></span></p>
@@ -24,13 +25,13 @@
 <div id="levels"></div>
 <div id="ups"></div>
 <button id="play" class="big">Başla</button>
-<p id="surum">Sürüm 8</p>
+<p id="surum">Sürüm 9</p>
 </section>
 
 <section id="end" class="panel" hidden><h2 id="eh"></h2><div id="stars"></div><p><span id="gain"></span><br><span id="em"></span><br><b id="var"></b></p><button id="next" class="big"></button><button id="shop" class="orta">Atölye</button><button id="back">Ana menü</button></section>
 <section id="dur" class="panel" hidden><h2>Mola</h2><button id="devam" class="big">Devam et</button><button id="bastan" class="orta">Baştan başla</button><button id="cik" class="orta">Ana menü</button></section>
 </div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script src="js/veri.js?v=8"></script>
-<script src="js/oyun.js?v=8"></script>
-<script>self.UCyuk=import("./js/uc.js?v=8").then(m=>{self.UC=m.kur(document.getElementById("cv3"));if(oyun.mode==="menu")oyun.menu()}).catch(e=>console.warn("3D açılamadı, 2D sürüyor",e))</script></body></html>
+<script src="js/veri.js?v=9"></script>
+<script src="js/oyun.js?v=9"></script>
+<script>self.UCyuk=import("./js/uc.js?v=9").then(m=>{self.UC=m.kur(document.getElementById("cv3"));if(oyun.mode==="menu")oyun.menu()}).catch(e=>console.warn("3D açılamadı, 2D sürüyor",e))</script></body></html>

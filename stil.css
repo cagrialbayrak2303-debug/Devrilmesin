@@ -54,3 +54,7 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #hud #alt{font-size:16px;margin-top:0}
 #hud{isolation:isolate}
 #hud::before{content:"";position:absolute;inset:0 -100vw -26px;z-index:-1;background:linear-gradient(#3a1d1099,#3a1d1000)}
+#hali{position:absolute;right:14px;bottom:15%;width:78px;height:78px;border-radius:50%;padding:10px;z-index:3;background:radial-gradient(circle,var(--paper) 61%,transparent 62%),conic-gradient(#25a5b5 calc(var(--k,0)*1turn),#3a1d1066 0);box-shadow:0 5px 0 #3a1d1055}
+#hali:active{transform:translateY(3px)}#hali svg{display:block;width:100%}
+#hali b{position:absolute;right:-4px;top:-4px;min-width:28px;height:28px;border-radius:14px;background:var(--red);color:#fff;font-size:18px;line-height:30px}
+#hali.bos{opacity:.55}#hali.bos b{background:#7d6a5c}

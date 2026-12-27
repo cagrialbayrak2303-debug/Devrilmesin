@@ -30,5 +30,8 @@ const UP={
  kasa:{name:'Sağlam tutuş',info:'Çarpınca daha az yük düşer'},
  miknatis:{name:'Mıknatıs',info:'Yükü uzaktan çeker'},
  basla:{name:'Hazır yük',info:'Yola fazladan yükle çık'},
+ ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'},
  tezgah:{name:'İyi pazarlık',info:'Her yük daha çok kazandırır'}};
 const ARAC=[{name:'El arabası',kat:1},{name:'Triportör',kat:1.5,fiyat:600},{name:'Kamyonet',kat:2,fiyat:1800}];
+/* Uçan halı: süre saniye, artış her seviyede eklenir, sans bölüm başına yolda çıkma olasılığı */
+const HALI={sure:3,artis:.4,fiyat:40,cok:9,sans:.45};

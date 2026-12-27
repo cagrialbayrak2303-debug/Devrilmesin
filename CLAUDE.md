@@ -13,6 +13,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - `DENEME` açıkken her dünyanın ilk bölümü açıktır; yayılırken kapat.
 - Para yalnız oyunda kazanılır, gerçek para yok. Kayıt anahtarı `devrilmesin1`, eski kayıtlar bozulmamalı.
 
+- Uçan halı: tuşla kısa süre uçulur, engele takılmaz. Yolda ara sıra çıkar, Atölye'de oyun parasıyla alınır (`HALI`, `js/veri.js`).
+
 ## Dosyalar
 - `js/veri.js` dünyalar, bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
 - `js/uc.js` Çarşı'nın 3D sahnesi (three.js, `lib/`); yalnız çizer, kural içermez. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
