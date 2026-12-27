@@ -7,24 +7,27 @@
 <link rel="icon" href="simge/192.png">
 <link rel="apple-touch-icon" href="simge/192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=3">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=4">
 </head><body>
 <div id="app">
 <canvas id="cv" aria-label="Oyun alanı"></canvas>
 
-<div id="hud" hidden><div id="bar"><i id="fill"></i></div><p><span><span id="n">0</span> kasa</span><span id="need"></span></p></div>
+<div id="hud" hidden><div id="bar"><i id="fill"></i></div><p><span><span id="n">0</span> kasa</span><span id="need"></span></p><p id="alt"><span id="bol"></span><span id="para"></span></p></div>
+<button id="pause" aria-label="Duraklat" hidden><svg viewBox="0 0 24 24" fill="#3a1d10"><rect x="5" y="4" width="5" height="16" rx="1.5"/><rect x="14" y="4" width="5" height="16" rx="1.5"/></svg></button>
 <button id="mute" aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1d10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="#3a1d10"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
 
 <h1 id="title">Devrilmesin!</h1>
 <section id="menu" class="panel">
+<p id="cash"><span id="toplam"></span><span id="money"></span></p>
+<div id="tabs"><button id="t-yol">Bölümler</button><button id="t-atolye">Atölye</button></div>
 <div id="levels"></div>
-<p id="cash"><span>El arabanı güçlendir</span><span id="money"></span></p>
 <div id="ups"></div>
 <button id="play" class="big">Başla</button>
-<p id="surum">Sürüm 3</p>
+<p id="surum">Sürüm 4</p>
 </section>
 
-<section id="end" class="panel" hidden><h2 id="eh"></h2><div id="stars"></div><p><span id="gain"></span><br><span id="em"></span></p><button id="next" class="big"></button><button id="back">Arabayı güçlendir</button></section>
+<section id="end" class="panel" hidden><h2 id="eh"></h2><div id="stars"></div><p><span id="gain"></span><br><span id="em"></span><br><b id="var"></b></p><button id="next" class="big"></button><button id="shop" class="orta">Atölye</button><button id="back">Ana menü</button></section>
+<section id="dur" class="panel" hidden><h2>Mola</h2><button id="devam" class="big">Devam et</button><button id="bastan" class="orta">Baştan başla</button><button id="cik" class="orta">Ana menü</button></section>
 </div>
-<script src="js/veri.js?v=3"></script>
-<script src="js/oyun.js?v=3"></script></body></html>
+<script src="js/veri.js?v=4"></script>
+<script src="js/oyun.js?v=4"></script></body></html>

@@ -7,6 +7,9 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Asıl duygu: "bir kasa daha alsam mı?" Yük büyüdükçe kazanç da devrilme tehlikesi de artar.
 - Bölüm bölüm ilerler; küçük başlar, adım adım güçlenir. Hiçbir tur boşa gitmez.
 
+- Kasalar yolu kapatmaz: kule belli yüksekliği aşmaz, arkasında kalan engel kırmızı ünlemle görünür.
+- 12 bölüm, 4 bölge; zorluk azar azar artar. Para yalnız oyunda kazanılır, gerçek para yok. Kayıt anahtarı `devrilmesin1`, eski kayıtlar bozulmamalı.
+
 ## Dosyalar
 - `js/veri.js` bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
 - `test/oyun.test.js` bütün bölümleri tarayıcısız oynatıp denetler
