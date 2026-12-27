@@ -39,6 +39,7 @@ const UP={
  basla:{name:'Hazır yük',info:'Yola fazladan yükle çık'},
  ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'},
  tezgah:{name:'İyi pazarlık',info:'Her yük daha çok kazandırır'}};
-const ARAC=[{name:'El arabası',kat:1},{name:'Triportör',kat:1.5,fiyat:900},{name:'Kamyonet',kat:2,fiyat:3500}];
+/* Araç dört oyunda da görünür ve çalışır. kat: kazanç çarpanı, yuk: durakta fazladan hazır yük, tampon: durak başına bedava çarpma */
+const ARAC=[{name:'El arabası',kat:1,yuk:0,tampon:0},{name:'Triportör',kat:1.5,yuk:2,tampon:0,fiyat:900,info:'4 oyunda da: 1,5 kat para, +2 hazır yük'},{name:'Kamyonet',kat:2,yuk:3,tampon:1,fiyat:3500,info:'4 oyunda da: 2 kat para, +3 hazır yük, her durakta 1 çarpma bedava'}];
 /* Uçan halı: süre saniye, artış her seviyede eklenir, sans durak başına yolda çıkma olasılığı */
 const HALI={sure:3,artis:.4,fiyat:40,cok:9,sans:.45};

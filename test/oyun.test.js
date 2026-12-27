@@ -12,7 +12,7 @@ let th=1;Math.random=()=>{th=(th*48271)%2147483647;return th/2147483647};
 const orta=a=>a.sort((x,y)=>x-y)[a.length>>1];
 for(let w=0;w<4;w++)for(const guc of[0,5]){const dk=[],sk=[],sr=[];
  for(let tur=0;tur<7;tur++){
-  th=1+tur*977+w*31;for(const u of['halat','kasa','miknatis','basla','tezgah'])o.save[u]=guc;o.save.rekor[w]=0;o.git(w);let i=0,kapali=0,hiz=0,cok=0,hedef=0,gec=-1;
+  th=1+tur*977+w*31;for(const u of['halat','kasa','miknatis','basla','tezgah'])o.save[u]=guc;o.save.arac=guc?2:0;o.save.rekor[w]=0;o.git(w);let i=0,kapali=0,hiz=0,cok=0,hedef=0,gec=-1;
   for(;o.mode==='play'&&i<120*600;i++){const g=o.g;
    if(i%30===0){const a=g.it.filter(e=>!e.dead&&e.k!=='hali'&&e.z>g.z+.3&&e.z<g.z+24);let en=1e9,bx=g.tx;
     for(let x=-2.4;x<=2.4;x+=.2){let c=Math.abs(x-g.x)*(1+g.st.length/6);for(const e of a){const d=Math.abs(e.x-x),y=1+(e.z-g.z)*.1;if(e.k==='kasa'){if(d<.85)c-=10/y}else if(d<1.45)c+=60/y}if(c<en){en=c;bx=x}}hedef=bx+(Math.random()+Math.random()-1)*.75;gec=i+24+Math.floor(Math.random()*20)}

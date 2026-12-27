@@ -10,6 +10,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Tur sonunda sandık açılır, para saçılır, sayaç ve para sesi birlikte döner.
 - Menüde ayarlar dişlisi, mola ekranında aynı düğmeler: ses, müzik, titreşim.
 - Akıcılık görüntüden önce gelir: koşarken model kurulmaz (`UC.hazirla` menüde kurar), uzak parçalar gölgeye girmez, zemin deseni hızla orantılı bulanır, gölge kapatılırken ışık sayısı değişmez. Ayarlar ekranı son turun kare hızını gösterir.
+- Koşarken zıplama yok: Dengo ve araç dümdüz akar. Adım evresi birikerek hesaplanır (zaman × hız yazılırsa titrer).
+- Atölye'deki araç dört oyunda da görünür ve işe yarar (`ARAC`, `acikAracG`).
 - iPhone tarayıcısı titreşime izin vermez; orada titreşim düğmesi gizlidir.
 - Müzik neşeli Batı tarzı oyun müziği: majör, ukulele, marimba, ıslık, alkış. Doğu makamı, darbuka, zil, klarnet süslemesi istenmiyor.
 
