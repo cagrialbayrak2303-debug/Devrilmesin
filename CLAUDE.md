@@ -15,6 +15,6 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 ## Yayın
 1. Yeni dalda çalış, bitince `main` dalının son halini al.
 2. `node test/oyun.test.js` sorunsuz bitmeli.
-3. JavaScript ya da stil değiştiyse `index.html` içindeki `?v=` sayısını artır.
+3. JavaScript ya da stil değiştiyse `index.html` içindeki `?v=` sayısını ve menüdeki "Sürüm" yazısını birlikte artır. Kullanıcıya linki sonuna `?s=<sürüm>` ekleyerek ver, yoksa telefon eski sayfayı gösterebilir.
 4. `main` dalına birleştir. `--force` kullanma; bozulursa `git revert`.
 5. Şifre, anahtar, kişisel bilgi koyma. Önbellek işçisi (service worker) ekleme.

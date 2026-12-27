@@ -36,3 +36,4 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #stars{font-size:60px;line-height:1.05;color:#e3c890}#stars b{color:var(--sun);-webkit-text-stroke:2px var(--ink)}
 #end p{margin:4px 0 14px}#gain{font-weight:800;font-size:30px;line-height:1.1;color:var(--red)}
 #back{background:none;padding:12px;margin-top:8px;width:100%;min-height:44px}
+#surum{margin:12px 0 -6px;text-align:center;font-size:14px;line-height:1}

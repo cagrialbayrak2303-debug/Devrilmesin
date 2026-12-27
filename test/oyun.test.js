@@ -15,4 +15,5 @@ for(let lv=0;lv<3;lv++)for(const halat of[0,3]){
  const n=o.g.st.length,sn=(i/120).toFixed(0);console.log(`${o.L.name}, halat ${halat}: ${n} kasa, ${sn} sn`);
  den(o.mode==='end','tur bitmedi');den(o.g.z>=o.L.len,'pazara varamadı');den(!kapali,'kasalar yolu kapatıyor');den(Number.isFinite(o.g.l+o.g.x),'sayı bozuldu');den(n>=o.L.need[0],o.L.name+' ilk yıldız alınamıyor');
 }
+const h=fs.readFileSync(path.join(k,'index.html'),'utf8'),sur=new Set([...h.matchAll(/\?v=(\d+)|Sürüm (\d+)/g)].map(m=>m[1]||m[2]));den(sur.size===1,'sürüm sayıları farklı');
 console.log(hata?hata+' sorun':'Sorun yok');process.exit(hata?1:0);

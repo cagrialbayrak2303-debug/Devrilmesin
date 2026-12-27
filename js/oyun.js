@@ -23,7 +23,7 @@ const sWin=()=>[523,659,784,1047].forEach((f,i)=>tone(f,.22,'triangle',.18,f,i*.
 let mode='menu',B=.8,W=0,H=0,U=0,hor=0,s0=0,camH=0;
 /* Yük büyüdükçe kamera yükselir (yuk: 0-1), yolun ilerisi kasaların üstünden görünür */
 let yuk=0;const GORUS=14;
-function bak(){const m=mode==='menu';B=m?clamp((H-318)/H,.34,.62):lerp(.8,.86,yuk);hor=H*(m?B*.5:lerp(.34,.2,yuk));camH=(H*B-hor)/s0}
+function bak(){const m=mode==='menu';B=m?clamp((H-344)/H,.34,.62):lerp(.8,.86,yuk);hor=H*(m?B*.5:lerp(.34,.2,yuk));camH=(H*B-hor)/s0}
 function size(){const d=Math.min(devicePixelRatio||1,2),r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);U=Math.min(W,H*.62);s0=U*.135;bak()}
 const ro=new ResizeObserver(size);ro.observe(cv);size();
 const rng=s=>()=>((s=Math.imul(s^s>>>15,2246822519)+0x9e3779b9|0),((s^s>>>13)>>>0)/4294967296);
