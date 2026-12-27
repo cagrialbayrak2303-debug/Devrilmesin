@@ -52,4 +52,5 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #surum{margin:12px 0 -6px;text-align:center;font-size:14px;line-height:1}
 #pause{position:absolute;right:64px;top:8px;width:44px;height:44px;border-radius:14px;background:var(--paper);padding:9px;z-index:3}
 #hud #alt{font-size:16px;margin-top:0}
+#hud{isolation:isolate}
 #hud::before{content:"";position:absolute;inset:0 -100vw -26px;z-index:-1;background:linear-gradient(#3a1d1099,#3a1d1000)}
