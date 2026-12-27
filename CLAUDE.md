@@ -1,8 +1,9 @@
-# Devrilmesin!: çalışma kuralları
+# Dengo: çalışma kuralları
 
 Yanıtlar Türkçe, kısa ve sade olsun.
 
 ## Oyunun değişmez istekleri
+- Oyunun ve kahramanın adı Dengo (dengeden). Dört dünyada aynı kahraman: kasket, turkuaz yelek, mavi pantolon. Şimdilik yalnız Türkçe. Depo adı ve yayın adresi eski adla kalır.
 - Tek parmakla oynanır, herkes birkaç saniyede anlar. Telefonda çalışmalı.
 - Asıl duygu: "bir kasa daha alsam mı?" Yük büyüdükçe kazanç da devrilme tehlikesi de artar.
 - Bölüm bölüm ilerler; küçük başlar, adım adım güçlenir. Hiçbir tur boşa gitmez.
