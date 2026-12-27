@@ -11,11 +11,11 @@ const GORUNUM={
  dugun:{props:['isikli','isikli','masali','gul'],gece:1,sky:['#3a2a66','#d9799a'],hill:['#54407c','#3f3266'],field:['#3f7a55','#38704d'],road:['#c2374b','#b52f43'],edge:'#f2cf76'}};
 /* engel: [hangi duraktan sonra çıkar (0'dan sayılır), engel]. yer: her durakta sıradaki görünüşe geçilir */
 const DUNYA=[
- {name:'Köy yolu',tur:'kasa',birim:'kasa',varis:'PAZAR',kayip:'Araba devrildi!',hiz:12,sallan:.5,viraj:.9,
+ {name:'Köy yolu',tur:'kasa',birim:'kasa',varis:'PAZAR',kayip:'Kasalar devrildi!',hiz:12,sallan:.5,viraj:.9,
   yer:['koy','tavuk','sahil','dag'],engel:[[0,'saman'],[1,'kaya'],[2,'tavuk'],[3,'cukur'],[4,'tavuk'],[5,'kaya']]},
  {name:'Çarşı',tur:'cay',birim:'çay',varis:'KAHVE',kayip:'Tepsi boşaldı!',hiz:12,sallan:.55,viraj:.45,
   yer:['carsi'],engel:[[0,'tabla'],[1,'yaya'],[2,'kedi'],[3,'yaya'],[4,'kedi'],[5,'yaya']]},
- {name:'Trafik',tur:'motor',birim:'paket',varis:'TESLİMAT',kayip:'Motor devrildi!',hiz:21,sallan:.55,viraj:.3,akis:.42,
+ {name:'Trafik',tur:'motor',birim:'paket',varis:'TESLİMAT',kayip:'Paketler devrildi!',hiz:21,sallan:.55,viraj:.3,akis:.42,
   yer:['sehir'],engel:[[0,'araba'],[1,'dolmus'],[2,'taksi'],[3,'taksi'],[4,'dolmus'],[5,'taksi']]},
  {name:'Düğün',tur:'pasta',birim:'altın',varis:'DÜĞÜN',kayip:'Pasta devrildi!',hiz:12,sallan:.46,sallanArt:.4,viraj:.35,
   yer:['dugun'],engel:[[0,'masa'],[1,'saksi'],[2,'dans'],[3,'kedi'],[4,'dans'],[5,'kedi']]}];
@@ -43,11 +43,18 @@ const firSure=(l,cek)=>(1+.13*l)*(.45+.55*cek);
 /* Hedef: her oyunun kendi seviyesi var, hedef durağa varınca seviye atlanır ve ödül gelir */
 const hedefDurak=s=>s+1,hedefOdul=s=>30+s*30;
 const UP={
+ turbo:{name:'Turbo',info:'Para topladıkça dolar, basınca uçarsın'},
  kasa:{name:'Sağlam tutuş',info:'Çarpınca daha az yük düşer'},
  miknatis:{name:'Mıknatıs',info:'Yükü ve parayı uzaktan çeker'},
  basla:{name:'Hazır yük',info:'Yola fazladan yükle çık'},
  ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'}};
-/* Araç dört oyunda da görünür ve çalışır. kat: kazanç çarpanı, yuk: durakta fazladan hazır yük, tampon: durak başına bedava çarpma */
-const ARAC=[{name:'El arabası',kat:1,yuk:0,tampon:0},{name:'Triportör',kat:1.5,yuk:2,tampon:0,fiyat:900,info:'4 oyunda da: 1,5 kat para, +2 hazır yük'},{name:'Kamyonet',kat:2,yuk:3,tampon:1,fiyat:3500,info:'4 oyunda da: 2 kat para, +3 hazır yük, her durakta 1 çarpma bedava'}];
+/* Ayağındaki dört oyunda da görünür ve çalışır. kat: kazanç çarpanı, yuk: durakta fazladan hazır yük, hak: durak başına bedava çarpma, uzun: fırlama ve turbo süresi çarpanı */
+const AYAK=[{name:'Eski ayakkabı',kat:1,yuk:0,hak:0,uzun:1},
+ {name:'Spor ayakkabı',kat:1.25,yuk:1,hak:0,uzun:1,fiyat:250,info:'1,25 kat para, +1 hazır yük'},
+ {name:'Paten',kat:1.5,yuk:2,hak:0,uzun:1.1,fiyat:800,info:'1,5 kat para, +2 hazır yük, turbo biraz uzun'},
+ {name:'Kaykay',kat:2,yuk:3,hak:1,uzun:1.15,fiyat:2000,info:'2 kat para, +3 hazır yük, her durakta 1 çarpma bedava'},
+ {name:'Tekerlekli kayak',kat:2.5,yuk:4,hak:1,uzun:1.3,fiyat:4500,info:'2,5 kat para, +4 hazır yük, 1 çarpma bedava, turbo uzun'}];
+/* Turbo: yoldaki paralar doldurur (dolum: para başına), dolunca düğmeyle ateşlenir */
+const TURBO={dolum:.04,sure:l=>1.1+.3*l};
 /* Uçan halı: süre saniye, artış her seviyede eklenir, sans durak başına yolda çıkma olasılığı */
 const HALI={sure:3,artis:.4,fiyat:40,cok:9,sans:.45};

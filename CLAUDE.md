@@ -11,17 +11,18 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Menüde ayarlar dişlisi, mola ekranında aynı düğmeler: ses, müzik, titreşim.
 - Akıcılık görüntüden önce gelir: koşarken model kurulmaz (`UC.hazirla` menüde kurar), uzak parçalar gölgeye girmez, zemin deseni hızla orantılı bulanır, gölge kapatılırken ışık sayısı değişmez. Ayarlar ekranı son turun kare hızını gösterir.
 - Oyunun mantığı kısa tur, sürekli gelişme: geri çek bırak kalkışı → koşu ve yolda para → sandık → Topla → ana ekranda üç kart (Kalkış, Denge, Kazanç; `ANA`) → yeniden. İlk yükseltmeler ucuz, her tur sonrası bir şey alınabilmeli. Her oyunun seviyesi ve hedef durağı var. Bilet, bekleme süresi, zorunlu reklam yok. Başka oyunun çizimi, adı ya da karakteri kopyalanmaz.
+- Sayfa hiçbir dokunuşla yakınlaşmaz (çift dokunuş, iki parmak).
 - Kamera sarsılmaz (çarpınca da), açısı yalnız yavaşça değişir.
 - Koşarken zıplama yok: Dengo ve araç dümdüz akar. Adım evresi birikerek hesaplanır (zaman × hız yazılırsa titrer).
-- Atölye'deki araç dört oyunda da görünür ve işe yarar (`ARAC`, `acikAracG`).
+- Araç yok, Dengo hep kendi ayağıyla gider (Köy'de el arabasını iter, Trafik'te paketleri sırtında taşır). Para Mağaza'da koşuyla ilgili şeylere harcanır: ayakkabı, paten, kaykay, tekerlekli kayak (`AYAK`), turbo (`TURBO`). Her alınan şey ekranda görünmeli ve hissedilmeli.
 - iPhone tarayıcısı titreşime izin vermez; orada titreşim düğmesi gizlidir.
 - Müzik neşeli Batı tarzı oyun müziği: majör, ukulele, marimba, ıslık, alkış. Doğu makamı, darbuka, zil, klarnet süslemesi istenmiyor.
 
 - Kasalar yolu kapatmaz: kule belli yüksekliği aşmaz, arkasında kalan engel kırmızı ünlemle görünür.
-- Dört oyun: Köy yolu (kasa), Çarşı (çay tepsisi), Trafik (motorla paket), Düğün (pasta, altın toplanır). Tek parmak ve denge kuralı hiç değişmez; yük ve yer değişir. Zorluk azar azar artar.
+- Dört oyun: Köy yolu (kasa), Çarşı (çay tepsisi), Trafik (sırtta paket), Düğün (pasta, altın toplanır). Tek parmak ve denge kuralı hiç değişmez; yük ve yer değişir. Zorluk azar azar artar.
 - Para yalnız oyunda kazanılır, gerçek para yok. Kayıt anahtarı `devrilmesin1`, eski kayıtlar bozulmamalı.
 
-- Uçan halı: tuşla kısa süre uçulur, engele takılmaz. Yolda ara sıra çıkar, Atölye'de oyun parasıyla alınır (`HALI`, `js/veri.js`).
+- Uçan halı: tuşla kısa süre uçulur, engele takılmaz. Yolda ara sıra çıkar, Mağaza'de oyun parasıyla alınır (`HALI`, `js/veri.js`).
 
 ## Dosyalar
 - `js/veri.js` dünyalar, zorluk eğrisi ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar

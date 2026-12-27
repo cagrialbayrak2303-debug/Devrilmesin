@@ -12,12 +12,12 @@ let th=1;Math.random=()=>{th=(th*48271)%2147483647;return th/2147483647};
 const orta=a=>a.sort((x,y)=>x-y)[a.length>>1];
 for(let w=0;w<4;w++)for(const guc of[0,5]){const dk=[],sk=[],sr=[],pr=[];
  for(let tur=0;tur<7;tur++){
-  th=1+tur*977+w*31;for(const u of['kasa','miknatis','basla'])o.save[u]=guc;for(const u of['halat','tezgah','kalkis'])o.save[u]=guc*4;o.save.arac=guc?2:0;o.save.rekor[w]=0;o.git(w);o.g.kal={cek:1,y:0};o.firlat();let i=0,kapali=0,hiz=0,cok=0,hedef=0,gec=-1;
+  th=1+tur*977+w*31;for(const u of['kasa','miknatis','basla'])o.save[u]=guc;for(const u of['halat','tezgah','kalkis'])o.save[u]=guc*4;o.save.ayak=guc?4:0;o.save.turbo=guc;o.save.rekor[w]=0;o.git(w);o.g.kal={cek:1,y:0};o.firlat();let i=0,kapali=0,hiz=0,cok=0,hedef=0,gec=-1;
   for(;o.mode==='play'&&i<120*600;i++){const g=o.g;
    if(i%30===0){const a=g.it.filter(e=>!e.dead&&e.k!=='hali'&&e.k!=='para'&&e.z>g.z+.3&&e.z<g.z+24);let en=1e9,bx=g.tx;
     for(let x=-2.4;x<=2.4;x+=.2){let c=Math.abs(x-g.x)*(1+g.st.length/6);for(const e of a){const d=Math.abs(e.x-x),y=1+(e.z-g.z)*.1;if(e.k==='kasa'){if(d<.85)c-=10/y}else if(d<1.45)c+=60/y}if(c<en){en=c;bx=x}}hedef=bx+(Math.random()+Math.random()-1)*.75;gec=i+24+Math.floor(Math.random()*20)}
    if(i===gec)g.tx=hedef;
-   o.step(1/120);hiz=Math.max(hiz,g.sp);cok=Math.max(cok,g.it.length);if(i%60===0){const v=o.gorunum;if(v.ust<v.yol-1)kapali++}}
+   if(i%60===0)o.turbo();o.step(1/120);hiz=Math.max(hiz,g.sp);cok=Math.max(cok,g.it.length);if(i%60===0){const v=o.gorunum;if(v.ust<v.yol-1)kapali++}}
   den(!kapali,'yük yolu kapatıyor');den(Number.isFinite(o.g.l+o.g.x+o.skor()),'sayı bozuldu');den(cok<200,'yol temizlenmiyor '+cok);den(o.save.rekor[w]===(o.mode==='end'?o.skor():0),'rekor yazılmadı');
   pr.push(o.g.para);dk.push(o.L.d);sk.push(o.skor());sr.push(Math.round(i/120))}
  console.log(`${o.L.name}, güç ${guc}: durak ${orta(dk)} (${dk[0]}-${dk.at(-1)}), skor ${orta(sk)}, para ${orta(pr)}, süre ${orta(sr)} sn (${sr[0]}-${sr.at(-1)})`);
