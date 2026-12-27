@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Devrilmesin!</title>
+<meta name="description" content="Yokuş aşağı kasa taşı, devirmeden pazara ulaştır. Tek parmakla oynanır.">
+<meta name="theme-color" content="#5cc3d6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="simge/192.png">
+<link rel="apple-touch-icon" href="simge/192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=1">
+</head><body>
+<div id="app">
+<canvas id="cv" aria-label="Oyun alanı"></canvas>
+
+<div id="hud" hidden><div id="bar"><i id="fill"></i></div><p><span><span id="n">0</span> kasa</span><span id="need"></span></p></div>
+<button id="mute" aria-label="Sesi aç veya kapat"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1d10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="#3a1d10"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+
+<h1 id="title">Devrilmesin!</h1>
+<section id="menu" class="panel">
+<div id="levels"></div>
+<p id="cash"><span>El arabanı güçlendir</span><span id="money"></span></p>
+<div id="ups"></div>
+<button id="play" class="big">Başla</button>
+</section>
+
+<section id="end" class="panel" hidden><h2 id="eh"></h2><div id="stars"></div><p><span id="gain"></span><br><span id="em"></span></p><button id="next" class="big"></button><button id="back">Arabayı güçlendir</button></section>
+</div>
+<script src="js/veri.js?v=1"></script>
+<script src="js/oyun.js?v=1"></script></body></html>

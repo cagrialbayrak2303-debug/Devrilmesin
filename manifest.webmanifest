@@ -1,0 +1,41 @@
+{
+ "name": "Devrilmesin!",
+ "short_name": "Devrilmesin",
+ "description": "Yokuş aşağı kasa taşı, devirme.",
+ "lang": "tr",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "portrait",
+ "background_color": "#5cc3d6",
+ "theme_color": "#5cc3d6",
+ "categories": [
+  "games"
+ ],
+ "icons": [
+  {
+   "src": "simge/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "simge/192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "maskable"
+  },
+  {
+   "src": "simge/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "simge/512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}
