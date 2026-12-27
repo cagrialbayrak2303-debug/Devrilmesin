@@ -7,7 +7,7 @@
 <link rel="icon" href="simge/dengo-192.png">
 <link rel="apple-touch-icon" href="simge/dengo-192.png">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=15">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap"><link rel="stylesheet" href="stil.css?v=16">
 </head><body>
 <div id="app">
 <canvas id="cv3" aria-hidden="true" hidden></canvas>
@@ -20,20 +20,21 @@
 <button id="hali" aria-label="Uçan halıyı kullan" hidden><svg viewBox="0 0 48 48"><path d="M5 27q9-8 19-3t19-4l2 10q-9 8-20 3T7 37z" fill="#a3283a"/><path d="M10 29q7-5 14-1t15-3l1 4q-7 5-15 1t-14 3z" fill="#f2c14a"/><path d="M14 13h9M10 19h7M29 14h8" stroke="#1f94a6" stroke-width="3" stroke-linecap="round"/></svg><b id="hn">1</b></button>
 <h1 id="title" aria-label="Dengo, sakın devirme!"><span class="ad" aria-hidden="true"><i>D</i><i>e</i><i>n</i><i>g</i><i>o</i></span><span class="alt" aria-hidden="true">Sakın devirme!</span></h1>
 <section id="menu" class="panel">
-<p id="cash"><span id="toplam"></span><span id="money"></span></p>
-<div id="tabs"><button id="t-yol">Oyunlar</button><button id="t-atolye">Atölye</button></div>
+<p id="cash"><span id="money"></span><button id="t-atolye">Atölye</button></p>
 <div id="levels"></div>
+<p id="sev"></p>
+<div id="kart"></div>
 <div id="ups"></div>
 <button id="play" class="big">Başla</button>
-<p class="surum">Sürüm 15</p>
+<p class="surum">Sürüm 16</p>
 </section>
 
-<section id="end" class="panel" hidden><h2 id="eh"></h2><p id="gain"><span id="gn">+0</span> lira</p><p><b id="skor"></b><br><span id="em"></span><br><span id="var"></span></p><button id="next" class="big">Bir daha</button><div class="iki"><button id="shop" class="orta">Atölye</button><button id="back" class="orta">Ana menü</button></div></section>
-<section id="ayar" class="panel" hidden><h2>Ayarlar</h2><div class="ayr"><button id="a-ses"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M3 3l18 18"/></svg>Ses</button><button id="a-muzik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="15" r="2.500" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg>Müzik</button><button id="a-titre"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2" fill="currentColor"/><path d="M4.500 8l-1.500 2 1.500 2-1.500 2 1.500 2M19.500 8l1.500 2-1.500 2 1.500 2-1.500 2"/><path class="x" d="M3 3l18 18"/></svg>Titreşim</button></div><button id="kapat" class="big">Tamam</button><p class="surum" id="hizb"></p><p class="surum">Sürüm 15</p></section>
+<section id="end" class="panel" hidden><h2 id="eh"></h2><p id="gain"><span id="gn">+0</span> lira</p><p><b id="skor"></b><br><span id="em"></span><br><span id="var"></span></p><button id="next" class="big">Topla</button><div class="iki"><button id="shop" class="orta">Atölye</button><button id="back" class="orta">Hemen bir daha</button></div></section>
+<section id="ayar" class="panel" hidden><h2>Ayarlar</h2><div class="ayr"><button id="a-ses"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M3 3l18 18"/></svg>Ses</button><button id="a-muzik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="15" r="2.500" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg>Müzik</button><button id="a-titre"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2" fill="currentColor"/><path d="M4.500 8l-1.500 2 1.500 2-1.500 2 1.500 2M19.500 8l1.500 2-1.500 2 1.500 2-1.500 2"/><path class="x" d="M3 3l18 18"/></svg>Titreşim</button></div><button id="kapat" class="big">Tamam</button><p class="surum" id="hizb"></p><p class="surum">Sürüm 16</p></section>
 <section id="dur" class="panel" hidden><h2>Mola</h2><div class="ayr"><button id="d-ses"><svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M3 3l18 18"/></svg>Ses</button><button id="d-muzik"><svg viewBox="0 0 24 24"><path d="M9 18V5l11-2v12"/><circle cx="6.500" cy="18" r="2.500" fill="currentColor"/><circle cx="17.500" cy="15" r="2.500" fill="currentColor"/><path class="x" d="M3 3l18 18"/></svg>Müzik</button><button id="d-titre"><svg viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="18" rx="2" fill="currentColor"/><path d="M4.500 8l-1.500 2 1.500 2-1.500 2 1.500 2M19.500 8l1.500 2-1.500 2 1.500 2-1.500 2"/><path class="x" d="M3 3l18 18"/></svg>Titreşim</button></div><button id="devam" class="big">Devam et</button><button id="bastan" class="orta">Baştan başla</button><button id="cik" class="orta">Ana menü</button></section>
 </div>
 <script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
-<script src="js/veri.js?v=15"></script>
-<script src="js/ses.js?v=15"></script>
-<script src="js/oyun.js?v=15"></script>
-<script>self.UCyuk=import("./js/uc.js?v=15").then(m=>{self.UC=m.kur(document.getElementById("cv3"));if(oyun.mode==="menu")oyun.menu()}).catch(e=>console.warn("3D açılamadı, 2D sürüyor",e))</script></body></html>
+<script src="js/veri.js?v=16"></script>
+<script src="js/ses.js?v=16"></script>
+<script src="js/oyun.js?v=16"></script>
+<script>self.UCyuk=import("./js/uc.js?v=16").then(m=>{self.UC=m.kur(document.getElementById("cv3"));if(oyun.mode==="menu")oyun.menu()}).catch(e=>console.warn("3D açılamadı, 2D sürüyor",e))</script></body></html>

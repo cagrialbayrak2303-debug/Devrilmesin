@@ -10,6 +10,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Tur sonunda sandık açılır, para saçılır, sayaç ve para sesi birlikte döner.
 - Menüde ayarlar dişlisi, mola ekranında aynı düğmeler: ses, müzik, titreşim.
 - Akıcılık görüntüden önce gelir: koşarken model kurulmaz (`UC.hazirla` menüde kurar), uzak parçalar gölgeye girmez, zemin deseni hızla orantılı bulanır, gölge kapatılırken ışık sayısı değişmez. Ayarlar ekranı son turun kare hızını gösterir.
+- Oyunun mantığı kısa tur, sürekli gelişme: geri çek bırak kalkışı → koşu ve yolda para → sandık → Topla → ana ekranda üç kart (Kalkış, Denge, Kazanç; `ANA`) → yeniden. İlk yükseltmeler ucuz, her tur sonrası bir şey alınabilmeli. Her oyunun seviyesi ve hedef durağı var. Bilet, bekleme süresi, zorunlu reklam yok. Başka oyunun çizimi, adı ya da karakteri kopyalanmaz.
+- Kamera sarsılmaz (çarpınca da), açısı yalnız yavaşça değişir.
 - Koşarken zıplama yok: Dengo ve araç dümdüz akar. Adım evresi birikerek hesaplanır (zaman × hız yazılırsa titrer).
 - Atölye'deki araç dört oyunda da görünür ve işe yarar (`ARAC`, `acikAracG`).
 - iPhone tarayıcısı titreşime izin vermez; orada titreşim düğmesi gizlidir.

@@ -32,13 +32,21 @@ const yerSec=L=>{const n=L.yer0.length;L.yer=L.yer0[L.d%n];L.vakit=Math.floor(L.
 const kosu=w=>{const d=DUNYA[w],L=zorluk(yerSec({akis:0,...d,w,d:0,yer0:d.yer,sallan0:d.sallan}),0);L.len=durakBoy(L);return L};
 /* Atölye: para teslim edilen yükten kazanılır, gerçek para yok. */
 const FIYAT=[60,140,300,600,1100];
+/* Ana ekrandaki üç kart: küçük adımlarla 20 seviye, ilk fiyat düşük, her tur sonrası bir şey alınabilsin */
+const ANA={
+ kalkis:{name:'Kalkış',info:'Daha uzağa fırla'},
+ halat:{name:'Denge',info:'Yük az sallansın'},
+ tezgah:{name:'Kazanç',info:'Daha çok para'}};
+const ANASON=20,anaFiyat=l=>l<ANASON?Math.round(25*1.25**l/5)*5:undefined;
+/* fırlama süresi (saniye): çekiş 0-1, bu sırada çarpma yok, önüne çıkan savrulur */
+const firSure=(l,cek)=>(1+.13*l)*(.45+.55*cek);
+/* Hedef: her oyunun kendi seviyesi var, hedef durağa varınca seviye atlanır ve ödül gelir */
+const hedefDurak=s=>s+1,hedefOdul=s=>30+s*30;
 const UP={
- halat:{name:'Denge',info:'Yükün daha az sallanır'},
  kasa:{name:'Sağlam tutuş',info:'Çarpınca daha az yük düşer'},
- miknatis:{name:'Mıknatıs',info:'Yükü uzaktan çeker'},
+ miknatis:{name:'Mıknatıs',info:'Yükü ve parayı uzaktan çeker'},
  basla:{name:'Hazır yük',info:'Yola fazladan yükle çık'},
- ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'},
- tezgah:{name:'İyi pazarlık',info:'Her yük daha çok kazandırır'}};
+ ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'}};
 /* Araç dört oyunda da görünür ve çalışır. kat: kazanç çarpanı, yuk: durakta fazladan hazır yük, tampon: durak başına bedava çarpma */
 const ARAC=[{name:'El arabası',kat:1,yuk:0,tampon:0},{name:'Triportör',kat:1.5,yuk:2,tampon:0,fiyat:900,info:'4 oyunda da: 1,5 kat para, +2 hazır yük'},{name:'Kamyonet',kat:2,yuk:3,tampon:1,fiyat:3500,info:'4 oyunda da: 2 kat para, +3 hazır yük, her durakta 1 çarpma bedava'}];
 /* Uçan halı: süre saniye, artış her seviyede eklenir, sans durak başına yolda çıkma olasılığı */
