@@ -1,6 +1,6 @@
 /* Yol kenarları ve zeminler. Her parça (chunk) yolun yanına yan yana dizilir: +z yola bakar, yol kenarı z=1.9.
    Kural: iri ve düzenli biçimler, az renk; küçük dağınık süs yok. */
-import {T,PI,hash,put,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=12';
+import {T,PI,hash,put,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=13';
 const P2=PI/2,bit=g=>pisir(g,true);
 /* --- ortak parçalar --- */
 function cati(g,w,d,h,x,y,z,c,c2){const a=Math.atan2(h,d/2),l=Math.hypot(h,d/2)+.3,n=Math.round(w/.42);for(const e of[-1,1]){const oy=y+h/2-.02,oz=z+e*(d/4+.05);put(g,box(w,.12,l),c,x,oy,oz,e*a);for(let i=0;i<=n;i++)put(g,cy(.1,.1,l,6),i%2?c:c2,x-w/2+i*w/n,oy+.07,oz,P2+e*a)}put(g,cy(.13,.13,w+.1,8),c2,x,y+h+.05,z,0,0,P2);const s=new T.Shape([new T.Vector2(-d/2,0),new T.Vector2(d/2,0),new T.Vector2(0,h)]);put(g,new T.ExtrudeGeometry(s,{depth:w-.3,bevelEnabled:false}),'#efdcb9',x-(w-.3)/2,y,z,0,P2)}
@@ -57,7 +57,7 @@ export function sehir(i){const g=yeni(),L=6,h=[7.4,8.8,6.6,9.4,7.9][i],c=['#d98f
  /* kaldırım ağacı ya da lamba */
  if(i%2){put(g,rb(.95,.5,.95,.08),'#b98f6b',0,.38,1.05);agac(g,0,1.05,.82)}else{put(g,cy(.14,.18,.5,8),'#46525b',0,.4,1.35);put(g,cy(.06,.08,3.9,8),'#46525b',0,2.1,1.35);put(g,rb(.1,.1,.9,.03),'#46525b',0,4,1.7);parla(put(g,k1,'#fff2c4',0,3.85,2.1,0,0,0,.2),1.5)}
  return bit(g)}
-export function ufukSehir(){const g=yeni();for(let i=0;i<26;i++){const h=9+hash(i)*15,x=-52+i*4.2;put(g,box(3.6,h,4),['#a9c0d2','#b7cbd9','#9cb5c9'][i%3],x,h/2-3,-68-(i%3)*3);if(i%3===0)put(g,box(1.4,2,1.4),'#b7cbd9',x,h-2,-68)}return pisir(g)}
+export function ufukSehir(){const g=yeni();for(let i=0;i<34;i++){const h=1.5+hash(i)*4+(i%6===2?2.5:0),w=2.6+hash(i+40)*1.6,x=-62+i*3.8,z=-66-(i%3)*3,r=['#a9c4d8','#b9cfde','#9dbad0'][i%3];put(g,box(w,h+30,4),r,x,h/2-19,z);put(g,box(w+.2,.25,4.2),'#d3e2ec',x,h-4,z);if(i%3===0)put(g,box(1.1,1.2,1.1),'#c9dbe6',x,h-3.3,z)}return pisir(g)}
 /* --- düğün --- (parça boyu 6) */
 function sandalye(g,x,z){put(g,rb(.56,.1,.56,.04),'#fffaf2',x,.55,z);put(g,rb(.56,.75,.09,.05),'#fffaf2',x,.98,z-.25);for(const a of[-1,1])for(const b of[-1,1])put(g,cy(.035,.035,.55,6),'#e9d6b0',x+a*.22,.27,z+b*.22);put(g,rb(.6,.2,.13,.05),'#f0a9b8',x,1,z-.25)}
 export function dugun(i){const g=yeni(),L=6;put(g,rb(L,.14,.4,.05),'#f7e3b4',0,.04,1.75);
@@ -79,7 +79,7 @@ export const toprakYol=(P)=>Y(c=>{tohum(21);const q=c.createLinearGradient(0,0,5
  for(let i=0;i<15;i++){const x=40+rnd()*432,y=24+rnd()*464,w=9+rnd()*13;c.fillStyle='#0000001c';c.beginPath();c.ellipse(x+2,y+4,w,w*.66,0,0,7);c.fill();c.fillStyle=P[3+i%3];c.beginPath();c.ellipse(x,y,w,w*.62,0,0,7);c.fill();c.fillStyle='#ffffff30';c.beginPath();c.ellipse(x-w*.2,y-w*.2,w*.5,w*.22,0,0,7);c.fill()}
  for(const e of[0,1])benek(c,70,P.slice(6),8,20,e?[492,520]:[-8,20])});
 export const tahta=()=>Y(c=>{tohum(33);const n=8,h=64;for(let i=0;i<n;i++){c.fillStyle=['#d8ab74','#cf9f68','#dfb580','#c99862','#d6a871'][i%5];c.fillRect(0,i*h,512,h);c.strokeStyle='#8a5f3828';c.lineWidth=2;for(let k=0;k<6;k++){const y=i*h+8+k*9+rnd()*4;c.beginPath();c.moveTo(0,y);c.bezierCurveTo(150,y+rnd()*10-5,350,y+rnd()*10-5,512,y);c.stroke()}c.fillStyle='#6e4828';c.fillRect(0,i*h,512,5);c.fillStyle='#ffffff30';c.fillRect(0,i*h+5,512,4);for(const x of[26,256,486]){c.fillStyle='#6e4828';c.beginPath();c.arc(x,i*h+34,4,0,7);c.fill()}const s=(i*197)%400+60;c.fillStyle='#6e4828';c.fillRect(s,i*h,4,h)}});
-export const asfalt=()=>Y(c=>{tohum(44);c.fillStyle='#5a6069';c.fillRect(0,0,512,512);c.globalAlpha=.3;benek(c,700,['#676d76','#4f555e','#727881'],1,3);c.globalAlpha=.035;benek(c,16,['#000','#fff'],40,90);c.globalAlpha=1;c.fillStyle='#fbf7ea';for(const x of[186,326]){c.beginPath();c.roundRect(x-8,90,16,250,6);c.fill()}c.fillStyle='#f3c64a';for(const x of[18,484]){c.fillRect(x,0,10,512)}});
+export const asfalt=()=>Y(c=>{tohum(44);c.fillStyle='#5a6069';c.fillRect(0,0,512,512);c.globalAlpha=.3;benek(c,700,['#676d76','#4f555e','#727881'],1,3);c.globalAlpha=1;c.fillStyle='#fbf7ea';for(const x of[186,326]){c.beginPath();c.roundRect(x-8,90,16,250,6);c.fill()}c.fillStyle='#f3c64a';for(const x of[18,484]){c.fillRect(x,0,10,512)}});
 export const hali=()=>Y(c=>{c.fillStyle='#8a3043';c.fillRect(0,0,512,512);c.fillStyle='#92384b';for(let y=0;y<4;y++)for(let x=0;x<3;x++){const X=146+x*110,Y0=64+y*128;c.beginPath();c.moveTo(X,Y0-46);c.quadraticCurveTo(X+10,Y0-10,X+38,Y0);c.quadraticCurveTo(X+10,Y0+10,X,Y0+46);c.quadraticCurveTo(X-10,Y0+10,X-38,Y0);c.quadraticCurveTo(X-10,Y0-10,X,Y0-46);c.fill()}
  for(const e of[0,1]){const q=(x,w,r)=>{c.fillStyle=r;c.fillRect(e?512-x-w:x,0,w,512)};q(0,16,'#f0cf84');q(16,40,'#6b2234');q(56,7,'#f0cf84');c.fillStyle='#f0cf84';for(let y=0;y<8;y++){const x=e?476:36;c.beginPath();c.moveTo(x,y*64+12);c.lineTo(x+13,y*64+32);c.lineTo(x,y*64+52);c.lineTo(x-13,y*64+32);c.fill()}}});
 /* otlak: beyaz zemin üstüne yumuşak lekeler, rengi malzeme verir */

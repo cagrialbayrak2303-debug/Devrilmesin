@@ -24,10 +24,6 @@ def tel(m,d,v=1,par=.5,son=.996,cift=True):
         a[P]-=g*.5*(1-fr);a[P+1]-=g*.5;a[P+2]-=g*.5*fr;o+=lfilter([1],a,x)
     tk=suz(rg.normal(0,1,int(.006*SR)),lo=1500)*.15;o[:len(tk)]+=tk
     k=int(d*SR);o[k:]*=np.exp(-np.arange(n-k)/SR*14);return o*v/ (np.abs(o).max()+1e-9)
-def klarnet(m,d,v=1,kay=True):
-    n=int((d+.08)*SR);t=np.arange(n)/SR;f=hz(m)*(1-(.035*np.exp(-t/.035)if kay else 0))*(1+.006*np.sin(2*np.pi*5.4*t)*np.clip((t-.12)/.2,0,1));ph=2*np.pi*np.cumsum(f)/SR
-    x=sum(a*np.sin(k*ph)for k,a in((1,1),(2,.12),(3,.55),(4,.1),(5,.32),(7,.18),(9,.09))if hz(m)*k<9000)+suz(rg.normal(0,.05,n),lo=1500,hi=5000)
-    e=np.clip(t/.025,0,1)*np.where(t>d-.02,np.exp(-(t-d+.02)/.03),1);return suz(x,hi=3800)*e*v*.42
 def sentez(m,d,v=1):
     n=int((d+.12)*SR);t=np.arange(n)/SR;f=hz(m);x=sum(((f*q*t)%1)*2-1 for q in(1,1.006,.995))/3;e=np.exp(-t*5.5)*np.clip(t/.004,0,1)
     a=suz(x,hi=2600);b=suz(x,hi=700);k=np.exp(-t*9);return(a*k+b*(1-k))*e*v
@@ -38,7 +34,19 @@ def bas(m,d,v=1,e=False):
 def dum(v=1):t=t_(.42);return(np.sin(2*np.pi*(78*t+9*(1-np.exp(-t*30))))*np.exp(-t*10)+suz(rg.normal(0,1,len(t)),hi=900)*np.exp(-t*70)*.35)*v
 def tek(v=1):t=t_(.16);return(suz(rg.normal(0,1,len(t)),lo=1800,hi=9000)*np.exp(-t*48)*.6+np.sin(2*np.pi*640*t)*np.exp(-t*45)*.5+np.sin(2*np.pi*1130*t)*np.exp(-t*60)*.3)*v
 def zil(v=1,u=.07):t=t_(u*4);return suz(rg.normal(0,1,len(t)),lo=6500)*np.exp(-t/u*1.4)*v*.5
-def parmakzil(v=1):t=t_(.5);return sum(np.sin(2*np.pi*f*t)for f in(2890,4310,5720,7440))*np.exp(-t*11)*v*.12
+def marimba(m,d=.6,v=1):
+    t=t_(.75);f=hz(m);o=np.sin(2*np.pi*f*t)*np.exp(-t*(5+f/260))+.32*np.sin(2*np.pi*f*3.98*t)*np.exp(-t*(17+f/90))+.1*np.sin(2*np.pi*f*9.6*t)*np.exp(-t*55)
+    tk=suz(rg.normal(0,1,int(.012*SR)),lo=400,hi=3500)*.22;o[:len(tk)]+=tk*np.linspace(1,0,len(tk));return o*np.clip(t/.0015,0,1)*np.clip((.75-t)/.05,0,1)*v*.8
+def celik(m,v=1):t=t_(1);f=hz(m);return(np.sin(2*np.pi*f*t)*np.exp(-t*4.5)+.35*np.sin(2*np.pi*f*2.76*t)*np.exp(-t*9)+.15*np.sin(2*np.pi*f*5.4*t)*np.exp(-t*20))*np.clip((1-t)/.1,0,1)*v*.6
+def islik(m,d,v=1):
+    n=int((d+.08)*SR);t=np.arange(n)/SR;f=hz(m)*(1-.03*np.exp(-t/.018))*(1+.007*np.sin(2*np.pi*5.6*t)*np.clip((t-.16)/.15,0,1));ph=2*np.pi*np.cumsum(f)/SR
+    x=np.sin(ph)+.09*np.sin(2*ph)+.03*np.sin(3*ph)+suz(rg.normal(0,.1,n),lo=hz(m)*.8,hi=min(hz(m)*2.4,9000));return x*np.clip(t/.03,0,1)*np.where(t>d-.03,np.exp(-(t-d+.03)/.03),1)*v*.55
+def pirinc(m,d,v=1):
+    """parlak nefesli grubu"""
+    n=int((d+.08)*SR);t=np.arange(n)/SR;f=hz(m);x=sum(((f*q*t)%1)*2-1 for q in(1,1.004,.996))/3;a=suz(x,hi=3400);b=suz(x,hi=1100);k=np.exp(-((t-.05)/.12)**2)
+    return(a*k+b*(1-k))*np.clip(t/.018,0,1)*np.where(t>d-.02,np.exp(-(t-d+.02)/.03),1)*v*.7
+def trampet(v=1):t=t_(.2);return(suz(rg.normal(0,1,len(t)),lo=1200,hi=8500)*np.exp(-t*26)*.6+np.sin(2*np.pi*205*t)*np.exp(-t*32)*.5)*v
+def sikirt(v=1):t=t_(.12);return suz(rg.normal(0,1,len(t)),lo=1400,hi=3600)*np.exp(-t*75)*v*.8+np.sin(2*np.pi*1750*t)*np.exp(-t*90)*v*.25
 def alkis(v=1):
     t=t_(.2);e=sum(np.where(t>=q,np.exp(-(t-q)*70),0)for q in(0,.011,.021));return suz(rg.normal(0,1,len(t)),lo=900,hi=4200)*e*v*.5
 def tekme(v=1):t=t_(.32);return np.tanh((np.sin(2*np.pi*(50*t+7.5*(1-np.exp(-t*38))))*np.exp(-t*8.5))*1.7)*v
@@ -63,75 +71,78 @@ def oku(sat):
             elif x!='.':o.append([i,1,midi(x)])
             i+=1
     return o,i
-KOY=("D5 - B4 C5 D5 - G5 -|F#5 E5 D5 C5 B4 - A4 -|G4 A4 B4 C5 D5 - E5 D5|C5 B4 A4 B4 G4 - - .|D5 - B4 C5 D5 - G5 -|F#5 E5 D5 E5 F#5 - G5 -|A5 G5 F#5 E5 D5 C5 B4 A4|G4 - B4 A4 G4 - - .|"
-"E5 - E5 D5 C5 - C5 B4|A4 B4 C5 D5 E5 - - .|D5 - D5 C5 B4 - B4 A4|G4 A4 B4 C5 D5 - - .|C5 E5 G5 E5 C5 - D5 E5|B4 D5 G5 D5 B4 - C5 D5|A4 C5 B4 A4 F#4 - A4 -|G4 - D5 - G4 - - .").split('|')
-KOYA="G D G G G D D G C Am G G C G D G".split()
-CARSI=("A4 - Bb4 A4 G4 F#4 G4 -|A4 - - Bb4 A4 G4 F#4 Eb4|F#4 - G4 F#4 Eb4 D4 Eb4 -|D4 - - . D4 F#4 G4 A4|A4 - Bb4 A4 G4 F#4 G4 -|D5 C5 Bb4 A4 Bb4 - A4 -|G4 A4 G4 F#4 Eb4 F#4 Eb4 D4|D4 - - - . . A4 C5|"
-"D5 - D5 Eb5 D5 C5 Bb4 -|C5 - C5 D5 C5 Bb4 A4 -|Bb4 - Bb4 C5 Bb4 A4 G4 -|A4 - - Bb4 A4 - - .|G4 Bb4 A4 G4 F#4 A4 G4 F#4|Eb4 G4 F#4 Eb4 D4 - F#4 A4|Bb4 A4 G4 F#4 G4 F#4 Eb4 F#4|D4 - D4 - D4 - - .").split('|')
-CARSIA="D D Cm D D Gm Cm D Gm Cm Gm D Gm D Cm D".split()
-TRAFIK=("E4 . E4 G4 . A4 . B4|D5 . B4 A4 . G4 A4 .|E4 . E4 G4 . A4 . B4|A4 G4 E4 . D4 . E4 .|E4 . E4 G4 . A4 . B4|E5 . D5 B4 . A4 B4 .|G4 . A4 B4 . D5 . B4|E4 - - . E5 - - .|"
-"C5 - - B4 C5 - E5 -|D5 - - B4 G4 - A4 -|B4 - - A4 B4 - D5 -|E5 - - - D5 B4 A4 G4|C5 - - B4 C5 - E5 -|D5 - - E5 D5 - B4 -|A4 . B4 A4 . G4 . F#4|E4 . E4 . E4 - - .").split('|')
-TRAFIKA="Em Em Em Em Em Em G Em C G Em Em C G D Em".split()
-DUGUN=("G4 - C5 - E5 - D5 C5 B4|C5 - D5 - E5 - C5 - .|F5 - E5 - D5 - C5 B4 A4|B4 - C5 - D5 - G4 - .|G4 - C5 - E5 - D5 C5 B4|E5 - F5 - G5 - E5 - .|A5 - G5 - F5 - E5 D5 B4|C5 - G4 - C5 - - - .|"
-"E5 - E5 - E5 - F5 E5 D5|D5 - D5 - D5 - E5 D5 C5|C5 - C5 - C5 - D5 C5 B4|A4 - B4 - C5 - D5 - .|A5 - A5 - G5 - F5 E5 F5|G5 - G5 - F5 - E5 D5 E5|F5 - D5 - B4 - G4 A4 B4|C5 - E5 - C5 - - - .").split('|')
-DUGUNA="C C F G C C G C C G Am F F C G C".split()
+# --- besteler: hepsi majör, dörtlük ölçü, neşeli. Süsleme, darbuka, makam yok.
+KOY=("E5 . G5 . A5 - G5 .|E5 . D5 . C5 - - .|A5 . A5 . C6 - A5 .|G5 - D5 - - - . .|E5 . G5 . A5 - G5 .|E5 . D5 . C5 - - .|F5 . A5 . G5 - D5 .|C5 - - - . . . .|"
+"A5 - - C6 A5 - F5 .|G5 - - E5 G5 - . .|A5 - - C6 A5 - F5 .|G5 - - - . . . .|F5 . F5 . A5 - F5 .|E5 . E5 . A5 - E5 .|D5 . F5 . D5 . B4 .|G5 - - - . . . .").split('|')
+KOYA="C Am F G C Am F,G C F C F C Dm Am F,G G".split()
+CARSI=("A4 . C5 . F5 . E5 D5|. C5 . D5 . . A4 .|Bb4 . D5 . G5 . F5 D5|. E5 . C5 . . . .|A4 . C5 . F5 . E5 D5|. C5 . D5 . . F5 .|G5 . F5 . D5 . E5 .|F5 - . C5 F5 . . .|"
+"D5 . F5 . Bb5 . A5 G5|. E5 . G5 . . E5 .|C5 . E5 . A5 . G5 E5|. F5 . D5 . . A4 .|Bb4 . D5 . G5 . F5 .|E5 . D5 . C5 . Bb4 .|A4 C5 F5 . C5 . F5 .|G5 . E5 . C5 . . .").split('|')
+CARSIA="F Dm Gm C F Dm Gm,C F Bb C Am Dm Gm C F C".split()
+TRAFIK=("F#5 . F#5 E5 . F#5 . A5|. E5 . C#5 . . E5 .|B4 . B4 C#5 . E5 . B4|. C#5 . A4 . . . .|F#5 . F#5 E5 . F#5 . A5|. E5 . C#5 . . E5 .|B5 . A5 G#5 . E5 . G#5|A5 - - . . . . .|"
+"A5 - - F#5 - - D5 -|B5 - - G#5 - - E5 -|G#5 - - E5 - - C#5 -|A5 - - - . F#5 G#5 A5|A5 - - F#5 - - D5 -|B5 - - G#5 - - E5 -|C#6 - B5 - A5 - E5 -|B5 - - - . . . .").split('|')
+TRAFIKA="D A E F#m D A E A D E C#m F#m D E A E".split()
+DUGUN=("D5 . B4 D5 G5 - - .|F#5 . D5 F#5 A5 - - .|G5 . E5 G5 B5 - A5 G5|E5 - - - . . . .|D5 . B4 D5 G5 - - .|F#5 . D5 F#5 A5 - - .|G5 . E5 . F#5 . A5 .|G5 - - - . . . .|"
+"E5 . E5 G5 - E5 - .|F#5 . F#5 A5 - F#5 - .|D5 . D5 F#5 - D5 - .|E5 . G5 . B5 - - .|C6 . A5 . E5 . C5 .|D5 . F#5 . A5 . C6 .|B5 - G5 - D5 - G5 -|A5 - - - . . . .").split('|')
+DUGUNA="G D Em C G D C,D G C D Bm Em Am D G D".split()
 def akor(a):r=midi(a[0]+(a[1]if len(a)>1 and a[1]in'#b'else'')+'3');k=a.endswith('m');return[r,r+(3 if k else 4),r+7]
+def aralik(A,alt):return sorted((m-alt)%12+alt for m in A)
 def parca(ad,ezgi,akorlar,sek,tur):
-    nota,_=oku(ezgi);bn=len(ezgi[0].split());bar=bn*sek;K=Kayit(2*16*bar)
+    nota,_=oku(ezgi);bar=8*sek;K=Kayit(2*16*bar);sal=.24*sek if tur in('koy','dugun')else 0   # salınımlı sekizlik
+    Z=lambda q:q*sek+(sal if q%2==1 else 0)
     for g in(0,1):
         T0=g*16*bar
         for i,d,m in nota:
-            t=T0+i*sek;D=d*sek;vur=1 if i%bn==0 else .86 if i%2==0 else .74
+            q=i%8;t=T0+(i-q)*sek+Z(q);D=d*sek;v=1 if q==0 else .9 if q%2==0 else .8;B=i>=64
             if tur=='koy':
-                K.koy(tel(m,D*.95,vur,.55),t,.34,-.15)
-                if D>sek*1.5:K.koy(tel(m+2,.05,.4,.6),t-.045,.16,-.15)
-                if g:K.koy(tel(m-12,D*.9,vur*.7,.35),t+.008,.22,.3);K.koy(klarnet(m,D*.9,.5),t,.15,.35)
+                K.koy(islik(m,D*.92,v),t,.34,-.08)
+                if B or g:K.koy(marimba(m-12,D,v),t,.2,.3)
+                if g:K.koy(celik(m+12,v*.5),t,.09,.4)
             elif tur=='carsi':
-                K.koy(tel(m,D*.95,vur,.3),t,.36,-.1);K.koy(tel(m-12,D*.9,vur*.6,.2),t+.006,.2,-.1)
-                if D>sek*2.5:
-                    for q in range(1,int(D/(sek/2))):K.koy(tel(m,sek*.45,.45,.35),t+q*sek/2,.2,-.1)
-                if g:K.koy(klarnet(m+12 if m<70 else m,D*.95,.6),t,.17,.35)
+                K.koy(marimba(m,D,v),t,.42,-.1);K.koy(marimba(m+12,D,v*.4),t,.12,-.1)
+                if B:K.koy(islik(m,max(D,sek*.9)*.9,v*.6),t,.16,.3)
+                if g:K.koy(tel(m,D*.9,v*.7,.6,.99),t,.16,.35)
             elif tur=='trafik':
-                K.koy(sentez(m,D*.9,vur),t,.34,-.12)
-                if g:K.koy(sentez(m+12,D*.8,vur*.6),t+sek*.02,.16,.3);K.koy(tel(m,D*.8,vur*.7,.8),t,.17,.3)
+                K.koy(sentez(m,max(D*.9,sek*.7),v),t,.36,-.1)
+                if B:K.koy(sentez(m-12,D*.9,v*.7),t,.16,.3)
+                if g:K.koy(celik(m+12,v*.6),t,.11,.35);K.koy(marimba(m,D,v*.7),t,.14,.2)
             else:
-                K.koy(klarnet(m,D*.93,vur*.95),t,.36,-.1)
-                if D>sek*1.5:K.koy(klarnet(m+2,.05,.5,False),t-.05,.18,-.1)
-                if g:K.koy(tel(m,D*.9,vur*.7,.6),t,.2,.35)
-        for b,a in enumerate(akorlar):
-            t=T0+b*bar;A=akor(a);r=A[0]-12 if A[0]-12>=36 else A[0]
-            dol=b%4==3
-            if tur=='dugun':
-                for q in(0,4):K.koy(bas(r,sek*1.8),t+q*sek,.42)
-                K.koy(bas(r+7,sek*1.5),t+6*sek,.34)
-                for q in(1,3,5,7,8):
-                    for m in A:K.koy(tel(m+12,sek*.5,.5,.5),t+q*sek,.07,.25)
-                for q,x in((0,dum(1)),(2,tek(.8)),(4,dum(.8)),(6,tek(1)),(7,tek(.6)),(8,tek(.75))):K.koy(x,t+q*sek,.36,.05)
-                for q in range(9):K.koy(zil(.5 if q%2 else .8,.035),t+q*sek,.1,-.35)
-                K.koy(alkis(),t+2*sek,.16,.2);K.koy(alkis(),t+6*sek,.2,-.2)
-                if g:K.koy(parmakzil(),t,.3,.4);K.koy(parmakzil(.7),t+4*sek,.25,.4)
+                K.koy(pirinc(m,max(D*.85,sek*.6),v),t,.27,-.12);K.koy(pirinc(m-12,max(D*.85,sek*.6),v*.6),t,.13,.15)
+                K.koy(celik(m+12,v*.6),t,.1,.35)
+                if g:K.koy(islik(m,D*.9,v*.6),t,.15,.25)
+        for b,al in enumerate(akorlar):
+            t=T0+b*bar;P=[akor(x)for x in al.split(',')];A_=lambda q:P[0 if q<4 or len(P)<2 else 1]
+            kok=lambda q:(lambda r:r-12 if r-12>=36 else r)(A_(q)[0])
+            if tur=='koy':
+                for q,v,y in((0,1,1),(2,.8,1),(3,.55,-1),(5,.55,-1),(6,.85,1),(7,.5,-1)):   # ukulele tarama
+                    U=aralik(A_(q),67);U=[*U,U[0]+12]
+                    for k,m in enumerate(U[::y]):K.koy(tel(m,sek*.9,v,.75,.986,False),t+Z(q)+k*.011,.1,.28,.001)
+                for q,x in((0,0),(3,0),(4,7),(6,0)):K.koy(bas(kok(q)+x,sek*1.4,.9),t+Z(q),.38)
+                K.koy(tekme(.7),t,.36,ins=0);K.koy(tekme(.55),t+Z(4),.34,ins=0)
+                for q in(2,6):K.koy(sikirt(),t+Z(q),.26,.12);(g or b>7)and K.koy(alkis(.8),t+Z(q),.24,-.15)
+            elif tur=='carsi':
+                for q in(0,3,6)if b%2==0 else(1,4,6):
+                    for k,m in enumerate(aralik(A_(q),60)):K.koy(tel(m,sek*1.1,.7,.45,.99),t+q*sek+k*.006,.12,.3,.001)
+                for q,x in((0,0),(3,7),(4,7),(7,0)):K.koy(bas(kok(q)+x,sek*1.1,.9),t+q*sek,.38)
+                for q in(0,4):K.koy(tekme(.6),t+q*sek,.32,ins=0)
+                for q in(0,3,6)if b%2==0 else(2,5):K.koy(sikirt(.8),t+q*sek,.2,-.25)
+                if g:
+                    for q in(2,6):K.koy(alkis(.6),t+q*sek,.18,.15)
+            elif tur=='trafik':
+                for q in(0,1.5,3,4,5.5,7):K.koy(bas(kok(q)+(12 if q in(3,7)else 0),sek*.9,.9,True),t+q*sek,.3)
+                for q in(1,3,5,7):
+                    for m in aralik(A_(q),64):K.koy(sentez(m,sek*.5,.6),t+q*sek,.09,.3)
+                for q in(0,2,4,6):K.koy(tekme(),t+q*sek,.4,ins=0)
+                for q in(2,6):K.koy(trampet(),t+q*sek,.24);K.koy(alkis(),t+q*sek,.22,.1)
             else:
-                e=tur=='trafik'
-                for q,m,v in(((0,r,1),(1.5,r,.6),(3,r,.8),(4,r,.9),(5.5,r+7,.6),(7,r+12,.6))if e else((0,r,1),(3,r+7,.6),(4,r,.9),(6,r+7,.7))):K.koy(bas(m,sek*1.3,v,e),t+q*sek,.34 if e else .44)
-                for q in(1,3,5,7)if tur!='carsi'else(2,6):
-                    for m in A:K.koy(sentez(m+12,sek*.5,.5)if e else tel(m+12,sek*.55,.5,.45),t+q*sek,.07,.28)
-                if e:
-                    for q in(0,2,4,6):K.koy(tekme(),t+q*sek,.4,ins=0)
-                    for q in(2,6):K.koy(alkis(),t+q*sek,.3)
-                    for q in range(8):K.koy(zil(.9 if q%2 else .5,.05 if q%2 else .025),t+q*sek,.16,.2)
-                    if g:
-                        for q in(1.5,3,5.5):K.koy(tek(.5),t+q*sek,.18,-.35)
-                elif tur=='carsi':
-                    for q,x in((0,dum(1)),(1,tek(.9)),(3,tek(1)),(4,dum(.9)),(6,tek(.95))):K.koy(x,t+q*sek,.38,.05)
-                    for q in(2,2.5,5,5.5,7,7.5)if g else(2.5,5.5,7):K.koy(tek(.35),t+q*sek,.24,.15)
-                    for q in(1,3,6)if g else(6,):K.koy(parmakzil(.8),t+q*sek,.3,.45)
-                else:
-                    for q,x in((0,dum(1)),(2,tek(.7)),(3,dum(.6)),(4,dum(.9)),(6,tek(.8))):K.koy(x,t+q*sek,.34)
-                    for q in range(8):K.koy(zil(.8 if q%2 else .45,.04),t+q*sek,.13,-.3)
-                    if g:
-                        for q in(2,6):K.koy(alkis(.8),t+q*sek,.18,.2)
-                if dol:
-                    for q in(6,6.5,7,7.5):K.koy(tek(.5+.12*(q-6)*2),t+q*sek,.24,.1)
+                for q in(1,3,5,7):
+                    for k,m in enumerate(aralik(A_(q),67)):K.koy(tel(m,sek*.6,.8,.75,.986,False),t+Z(q)+k*.008,.11,.3,.001)
+                for q,x in((0,0),(2,4 if not al.split(',')[0].endswith('m')else 3),(4,7),(6,9 if not al.split(',')[0].endswith('m')else 7))if len(P)<2 else((0,0),(2,7),(4,0),(6,7)):K.koy(bas(kok(q)+x,sek*1.6,.9),t+Z(q),.36)
+                for q in(0,4):K.koy(tekme(.9),t+Z(q),.38,ins=0)
+                for q in(2,6):K.koy(trampet(.8),t+Z(q),.2);K.koy(alkis(),t+Z(q),.3,.15);K.koy(alkis(.8),t+Z(q)+.012,.2,-.3)
+            for q in range(8):K.koy(zil(.9 if q%2 else .45,.045 if q%2 else .025),t+Z(q),.13,-.25)
+            if b%8==7:
+                for q in(5,6,7,7.5):K.koy(trampet(.45+.12*(q-5)),t+q*sek,.2,.1)
+            if b in(0,8):K.koy(suz(rg.normal(0,1,SR),lo=4500)*np.exp(-t_(1)*4.5),t,.09,.2)
     x=K.dongu();on=int(.25*SR);y=np.concatenate([x[:,-on:],x,x[:,:int(.6*SR)]],1);yaz(ad,y,96);return round(x.shape[1]/SR,5)
 def yaz(ad,y,kb):
     y=np.clip(np.atleast_2d(y),-1,1);d=(y.T*32767).astype('<i2').tobytes()
@@ -181,8 +192,10 @@ def efektler():
     'hali':kat(*[(i*.055,can(f,.5,.4))for i,f in enumerate((587,740,880,1175,1480))]),
     'uc':kat((0,esinti(.9,300,2600,5)),*[(i*.05,can(f,.45,.25))for i,f in enumerate((440,554,659,880,1109))]),
     'in':kat((0,esinti(.5,1800,260,4)),(.33,dum(.7))),
-    'zafer':kat(*[(q,tel(midi(n),d,1,.6))for q,n,d in((0,'D5',.12),(.13,'G5',.12),(.26,'B5',.12),(.39,'D6',.7),(.39,'B5',.7),(.39,'G5',.7))],(0,dum(.8)),(.13,tek(.7)),(.26,tek(.8)),(.39,dum(1)),(.39,parmakzil(2)),(.39,alkis(.8)),(.55,alkis(.6)),(.7,alkis(.6))),
-    'kayip':kat(*[(q,klarnet(midi(n),d,1))for q,n,d in((0,'E5',.2),(.24,'Eb5',.2),(.48,'D5',.2),(.72,'C#5',.65))]),
+    'zafer':kat(*[(i*.085,marimba(midi(n),.5,1)+0)for i,n in enumerate(('C5','E5','G5','C6'))],*[(.255,celik(midi(n),.8))for n in('E6','G6','C7')],(.255,alkis(.7)),(.42,alkis(.5))),
+    'kayip':kat(*[(q,marimba(midi(n),.6,1))for q,n in((0,'G4'),(.17,'E4'),(.34,'D4'),(.55,'C4'))],(.55,marimba(midi('C3'),.6,.9))),
+    'paralar':kat(*[(q,can(rg.uniform(2300,3900),rg.uniform(.09,.2),rg.uniform(.4,.9),(1,1.51,2.42)))for q in np.cumsum(np.concatenate([np.linspace(.07,.032,14),np.full(28,.032),np.linspace(.034,.12,8)]))],(1.95,can(2637,.6,.9,(1,2.01,3.02)))),
+    'sandik':kat((0,dum(1)),(0,tahta(150,1)),(.06,tahta(230,.6)),(.12,kay(180,420,.22,.25)),(.3,can(1568,.5,.3))),
     'yildiz':kat((0,can(1318,.5,.6)),(.05,can(1976,.6,.5))),
     'al':kat((0,can(2093,.12,.5,(1,2.01))),(.07,can(2637,.14,.5,(1,2.01))),(.14,can(3136,.5,.6,(1,2.01))),(.02,tahta(420,.5))),
     'tik':tahta(700,.7)}
@@ -192,5 +205,5 @@ def efektler():
     yaz('efekt',s,96);return h
 if __name__=='__main__':
     os.makedirs(KOK,exist_ok=True)
-    U={'koy':parca('koy',KOY,KOYA,60/116/2,'koy'),'carsi':parca('carsi',CARSI,CARSIA,60/122/2,'carsi'),'sehir':parca('sehir',TRAFIK,TRAFIKA,60/132/2,'trafik'),'dugun':parca('dugun',DUGUN,DUGUNA,.205,'dugun')}
+    U={'koy':parca('koy',KOY,KOYA,60/112/2,'koy'),'carsi':parca('carsi',CARSI,CARSIA,60/118/2,'carsi'),'sehir':parca('sehir',TRAFIK,TRAFIKA,60/128/2,'trafik'),'dugun':parca('dugun',DUGUN,DUGUNA,60/124/2,'dugun')}
     json.dump({'dongu':U,'efekt':efektler()},open(os.path.join(KOK,'ses.json'),'w'));print(U)
