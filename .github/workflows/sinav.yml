@@ -10,3 +10,4 @@ jobs:
     steps:
       - uses: actions/checkout@v6
       - run: node test/oyun.test.js
+      - run: node test/kayma.test.js

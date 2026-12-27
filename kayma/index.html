@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8">
+<title>Dengo Kayma</title>
+<meta name="description" content="Dengo tepsiyle yokuş aşağı kayıyor. Köyün hayvanlarını topla, düşürmeden in!">
+<meta name="theme-color" content="#7cc4ea">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<base href="../">
+<link rel="icon" href="simge/dengo-192.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light;--ink:#3a1d10;--red:#d8342b;--paper:#fff6df}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#7cc4ea;touch-action:none;overscroll-behavior:none}
+body{position:fixed;inset:0;font:600 17px/1.35 "Baloo 2",system-ui,sans-serif;color:var(--ink);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+#app{position:relative;height:100dvh;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;font-weight:800;color:inherit;border:0;cursor:pointer;touch-action:none}
+#ust{isolation:isolate;position:absolute;inset:0 0 auto;padding:10px 14px;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none;color:#fff;text-shadow:0 2px 0 #0d3a5a88,0 0 10px #0d3a5a55;font-weight:800}
+#ust::before{content:'';position:absolute;inset:0 0 -40px;z-index:-1;background:linear-gradient(#0b3d66a6,#0b3d6600)}#kat{background:#d8342b;border-radius:9px;padding:4px 8px 1px;font-size:19px;text-shadow:none}
+#yol{font-size:46px;line-height:1}#yol small{font-size:22px}
+#rek{font-size:16px}
+#pr{display:flex;align-items:center;gap:7px;font-size:28px;line-height:1;justify-content:flex-end}
+#sag{margin-right:54px;padding-top:7px}#yc{display:flex;align-items:center;justify-content:flex-end;gap:6px;font-size:24px;line-height:1;margin-top:9px}#yc svg{width:24px;height:24px;margin-top:-5px}
+#pr i{width:24px;height:24px;border-radius:50%;background:#ffc531;box-shadow:inset 0 0 0 4px #f09a08;margin-top:-4px}
+#ses{position:absolute;right:12px;top:10px;width:44px;height:44px;border-radius:14px;background:var(--paper);padding:9px}
+#ses svg{display:block;width:26px;height:26px}#ses .x{display:none}#ses.off .w{display:none}#ses.off .x{display:block}
+#yazi{position:absolute;left:0;right:0;top:21%;text-align:center;pointer-events:none;font-weight:800;color:#fff;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;line-height:1.05}
+#yazi div{font-size:44px;animation:cik .95s ease-out both}#yazi small{font-size:26px;display:block}
+@keyframes cik{0%{transform:scale(.4);opacity:0}18%{transform:scale(1.12);opacity:1}30%{transform:scale(1)}75%{opacity:1}100%{opacity:0;transform:translateY(-26px)}}
+#bas{position:absolute;left:0;right:0;top:15%;text-align:center;pointer-events:none;color:#fff;font-weight:800;-webkit-text-stroke:9px var(--ink);paint-order:stroke fill;line-height:1}
+#bas b{font-size:76px;display:block}#bas span{font-size:30px;display:block;margin-top:14px}
+#guc{position:absolute;left:50%;bottom:7%;width:62%;max-width:300px;height:22px;transform:translateX(-50%);background:#3a1d10aa;border-radius:12px;padding:4px;pointer-events:none}
+#guc i{display:block;height:100%;width:100%;border-radius:8px;background:#ffc531;transform:scaleX(0);transform-origin:0 0}
+#guc.tam i{background:#6cc04a}
+#el{position:absolute;left:50%;top:66%;width:58px;height:58px;margin-left:-29px;border-radius:50%;background:#fff;border:12px solid #ffffff66;background-clip:padding-box;pointer-events:none;animation:cek 1.5s ease-in infinite}
+@keyframes cek{0%{transform:translateY(0);opacity:1}80%{transform:translateY(110px);opacity:.9}100%{transform:translateY(110px);opacity:0}}
+#son{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);width:min(430px,calc(100% - 24px));background:var(--paper);border-radius:26px;padding:16px;text-align:center;box-shadow:0 7px 0 #b9773a}
+#son h2{margin:0;font-size:24px;line-height:1.1}#son .m{font-weight:800;font-size:64px;line-height:1;margin:2px 0}#son p{margin:0 0 12px}#son.rekor .m,#son.rekor h2{color:var(--red)}
+.big{background:var(--red);color:#fff;font-size:27px;line-height:1;padding:19px 24px 15px;border-radius:18px;width:100%;box-shadow:0 6px 0 #96201a}.big:active{transform:translateY(4px);box-shadow:0 2px 0 #96201a}
+#son a{display:inline-block;margin-top:14px;color:var(--ink);font-size:15px}
+#yuk{position:absolute;inset:0;display:grid;place-content:center;font-weight:800;font-size:24px;color:#fff}
+@media (prefers-reduced-motion:reduce){#el{animation:none}}
+</style></head><body>
+<div id="app">
+<canvas id="cv" aria-label="Oyun alanı"></canvas>
+<div id="yuk">Tepsi hazırlanıyor…</div>
+<div id="ust" hidden><div><div id="yol">0<small></small></div><div id="rek"></div></div><div id="sag"><div id="pr"><i></i><span id="prn">0</span></div><div id="yc"><svg viewBox="0 0 32 32"><g fill="#fff"><circle cx="16" cy="18" r="8"/><circle cx="6.500" cy="13" r="3.500"/><circle cx="25.500" cy="13" r="3.500"/><circle cx="12" cy="6.500" r="3.500"/><circle cx="20" cy="6.500" r="3.500"/></g></svg><span id="ycn">0</span><b id="kat">×1</b></div></div></div>
+<div id="yazi" aria-live="polite"></div>
+<div id="bas" hidden><b>Dengo</b><span id="basy">Geri çek ve bırak</span></div>
+<div id="el" hidden></div><div id="guc" hidden><i></i></div>
+<button id="ses" aria-label="Ses"><svg viewBox="0 0 24 24" fill="none" stroke="#3a1d10" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9v6h4l5 4V5L7 9z" fill="#3a1d10"/><path class="w" d="M16 9q2 3 0 6M19 6q4 6 0 12"/><path class="x" d="M16 9l5 6M21 9l-5 6"/></svg></button>
+<section id="son" hidden><h2 id="sb"></h2><div class="m" id="sm"></div><p id="sp"></p><button class="big" id="tekrar">Bir daha</button><a href="./index.html">Eski oyuna dön</a></section>
+</div>
+<script type="importmap">{"imports":{"three":"./lib/three.module.min.js"}}</script>
+<script src="js/ses.js?v=17"></script>
+<script type="module" src="kayma/oyun.js?v=1"></script>
+</body></html>

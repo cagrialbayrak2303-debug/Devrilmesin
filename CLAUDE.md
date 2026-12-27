@@ -37,3 +37,9 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 3. JavaScript ya da stil değiştiyse `index.html` içindeki `?v=` sayısını ve menüdeki "Sürüm" yazısını birlikte artır. Kullanıcıya linki sonuna `?s=<sürüm>` ekleyerek ver, yoksa telefon eski sayfayı gösterebilir.
 4. `main` dalına birleştir. `--force` kullanma; bozulursa `git revert`.
 5. Şifre, anahtar, kişisel bilgi koyma. Önbellek işçisi (service worker) ekleme.
+
+## Yeni yön: kayma denemesi (`kayma/`)
+- Eski oyun ana sayfada durur, dokunulmaz. Yeni deneme `kayma/index.html`: Dengo tepsiyle yokuş aşağı kayar, yoldaki hayvanlar başına biner, kule büyüdükçe puan hızlanır. Çarpınca yolcular düşer, yolcusuz çarpınca tur biter. Başlangıçta keçi tos vurur.
+- Kimliği budur: tepsi, keçi, hayvan kulesi. Sled Surfers'a benzetilmez (sapan, kızak, kar yok).
+- His oturmadan mağaza, seviye, görev eklenmez.
+- `kayma/kural.js` kurallar (ekran bilmez), `kayma/oyun.js` görüntü, ses, parmak. Sınav: `node test/kayma.test.js`. Değişince `kayma/index.html` ve `kayma/oyun.js` içindeki `?v=` artar, link `kayma/?s=<sürüm>` olarak verilir.
