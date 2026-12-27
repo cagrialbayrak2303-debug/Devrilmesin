@@ -9,6 +9,8 @@ const price=()=>Math.round((5+2*save.tezgah)*ARAC[save.arac].kat);
 /* ---------- Kayıt ---------- */
 let save={money:0,halat:0,kasa:0,miknatis:0,basla:0,tezgah:0,arac:0,hali:1,ucus:0,toplam:0,stars:[],mute:false};
 try{Object.assign(save,JSON.parse(localStorage.getItem('devrilmesin1')||'{}'))}catch(e){}
+/* eski kayıt: dünya başına 4 bölüm vardı, yıldızlar yeni yerine taşınır */
+if(!save.b20){const e=save.stars;save.stars=[];e.forEach((y,i)=>{if(y)save.stars[Math.floor(i/4)*BOLUM+i%4]=y});save.b20=1}
 save.stars=LV.map((_,i)=>save.stars[i]||0);
 const store=()=>{try{localStorage.setItem('devrilmesin1',JSON.stringify(save))}catch(e){}};
 
@@ -47,7 +49,7 @@ function build(i){
  const tk=it.filter(o=>o.k==='kasa').length;L.need=[.15,.36,.56].map(k=>Math.round(tk*k));
  const pr=[];if(L.sik)for(let z=-2;z<L.len+90;z+=3.7)for(const e of[-1,1])pr.push({z,x:e*(ROAD+2.35),k:L.props[Math.floor(r()*L.props.length)],q:1.15,c:Math.floor(r()*5),e});
  else for(let z=2;z<L.len+90;z+=4.5)for(const e of[-1,1])if(r()<.8)pr.push({z:z+r()*3,x:e*(ROAD+1.5+r()*r()*13),k:L.props[Math.floor(r()*L.props.length)],q:.8+r()*.5,c:Math.floor(r()*5),e});
- const uc=!!(self.UC&&L.tur==='cay');if(self.UC)UC.goster(uc);
+ const uc=!!self.UC;if(self.UC)UC.goster(uc);
  g={uc,z:0,x:0,tx:0,vx:0,l:0,lv:0,dam:0,hava:0,h:0,st:Array.from({length:(L.tur==='pasta'?0:2)+save.basla},(_,i)=>i%5),it,pr,bits:[],txt:[],t:0,sp:0,hurt:0,shake:0,over:0,pop:0,curve:0,drag:false,warn:0};
 }
 const curveAt=z=>L.curve*Math.sin(z*.021)*(z<40?z/40:1);
@@ -63,11 +65,11 @@ function step(dt){
  for(const b of g.bits){b.t+=dt;b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;if(b.y>H*(B+.04)&&b.vy>0&&b.t<1.2){b.vy*=-.35;b.vx*=.6;b.va*=.5}}
  g.bits=g.bits.filter(b=>b.t<1.6);for(const t of g.txt)t.t+=dt;g.txt=g.txt.filter(t=>t.t<1);
  const run=mode==='play'||mode==='menu';
- const want=run?(g.hava>0?1.35:1)*L.speed*(1+.12*g.z/L.len)*(g.hurt>.5?.55:1):0;
+ const want=run?(g.hava>0?1.35:1)*L.speed*(1+L.hizlan*g.z/L.len)*(g.hurt>.5?.55:1):0;
  g.sp+=(want-g.sp)*Math.min(1,dt*(run?2.2:3.5));const pz=g.z;g.z+=g.sp*dt;g.curve=curveAt(g.z);
  if(mode==='menu'){g.tx=Math.sin(g.t*.9)*1.1;if(g.z>L.len-70)g.z=0;while(g.st.length<8)g.st.push(g.st.length%5)}
  const v0=g.vx;g.vx+=(clamp((g.tx-g.x)*8,-10,10)-g.vx)*Math.min(1,dt*11);g.x=clamp(g.x+g.vx*dt,-2.65,2.65);
- const n=g.st.length,[K,m]=L.tur==='cay'?[24,6+.3*n]:L.tur==='pasta'?[16,10]:L.tur==='motor'?[30/(1+.06*n),1+.6*n]:[30/(1+.09*n),n],q=(g.hava>0?.2:1)*.05*m*L.sallan*(1-.12*save.halat),ax=(g.vx-v0)/Math.max(dt,.001)+g.curve*g.sp*.19;
+ const n=g.st.length,[K,m]=L.tur==='cay'?[24,6+.3*n]:L.tur==='pasta'?[16,10]:L.tur==='motor'?[30/(1+.06*n),1+.6*n]:[30/(1+.09*n),n],q=(g.hava>0?.2:1)*.05*m*L.sallan*(1-.12*save.halat),ax=(g.vx-v0)/Math.max(dt,.001)+g.curve*Math.min(g.sp,16)*.16;
  g.lv+=(-K*g.l-1.25*g.lv-ax*q)*dt;g.l+=g.lv*dt;
  /* uçuş: engellere takılmaz, yük durulur, yükler uzaktan gelir */
  if(g.hava>0){g.hava-=dt;g.l*=1-dt*2.5;if(g.hava<=0){g.hava=0;g.hurt=.49;tone(700,.3,'sine',.12,260)}}
@@ -82,7 +84,7 @@ function step(dt){
  if(Math.abs(g.l)>1&&n){const d=Math.sign(g.l);spill(Math.ceil(n*.35),d);g.l=d*.3;g.lv=-d*.4;g.shake=1;say(L.tur==='cay'?'Döküldü!':'Devrildi!','#ff6a55');sCrash()}
  for(const o of g.it){
   o.z+=g.sp*L.akis*dt;if(o.k==='taksi'&&o.z-g.z<21)o.x+=clamp(o.hx+o.d*2-o.x,-dt*2.2,dt*2.2);
-  if(GIT[o.k]&&o.z-g.z<34&&!o.dead){o.x+=o.d*dt*GIT[o.k];if(Math.abs(o.x)>2.7)o.d=-Math.sign(o.x)}
+  if(GIT[o.k]&&o.z-g.z<34&&!o.dead){o.x+=o.d*dt*GIT[o.k]*L.git;if(Math.abs(o.x)>2.7)o.d=-Math.sign(o.x)}
   if(o.k==='kasa'&&!o.dead&&save.miknatis&&o.z>g.z&&o.z-g.z<9&&Math.abs(o.x-g.x)<1.05+.35*save.miknatis)o.x+=(g.x-o.x)*Math.min(1,dt*7);
   if(o.k==='kasa'&&!o.dead&&g.hava>0&&o.z>g.z&&o.z-g.z<11)o.x+=(g.x-o.x)*Math.min(1,dt*6);
   if(o.dead||o.gec||o.z>g.z+.5||o.z<pz-.3)continue;const dx=Math.abs(o.x-g.x);
@@ -119,7 +121,7 @@ function finish(ok){
 const yildiz=s=>[1,2,3].map(k=>k<=s?'<b>★</b>':'★').join('');
 const ucret=k=>k==='arac'?(ARAC[save.arac+1]||{}).fiyat:k==='hali'?(save.hali<HALI.cok?HALI.fiyat:undefined):FIYAT[save[k]];
 const alinir=()=>[...Object.keys(UP),'arac'].some(k=>ucret(k)<=save.money);
-function start(){if(LV[li].tur==='cay'&&!self.UC&&self.UCyuk&&!start.bek){start.bek=1;$('play').textContent=$('next').textContent='Sahne hazırlanıyor…';Promise.race([self.UCyuk,new Promise(r=>setTimeout(r,9000))]).then(start);return}
+function start(){if(!self.UC&&self.UCyuk&&!start.bek){start.bek=1;$('play').textContent=$('next').textContent='Sahne hazırlanıyor…';Promise.race([self.UCyuk,new Promise(r=>setTimeout(r,9000))]).then(start);return}
  start.bek=0;build(li);mode='play';yuk=0;size();for(const i of['menu','end','title','dur'])$(i).hidden=true;$('hud').hidden=$('pause').hidden=$('hali').hidden=false;halCiz();$('need').textContent='★ '+L.need.join(' · ');$('birim').textContent=L.birim;$('bol').textContent=L.name+' '+L.no;$('para').textContent=save.money+' lira'}
 function pause(){if(mode!=='play')return;mode='dur';px=null;$('dur').hidden=false;$('pause').hidden=$('hali').hidden=true}
 function resume(){wake();mode='play';$('dur').hidden=true;$('pause').hidden=$('hali').hidden=false}
@@ -130,8 +132,9 @@ function menu(t){
  $('money').textContent=save.money+' lira';$('toplam').textContent=save.toplam+' yük taşındı';
  $('t-yol').setAttribute('aria-pressed',tab==='yol');$('t-atolye').setAttribute('aria-pressed',tab==='atolye');$('t-atolye').classList.toggle('var',alinir());
  $('levels').hidden=tab!=='yol';$('ups').hidden=tab!=='atolye';
- $('levels').innerHTML=DUNYA.map((d,w)=>`<div class="dn"><span>${d.name}</span>${LV.map((l,i)=>l.w!==w?'':`<button id="lv${i}" aria-label="${l.name} ${l.no}" aria-pressed="${i===li}" style="--r:${l.gece?'#f0a9bd':l.serit?'#a9c6dd':l.sik?'#e8c39c':l.field[0]}" ${acik(i)?'':'disabled'}>${l.no}<span class="st">${yildiz(save.stars[i])}</span></button>`).join('')}</div>`).join('');
- LV.forEach((l,i)=>$('lv'+i).onclick=()=>{li=i;menu()});
+ $('levels').innerHTML=`<div id="dunya">${DUNYA.map((d,w)=>`<button id="dn${w}" aria-pressed="${w===LV[li].w}">${d.name}<small>${save.stars.slice(w*BOLUM,(w+1)*BOLUM).reduce((a,b)=>a+b,0)}/${BOLUM*3} ★</small></button>`).join('')}</div><div id="bolum">${LV.map((l,i)=>l.w!==LV[li].w?'':`<button id="lv${i}" aria-label="${l.name} ${l.no}, ${save.stars[i]} yıldız" aria-pressed="${i===li}" ${acik(i)?'':'disabled'}>${l.no}<span class="st">${yildiz(save.stars[i])}</span></button>`).join('')}</div>`;
+ DUNYA.forEach((d,w)=>$('dn'+w).onclick=()=>{const b=w*BOLUM;let i=b;while(i<b+BOLUM-1&&save.stars[i]&&acik(i+1))i++;li=i;menu()});
+ LV.forEach((l,i)=>l.w===LV[li].w&&($('lv'+i).onclick=()=>{li=i;menu()}));
  const a=ARAC[save.arac+1],y=$('ups').scrollTop,sat=(k,ad,bilgi,sev)=>{const p=ucret(k);return`<div class="u"><p><b>${ad}</b><small>${bilgi}</small>${sev}</p><button id="up-${k}" ${p<=save.money?'':'disabled'}>${p===undefined?(k==='hali'?'Dolu':'Tamam'):p+' lira'}</button></div>`};
  $('ups').innerHTML=sat('arac',a?a.name:ARAC[save.arac].name,a?'Tüm kazancın '+String(a.kat).replace('.',',')+' katı olur':'En iyi araç sende','')+sat('hali','Uçan halı','Bir kullanımlık. Sende '+save.hali+' tane var','')+Object.entries(UP).map(([k,u])=>sat(k,u.name,u.info,`<span class="sv">${FIYAT.map((_,i)=>`<i class="${i<save[k]?'d':''}"></i>`).join('')}</span>`)).join('');
  $('ups').scrollTop=y;
@@ -296,7 +299,7 @@ function cizim2(){
  c.restore();
 }
 function draw(){
- if(g.uc){c.clearRect(0,0,W,H);UC.ciz(g,L,{mode,W,H,B,calm})}else cizim2()
+ if(g.uc){c.clearRect(0,0,W,H);UC.ciz(g,L,{mode,W,H,B,calm,arac:save.arac})}else cizim2()
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
  for(const t of g.txt){c.globalAlpha=clamp((1-t.t)*3,0,1);c.font=`800 ${U*.11}px "Baloo 2",sans-serif`;c.lineWidth=9;c.strokeStyle='#3a1d10';c.strokeText(t.s,W/2,H*.21-t.t*20);c.fillStyle=t.col;c.fillText(t.s,W/2,H*.21-t.t*20)}c.globalAlpha=1;
  if(mode==='play'){
@@ -306,11 +309,11 @@ function draw(){
 }
 let last=0,sn=-1;
 function frame(t){
- const dt=Math.min(.04,(t-last)/1000||.016);last=t;
+ const dt=Math.min(.13,(t-last)/1000||.016);last=t;
  if(mode==='play'){const k=(keys.ArrowRight||0)-(keys.ArrowLeft||0);if(k)g.tx=clamp(g.tx+k*dt*6,-2.65,2.65)}
- if(!document.hidden){if(mode!=='dur'){step(dt/2);step(dt/2)}draw();if(sn!==g.st.length)$('n').textContent=sn=g.st.length;$('hali').style.setProperty('--k',g.hava>0?g.hava/g.sure:0);$('fill').style.width=clamp(g.z/L.len,0,1)*100+'%'}
+ if(!document.hidden){if(mode!=='dur'){/* ekran yavaşlasa da oyun hızı aynı kalır */const k=Math.max(2,Math.ceil(dt/.012));for(let i=0;i<k&&mode!=='dur';i++)step(dt/k)}draw();if(sn!==g.st.length)$('n').textContent=sn=g.st.length;$('hali').style.setProperty('--k',g.hava>0?g.hava/g.sure:0);$('fill').style.width=clamp(g.z/L.len,0,1)*100+'%'}
  requestAnimationFrame(frame);
 }
-li=Math.max(0,save.stars.indexOf(0));menu();requestAnimationFrame(frame);
+li=Math.max(0,save.stars.indexOf(0));if(!acik(li))li=0;menu();requestAnimationFrame(frame);
 self.oyun={get g(){return g},get mode(){return mode},menu,uc,get L(){return L},get gorunum(){return{ust:yukUst(),yol:tavan(),kasa:boxH()}},step,save,git(i){li=i;start()}};
 }

@@ -9,7 +9,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Bölüm bölüm ilerler; küçük başlar, adım adım güçlenir. Hiçbir tur boşa gitmez.
 
 - Kasalar yolu kapatmaz: kule belli yüksekliği aşmaz, arkasında kalan engel kırmızı ünlemle görünür.
-- Dört dünya, dörder bölüm: Köy yolu (kasa), Çarşı (çay tepsisi), Trafik (motorla paket), Düğün (pasta, altın toplanır). Tek parmak ve denge kuralı hiç değişmez; yük ve yer değişir. Zorluk azar azar artar.
+- Dört dünya, yirmişer bölüm: Köy yolu (kasa), Çarşı (çay tepsisi), Trafik (motorla paket), Düğün (pasta, altın toplanır). Tek parmak ve denge kuralı hiç değişmez; yük ve yer değişir. Zorluk azar azar artar.
 - `DENEME` açıkken her dünyanın ilk bölümü açıktır; yayılırken kapat.
 - Para yalnız oyunda kazanılır, gerçek para yok. Kayıt anahtarı `devrilmesin1`, eski kayıtlar bozulmamalı.
 
@@ -17,7 +17,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 
 ## Dosyalar
 - `js/veri.js` dünyalar, bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
-- `js/uc.js` Çarşı'nın 3D sahnesi (three.js, `lib/`); yalnız çizer, kural içermez. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
+- `js/uc.js` dört dünyanın 3D sahnesi (three.js, `lib/`), `js/modeller.js` 3D modeller; yalnız çizer, kural içermez. Ekran sade kalır: yol kenarına küçük süs, çiçek konmaz, renkler yumuşaktır. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
 - `test/oyun.test.js` bütün bölümleri tarayıcısız oynatıp denetler
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript.
 
