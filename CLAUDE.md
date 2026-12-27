@@ -9,6 +9,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Bölüm yok: dört oyunun her biri tek, bitmeyen koşudur ve kendi rekoru vardır. Durakta yük teslim edilir (puan, para), sonra yol hızlanır, manzara ya da günün vakti değişir. Hiçbir tur boşa gitmez.
 - Tur sonunda sandık açılır, para saçılır, sayaç ve para sesi birlikte döner.
 - Menüde ayarlar dişlisi, mola ekranında aynı düğmeler: ses, müzik, titreşim.
+- Akıcılık görüntüden önce gelir: koşarken model kurulmaz (`UC.hazirla` menüde kurar), uzak parçalar gölgeye girmez, zemin deseni hızla orantılı bulanır, gölge kapatılırken ışık sayısı değişmez. Ayarlar ekranı son turun kare hızını gösterir.
+- iPhone tarayıcısı titreşime izin vermez; orada titreşim düğmesi gizlidir.
 - Müzik neşeli Batı tarzı oyun müziği: majör, ukulele, marimba, ıslık, alkış. Doğu makamı, darbuka, zil, klarnet süslemesi istenmiyor.
 
 - Kasalar yolu kapatmaz: kule belli yüksekliği aşmaz, arkasında kalan engel kırmızı ünlemle görünür.

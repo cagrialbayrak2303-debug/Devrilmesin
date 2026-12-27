@@ -16,10 +16,8 @@ const store=()=>{try{localStorage.setItem('devrilmesin1',JSON.stringify(save))}c
 /* ---------- Ses (js/ses.js) ---------- */
 const cal=(...a)=>self.Ses&&Ses.cal(...a),wake=()=>self.Ses&&Ses.uyan();
 const EZGI={kasa:'koy',cay:'carsi',motor:'sehir',pasta:'dugun'},ALMA={kasa:'kasa',cay:'cay',motor:'paket',pasta:'altin'},DOK={kasa:'devril',cay:'cam',motor:'koli',pasta:'altin'};
-/* titreşim: Android navigator.vibrate, iPhone'da anahtar düğmesinin dokunuş hissi denenir (sistem izin verirse) */
-let anh=null;const titre=d=>{if(save.titresiz)return;try{if(navigator.vibrate){navigator.vibrate(d);return}
- if(!anh){anh=document.createElement('label');anh.ariaHidden='true';anh.style.display='none';const k=document.createElement('input');k.type='checkbox';k.setAttribute('switch','');anh.appendChild(k);document.body.appendChild(anh)}
- const n=Array.isArray(d)?3:d>50?2:1;for(let i=0;i<n;i++)i?setTimeout(()=>anh.click(),i*70):anh.click()}catch(e){}};
+/* titreşim: iPhone tarayıcısı izin vermez, orada düğmesi de gizlenir */
+const TIT=!!navigator.vibrate,titre=d=>{if(TIT&&!save.titresiz)try{navigator.vibrate(d)}catch(e){}};
 /* her yükte ses gamda bir basamak yükselir */
 const sPick=n=>cal(ALMA[L.tur],{hiz:2**([0,2,4,7,9][n%5]/12+Math.min(Math.floor(n/5),2)*.18-.1),ses:.8});
 const sCrash=()=>cal(DOK[L.tur],{kis:1});
@@ -144,7 +142,7 @@ const alinir=()=>[...Object.keys(UP),'arac'].some(k=>ucret(k)<=save.money);
 function start(){if(!self.UC&&self.UCyuk&&!start.bek){start.bek=1;$('play').textContent=$('next').textContent='Sahne hazırlanıyor…';Promise.race([self.UCyuk,new Promise(r=>setTimeout(r,9000))]).then(start);return}
  start.bek=0;hazir(1);mode='play';build(li);yuk=0;size();for(const i of['menu','end','title','dur','ayar','disli'])$(i).hidden=true;$('hud').hidden=$('pause').hidden=$('hali').hidden=false;halCiz();$('birim').textContent=L.birim;$('bol').textContent='1. durağa';$('para').textContent=save.money+' lira'}
 /* sıradaki görünüşler menüde beklerken kurulur, koşarken takılma olmaz */
-let hz=0;function hazir(hep){if(!self.UC)return;clearTimeout(hz);const e=DUNYA[li].yer.filter(y=>!UC.var(y));if(!e.length)return;if(hep)e.forEach(UC.hazirla);else hz=setTimeout(()=>{if(mode==='menu'){UC.hazirla(e[0]);hazir()}},500)}
+let hz=0,hz1=0;function hazir(hep){if(!self.UC)return;clearTimeout(hz);const e=[...DUNYA[li].yer,...new Set(DUNYA[li].engel.map(e=>e[1])),'sandik'].filter(y=>!UC.var(y));if(!e.length)return;if(hep)e.forEach(UC.hazirla);else hz=setTimeout(()=>{if(mode==='menu'){UC.hazirla(e[0]);hazir()}},hz1?120:500);hz1=1}
 function pause(){if(mode!=='play')return;mode='dur';px=null;$('dur').hidden=false;$('pause').hidden=$('hali').hidden=true}
 function resume(){wake();mode='play';$('dur').hidden=true;$('pause').hidden=$('hali').hidden=false}
 let tab='yol';
@@ -173,9 +171,9 @@ $('pause').onclick=pause;$('hali').onclick=()=>{wake();uc()};$('devam').onclick=
 document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
 /* ayarlar: menüdeki dişlide ve mola ekranında aynı üç düğme */
 const AYR=[['ses','mute','Ses'],['muzik','muziksiz','Müzik'],['titre','titresiz','Titreşim']];
-const mt=()=>{for(const y of['a','d'])for(const[k,s,ad]of AYR){const b=$(y+'-'+k);b.classList.toggle('off',!!save[s]);b.setAttribute('aria-label',ad+(save[s]?' kapalı':' açık'))}self.Ses&&Ses.ayar(!!save.mute,!save.muziksiz)};
+const mt=()=>{for(const y of['a','d'])for(const[k,s,ad]of AYR){const b=$(y+'-'+k);b.hidden=k==='titre'&&!TIT;b.classList.toggle('off',!!save[s]);b.setAttribute('aria-label',ad+(save[s]?' kapalı':' açık'))}self.Ses&&Ses.ayar(!!save.mute,!save.muziksiz)};
 for(const y of['a','d'])for(const[k,s]of AYR)$(y+'-'+k).onclick=()=>{save[s]=!save[s];wake();store();mt();if(k==='titre')titre(60)};mt();
-$('disli').onclick=()=>{$('menu').hidden=$('title').hidden=$('disli').hidden=true;$('ayar').hidden=false};$('kapat').onclick=()=>menu();
+$('disli').onclick=()=>{$('menu').hidden=$('title').hidden=$('disli').hidden=true;$('ayar').hidden=false;const b=self.UC&&UC.bilgi();$('hizb').textContent=b&&b.n>60?'Akıcılık: saniyede '+Math.round(1000*b.n/b.t)+' kare, '+b.uzun+' takılma, netlik '+b.pr.toFixed(2):'Akıcılık ölçümü bir tur oynayınca çıkar'};$('kapat').onclick=()=>menu();
 /* ilk dokunuşta ses açılır, düğmeler tıklar */
 addEventListener('pointerdown',wake,true);addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))cal('tik',{ses:.35})},true);
 
@@ -334,12 +332,14 @@ function draw(){
   if(!save.rekor.some(x=>x)&&!g.drag&&g.t<9){const hx=x+Math.sin(g.t*3)*U*.2,yy=H*.6;c.font=`800 ${U*.066}px "Baloo 2",sans-serif`;c.lineWidth=7;c.strokeStyle='#3a1d10';c.fillStyle='#fff';c.strokeText('Parmağını sağa sola kaydır',x,H*.45);c.fillText('Parmağını sağa sola kaydır',x,H*.45);ell('#ffffff88',hx,yy,U*.07);ell('#fff',hx,yy,U*.04)}
  }
 }
-let last=0,sn=-1,ss='';
+let last=0,borc=0,ort=.0167,sp1=0,bw='',sn=-1,ss='';
 function frame(t){
- const dt=Math.min(.13,(t-last)/1000||.016);last=t;
+ borc+=Math.min(.13,(t-last)/1000||.016);last=t;
+ /* kare süresi yumuşatılır: tek tük geciken kare yolu sıçratmaz, toplam süre değişmez */
+ ort+=(borc-ort)*.12;const dt=borc>.1?borc:Math.min(borc+.004,ort+(borc-ort)*.3);borc-=dt;
  if(mode==='play'){const k=(keys.ArrowRight||0)-(keys.ArrowLeft||0);if(k)g.tx=clamp(g.tx+k*dt*6,-2.65,2.65)}
  if(self.Ses){Ses.muzik(EZGI[L.tur]);Ses.tempo(mode==='play'?1+Math.min(.16,L.k*.18)+(g.hava>0?.05:0):mode==='end'?.96:1)}
- if(!document.hidden){if(mode!=='dur'){/* ekran yavaşlasa da oyun hızı aynı kalır */const k=Math.max(2,Math.ceil(dt/.012));for(let i=0;i<k&&mode!=='dur';i++)step(dt/k)}draw();if(sn!==g.st.length)$('n').textContent=sn=g.st.length;if(mode==='play'){const s=sayi(skor());if(s!==ss)$('puan').textContent=ss=s}if(g.san)$('gn').textContent='+'+sayi(Math.round(g.para*clamp((g.san-.6)/1.5,0,1)));$('hali').style.setProperty('--k',g.hava>0?g.hava/g.sure:0);$('fill').style.width=oran()*100+'%'}
+ if(!document.hidden){if(mode!=='dur'){/* ekran yavaşlasa da oyun hızı aynı kalır */const k=Math.max(2,Math.ceil(dt/.012));for(let i=0;i<k&&mode!=='dur';i++)step(dt/k)}draw();if(sn!==g.st.length)$('n').textContent=sn=g.st.length;if(mode==='play'&&t-sp1>120){sp1=t;const s=sayi(skor());if(s!==ss)$('puan').textContent=ss=s}if(g.san)$('gn').textContent='+'+sayi(Math.round(g.para*clamp((g.san-.6)/1.5,0,1)));$('hali').style.setProperty('--k',g.hava>0?g.hava/g.sure:0);const w=oran().toFixed(3);if(w!==bw)$('fill').style.transform='scaleX('+(bw=w)+')'}
  requestAnimationFrame(frame);
 }
 li=DUNYA[save.son]?save.son:0;menu();requestAnimationFrame(frame);

@@ -27,5 +27,7 @@ for(let w=0;w<4;w++)for(const guc of[0,5]){const dk=[],sk=[],sr=[];
 {let h=0;const y=[];for(let d=0;d<9;d++){o.git(0,d);den(o.L.speed>h,'hızlanmıyor');h=o.L.speed;y.push(o.L.yer)}den(new Set(y.slice(0,4)).size===4&&y[4]===y[0],'manzara sırası');}
 // uçan halı: engelin içinden geçer, süre bitince iner, adet düşer
 {o.save.hali=1;o.save.ucus=0;o.git(0);const g=o.g;g.z=60;g.son=1e6;g.it.length=0;for(let z=62;z<95;z+=2)g.it.push({k:'kaya',z,x:0,d:1});const n=g.st.length;o.uc();for(let i=0;i<300;i++){g.tx=0;o.step(1/120)}den(g.st.length===n,'uçarken engele çarptı');den(o.save.hali===0,'halı eksilmedi');g.it.length=0;for(let i=0;i<120;i++)o.step(1/120);den(g.hava===0&&g.h<.1,'yere inmedi');o.uc();den(g.hava===0,'halı yokken uçtu')}
+// 3D dosyalarında yazım hatası olmasın
+for(const f of['uc','modeller','cevre']){const r=require('child_process').spawnSync(process.execPath,['--input-type=module','--check'],{input:fs.readFileSync(path.join(k,'js',f+'.js'))});den(r.status===0,f+'.js bozuk: '+r.stderr)}
 const h=fs.readFileSync(path.join(k,'index.html'),'utf8'),sur=new Set([...h.matchAll(/\?v=(\d+)|Sürüm (\d+)/g)].map(m=>m[1]||m[2]));den(sur.size===1,'sürüm sayıları farklı');
 console.log(hata?hata+' sorun':'Sorun yok');process.exit(hata?1:0);
