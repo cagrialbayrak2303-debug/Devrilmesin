@@ -8,10 +8,12 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Bölüm bölüm ilerler; küçük başlar, adım adım güçlenir. Hiçbir tur boşa gitmez.
 
 - Kasalar yolu kapatmaz: kule belli yüksekliği aşmaz, arkasında kalan engel kırmızı ünlemle görünür.
-- 12 bölüm, 4 bölge; zorluk azar azar artar. Para yalnız oyunda kazanılır, gerçek para yok. Kayıt anahtarı `devrilmesin1`, eski kayıtlar bozulmamalı.
+- Dört dünya, dörder bölüm: Köy yolu (kasa), Çarşı (çay tepsisi), Trafik (motorla paket), Düğün (pasta, altın toplanır). Tek parmak ve denge kuralı hiç değişmez; yük ve yer değişir. Zorluk azar azar artar.
+- `DENEME` açıkken her dünyanın ilk bölümü açıktır; yayılırken kapat.
+- Para yalnız oyunda kazanılır, gerçek para yok. Kayıt anahtarı `devrilmesin1`, eski kayıtlar bozulmamalı.
 
 ## Dosyalar
-- `js/veri.js` bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
+- `js/veri.js` dünyalar, bölümler ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
 - `test/oyun.test.js` bütün bölümleri tarayıcısız oynatıp denetler
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript.
 
