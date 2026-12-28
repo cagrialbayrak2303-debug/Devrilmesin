@@ -14,7 +14,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Sayfa hiçbir dokunuşla yakınlaşmaz (çift dokunuş, iki parmak).
 - Kamera sarsılmaz (çarpınca da), açısı yalnız yavaşça değişir.
 - Koşarken zıplama yok: Dengo ve araç dümdüz akar. Adım evresi birikerek hesaplanır (zaman × hız yazılırsa titrer).
-- Araç yok, Dengo hep kendi ayağıyla gider (Köy'de el arabasını iter, Trafik'te paketleri sırtında taşır). Para Mağaza'da koşuyla ilgili şeylere harcanır: ayakkabı, paten, kaykay, tekerlekli kayak (`AYAK`), turbo (`TURBO`). Her alınan şey ekranda görünmeli ve hissedilmeli.
+- Araç yok, Dengo hep kendi ayağıyla gider (Köy'de el arabasını iter, Trafik'te paketleri önünde, kucağında taşır; yük Dengo'yu örtmez). Para Mağaza'da koşuyla ilgili şeylere harcanır: ayakkabı, paten, kaykay, tekerlekli kayak (`AYAK`), turbo (`TURBO`). Her alınan şey ekranda görünmeli ve hissedilmeli.
 - iPhone tarayıcısı titreşime izin vermez; orada titreşim düğmesi gizlidir.
 - Müzik neşeli Batı tarzı oyun müziği: majör, ukulele, marimba, ıslık, alkış. Doğu makamı, darbuka, zil, klarnet süslemesi istenmiyor.
 
@@ -27,7 +27,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 ## Dosyalar
 - `js/veri.js` dünyalar, zorluk eğrisi ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
 - `js/uc.js` dört dünyanın 3D sahnesi (three.js, `lib/`), `js/modeller.js` 3D modeller; yalnız çizer, kural içermez. `js/cevre.js` yol kenarları ve zeminler. Ölçü Çarşı'dır: dolu ama düzenli kenar, dokulu zemin, iki yandan çerçevelenen yol; küçük dağınık süs ve çiçek konmaz. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
-- `js/efekt.js` görüntü efektleri: kabartma, sis, ıslak yol yansıması, ışık haleleri, dokunma gölgesi, çim, yağmur, huzme, kuşlar, kurdele, katı cisim, seken ışık, renk ayarı, sığ suda kırılma, yapraklarda rüzgâr, kıvılcım, duman ve toz, Trafik'te camların arkasında odalar. Tam ekran geçiş (post-processing) eklenmez; yavaş telefonda önce netlik, sonra süsler (`az`), sonra gölge düşer. Trafik'te gece yağmur yağar
+- `js/gok.js` gökyüzü ve bütün ışığın tek kaynağı: saatler (`S0`: gündüz, ikindi, akşam, alaca, gece), arka plan (tepe, dağ, deniz, şehir), bulut, güneş ve ay. Güneşin yönü, gölge, ortam ışığı (`ortam`), sis, uzakların rengi ve yansıma hep buradan gelir; ışığı değiştirmek için yalnız buradaki sayılar oynanır, başka yere ayrı ışık konmaz. Güneş önde görünüyorsa ışık da önden gelir. Yolun bittiği çizgiye gök `uEg` açısıyla oturur
+- `js/efekt.js` görüntü efektleri: kabartma, sis, ıslak yol yansıması, ışık haleleri, dokunma gölgesi, çim, yağmur, huzme, yerdeki ışık havuzu, ıslak yolda ışık yansıması, gece Dengo'nun feneri, katı cisim, seken ışık, renk ayarı, sığ suda kırılma, yapraklarda rüzgâr, kıvılcım, duman ve toz, Trafik'te camların arkasında odalar. Tam ekran geçiş (post-processing) eklenmez; yavaş telefonda önce netlik, sonra süsler (`az`), sonra gölge düşer. Trafik'te gece yağmur yağar
 - `js/ses.js` müzik ve efekt çalar; `ses/` dosyalarını `araclar/muzik.py` üretir (özgün beste, hazır kayıt yok). Ses değişince `ses.js` içindeki `?v=` de artar
 - `test/oyun.test.js` dört oyunu insana benzeyen oyuncuyla tarayıcısız oynatıp zorluğu ve kuralları denetler
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript.
@@ -44,3 +45,10 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Denge gerçek olmalı: az yük kendi doğrulur, çok yük doğrulmaz; oyuncu yattığı yana gidip altına girer (`DENGE`). Ekrandaki ok yönü gösterir. Dengelemeyen oyuncu belirgin biçimde kötü skor yapmalı, sınav bunu ölçer.
 - Dengo eski ayakkabıyla koşarak başlar; paten, kaykay ve turbo sonradan parayla alınır, hazır verilmez.
 - Kule devrilince yükün hepsi düşer ve üç candan biri gider. Puan taşınan yükten gelir; 10, 15, 20 yükte çarpan artar (`KULE`).
+
+## Görüntü kararı (28 Aralık 2026)
+- Kullanıcının ölçüsü: "bunu işi olan biri görse"; küçük bir ağaç bile sahte dursa göze batar. Birkaç denemede düzelmeyen şey yamanmaz, sökülüp baştan yapılır. Görüntü değişince kareler taze bir gözle (alt ajan) denetlenir.
+- Kuş sürüsü ve kurdeleler sahte durduğu için kaldırıldı. Ağaç, çam, selvi, palmiye, başak tek tek yapraktan örülür (`kume`, `camG`, `palG`); araba yan kesitten çıkarılır (`kesit`).
+- Malzeme köşe başına verilir: `mlz(put(...),pürüz,metal)`. Toplanan ve çarpılan şeyler gece seçilsin diye `ML`/`MP` malzemesini kullanır.
+- Çarpılan nesne oyuncunun içinden geçmez, ileri ve yana savrulur. Ekranda aynı anda tek yazı durur.
+- Eski kayma denemesi kendi kopyasını kullanır (`kayma/js/`), ana oyunun sürüm numarasıyla ilgisi yoktur.
