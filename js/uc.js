@@ -1,8 +1,8 @@
 /* 3D sahne (three.js). Kuralları bilmez: oyun.js'in g durumunu okur ve çizer. Modeller modeller.js'te.
    Dengo hep z=0'da durur, dünya ona doğru akar. Cihaz açamazsa oyun 2D çizime döner. */
 import {RoomEnvironment} from '../lib/RoomEnvironment.js';
-import * as M3 from './modeller.js?v=17';
-import * as C from './cevre.js?v=17';
+import * as M3 from './modeller.js?v=18';
+import * as C from './cevre.js?v=18';
 const {T,PI,clamp,hash,cy,to,FR,KAT}=M3;
 /* Her yerin görünüşü. yan: yolun iki yanına dizilen parçalar, sag: varsa sağ yanın parçaları, boy: parça boyu */
 const S4=f=>[0,1,2,3].map(i=>()=>f(i));

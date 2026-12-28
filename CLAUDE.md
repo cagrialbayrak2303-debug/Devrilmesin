@@ -38,8 +38,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 4. `main` dalına birleştir. `--force` kullanma; bozulursa `git revert`.
 5. Şifre, anahtar, kişisel bilgi koyma. Önbellek işçisi (service worker) ekleme.
 
-## Yeni yön: kayma denemesi (`kayma/`)
-- Eski oyun ana sayfada durur, dokunulmaz. Yeni deneme `kayma/index.html`: Dengo tepsiyle yokuş aşağı kayar, yoldaki hayvanlar başına biner, kule büyüdükçe puan hızlanır. Çarpınca yolcular düşer, yolcusuz çarpınca tur biter. Başlangıçta keçi tos vurur.
-- Kimliği budur: tepsi, keçi, hayvan kulesi. Sled Surfers'a benzetilmez (sapan, kızak, kar yok).
-- His oturmadan mağaza, seviye, görev eklenmez.
-- `kayma/kural.js` kurallar (ekran bilmez), `kayma/oyun.js` görüntü, ses, parmak. Sınav: `node test/kayma.test.js`. Değişince `kayma/index.html` ve `kayma/oyun.js` içindeki `?v=` artar, link `kayma/?s=<sürüm>` olarak verilir.
+## Yön kararı (28 Aralık 2026)
+- Asıl oyun budur: yoldan kasa, çay, paket topla, **yük arttıkça dengede tut**. Kayma denemesi (`kayma/`) bırakıldı, ana oyuna karıştırılmaz.
+- Denge gerçek olmalı: az yük kendi doğrulur, çok yük doğrulmaz; oyuncu yattığı yana gidip altına girer (`DENGE`). Ekrandaki ok yönü gösterir. Dengelemeyen oyuncu belirgin biçimde kötü skor yapmalı, sınav bunu ölçer.
+- Kule devrilince yükün hepsi düşer ve üç candan biri gider. Puan taşınan yükten gelir; 10, 15, 20 yükte çarpan artar (`KULE`).
