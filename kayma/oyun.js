@@ -1,7 +1,7 @@
 /* Kayma denemesi: görüntü, ses ve parmak. Kurallar kural.js'te. */
 import {RoomEnvironment} from '../lib/RoomEnvironment.js';
-import * as M3 from '../js/modeller.js?v=18';
-import * as C from '../js/cevre.js?v=18';
+import * as M3 from '../js/modeller.js?v=20';
+import * as C from '../js/cevre.js?v=20';
 import {Kosu,EG,YOLCU,yanak} from './kural.js?v=1';
 const {T,PI,clamp,hash,put,yeni,rb,cy,to,K,k1,KON,pisir}=M3,$=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const lerp=(a,b,t)=>a+(b-a)*t;

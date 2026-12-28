@@ -10,7 +10,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Tur sonunda sandık açılır, para saçılır, sayaç ve para sesi birlikte döner.
 - Menüde ayarlar dişlisi, mola ekranında aynı düğmeler: ses, müzik, titreşim.
 - Akıcılık görüntüden önce gelir: koşarken model kurulmaz (`UC.hazirla` menüde kurar), uzak parçalar gölgeye girmez, zemin deseni hızla orantılı bulanır, gölge kapatılırken ışık sayısı değişmez. Ayarlar ekranı son turun kare hızını gösterir.
-- Oyunun mantığı kısa tur, sürekli gelişme: geri çek bırak kalkışı → koşu ve yolda para → sandık → Topla → ana ekranda üç kart (Kalkış, Denge, Kazanç; `ANA`) → yeniden. İlk yükseltmeler ucuz, her tur sonrası bir şey alınabilmeli. Her oyunun seviyesi ve hedef durağı var. Bilet, bekleme süresi, zorunlu reklam yok. Başka oyunun çizimi, adı ya da karakteri kopyalanmaz.
+- Oyunun mantığı kısa tur, sürekli gelişme: basar basmaz koşu (sapan, fırlatma yok) ve yolda para → sandık → Topla → ana ekranda üç kart (Denge, Tutuş, Kazanç; `ANA`) → yeniden. İlk yükseltmeler ucuz, her tur sonrası bir şey alınabilmeli. Her oyunun seviyesi ve hedef durağı var. Bilet, bekleme süresi, zorunlu reklam yok. Başka oyunun çizimi, adı ya da karakteri kopyalanmaz.
 - Sayfa hiçbir dokunuşla yakınlaşmaz (çift dokunuş, iki parmak).
 - Kamera sarsılmaz (çarpınca da), açısı yalnız yavaşça değişir.
 - Koşarken zıplama yok: Dengo ve araç dümdüz akar. Adım evresi birikerek hesaplanır (zaman × hız yazılırsa titrer).
@@ -39,8 +39,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 4. `main` dalına birleştir. `--force` kullanma; bozulursa `git revert`.
 5. Şifre, anahtar, kişisel bilgi koyma. Önbellek işçisi (service worker) ekleme.
 
-## Yeni yön: kayma denemesi (`kayma/`)
-- Eski oyun ana sayfada durur, dokunulmaz. Yeni deneme `kayma/index.html`: Dengo tepsiyle yokuş aşağı kayar, yoldaki hayvanlar başına biner, kule büyüdükçe puan hızlanır. Çarpınca yolcular düşer, yolcusuz çarpınca tur biter. Başlangıçta keçi tos vurur.
-- Kimliği budur: tepsi, keçi, hayvan kulesi. Sled Surfers'a benzetilmez (sapan, kızak, kar yok).
-- His oturmadan mağaza, seviye, görev eklenmez.
-- `kayma/kural.js` kurallar (ekran bilmez), `kayma/oyun.js` görüntü, ses, parmak. Sınav: `node test/kayma.test.js`. Değişince `kayma/index.html` ve `kayma/oyun.js` içindeki `?v=` artar, link `kayma/?s=<sürüm>` olarak verilir.
+## Yön kararı (28 Aralık 2026)
+- Asıl oyun budur: yoldan kasa, çay, paket topla, **yük arttıkça dengede tut**. Kayma denemesi (`kayma/`) bırakıldı, ana oyuna karıştırılmaz.
+- Denge gerçek olmalı: az yük kendi doğrulur, çok yük doğrulmaz; oyuncu yattığı yana gidip altına girer (`DENGE`). Ekrandaki ok yönü gösterir. Dengelemeyen oyuncu belirgin biçimde kötü skor yapmalı, sınav bunu ölçer.
+- Dengo eski ayakkabıyla koşarak başlar; paten, kaykay ve turbo sonradan parayla alınır, hazır verilmez.
+- Kule devrilince yükün hepsi düşer ve üç candan biri gider. Puan taşınan yükten gelir; 10, 15, 20 yükte çarpan artar (`KULE`).

@@ -1,6 +1,6 @@
 /* Görüntü efektleri. Tam ekran geçiş (post-processing) yok: hepsi malzemenin içinde ya da tek çizimlik katmanda, telefon akıcı kalsın.
    Kural bilmez; uc.js kurar ve her karede besler. */
-import {T,PI,clamp,hash} from './modeller.js?v=18';
+import {T,PI,clamp,hash} from './modeller.js?v=20';
 
 /* ---------- Ortak değerler ----------
    uB yol kıvrımı, uGz gidilen yol, uT zaman, uGece ışıkların yanma oranı, uYag ıslaklık,

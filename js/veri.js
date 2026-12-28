@@ -22,8 +22,8 @@ const DUNYA=[
 /* Tek koşu: bölüm yok, yol bitmez. Duraklarda yük teslim edilir, sonra yol hızlanır ve zorlaşır.
    p: geçilen durak (küsuratlı), zorluk her an buna göre hesaplanır. */
 const zorluk=(L,p)=>{const k=1-Math.exp(-p/5),u=Math.max(0,p-7); /* u: ustalar için ek zorluk */
- L.k=k;L.u=u;L.speed=L.hiz*(1+k*1.4+p*.045+u*.05);
- L.gap=L.speed*(1-L.akis)*(2.3-k*1.3)/(1+p*.035+u*.12);   /* engeller arası süre 2,3 saniyeden başlar, hep kısalır */
+ L.k=k;L.u=u;L.speed=L.hiz*(1+k*1.15+p*.045+u*.05);
+ L.gap=L.speed*(1-L.akis)*(2.35-k*1.3)/(1+p*.045+u*.12);   /* engeller arası süre 2,3 saniyeden başlar, hep kısalır */
  L.sallan=L.sallan0*(1+k*(L.sallanArt||.75)+p*.02+u*.09);
  L.curve=L.viraj*Math.max(0,Math.min(1,p-.6))*(.35+k*.65);
  L.cift=p<1?0:Math.min(.95,.08+k*.5+p*.02);L.git=1+k*.6;return L};
@@ -34,17 +34,14 @@ const kosu=w=>{const d=DUNYA[w],L=zorluk(yerSec({akis:0,...d,w,d:0,yer0:d.yer,sa
 const FIYAT=[60,140,300,600,1100];
 /* Ana ekrandaki üç kart: küçük adımlarla 20 seviye, ilk fiyat düşük, her tur sonrası bir şey alınabilsin */
 const ANA={
- kalkis:{name:'Kalkış',info:'Daha uzağa fırla'},
  halat:{name:'Denge',info:'Yük az sallansın'},
+ kasa:{name:'Tutuş',info:'Çarpınca az yük düşsün'},
  tezgah:{name:'Kazanç',info:'Daha çok para'}};
 const ANASON=20,anaFiyat=l=>l<ANASON?Math.round(25*1.25**l/5)*5:undefined;
-/* fırlama süresi (saniye): çekiş 0-1, bu sırada çarpma yok, önüne çıkan savrulur */
-const firSure=(l,cek)=>(1+.13*l)*(.45+.55*cek);
 /* Hedef: her oyunun kendi seviyesi var, hedef durağa varınca seviye atlanır ve ödül gelir */
 const hedefDurak=s=>s+1,hedefOdul=s=>30+s*30;
 const UP={
  turbo:{name:'Turbo',info:'Para topladıkça dolar, basınca uçarsın'},
- kasa:{name:'Sağlam tutuş',info:'Çarpınca daha az yük düşer'},
  miknatis:{name:'Mıknatıs',info:'Yükü ve parayı uzaktan çeker'},
  basla:{name:'Hazır yük',info:'Yola fazladan yükle çık'},
  ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'}};
@@ -58,3 +55,10 @@ const AYAK=[{name:'Eski ayakkabı',kat:1,yuk:0,hak:0,uzun:1},
 const TURBO={dolum:.04,sure:l=>1.1+.3*l};
 /* Uçan halı: süre saniye, artış her seviyede eklenir, sans durak başına yolda çıkma olasılığı */
 const HALI={sure:3,artis:.4,fiyat:40,cok:9,sans:.45};
+
+/* Denge, oyunun kalbi: az yük kendi doğrulur, yük arttıkça doğrulmaz, yattığı yana gidip altına girmek gerekir.
+   dur: + ise kendi doğrulur, - ise devrilmeye gider. it: yana gidişin yükü ne kadar ittiği */
+const DENGE=(tur,n,p,halat)=>{const m=tur==='pasta'?2.4+Math.min(p,10)*1.15:n,y=1-.022*halat;
+ return{dur:2.2-Math.min(4.6,.36*m)*y,it:Math.min(1.05,.2+.05*m)*(1-.012*halat),ruz:Math.min(1.1,.05*m)*(1+Math.min(1.2,p*.1))*y}};
+/* yüksek kule cesaret ister: durakta puan ve para katlanır */
+const KULE=[[20,3],[15,2],[10,1.5]],kuleKat=n=>(KULE.find(k=>n>=k[0])||[0,1])[1];
