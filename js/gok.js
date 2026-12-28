@@ -33,7 +33,7 @@ vec4 arkaK(float a,float e){float p=.0011;vec4 o=vec4(uUf,0.);
  else if(uTur<2.5){float kr=smoothstep(.02,-.1,a),h3=(.018+.035*sirt(a*3.1+2.))*smoothstep(.1,-.16,a),h2=(.012+.016*sin(a*9.+3.)+.004*g1(a*120.))*kr;
   o=mix(o,vec4(uT3,1.),smoothstep(p,-p,e-h3)*step(.002,h3));o=mix(o,vec4(uT2*(.94+.12*g1(a*90.)),1.),smoothstep(p,-p,e-h2)*step(.002,h2));o=mix(o,vec4(mix(uT1*1.12,uT1*.86,smoothstep(-.004,.012,e)),1.),smoothstep(p,-p,e-.013)*smoothstep(-.09,-.03,a));}
  else{for(int i=0;i<3;i++){float f=float(i),n=i==0?34.:i==1?24.:17.,c=a*n+f*7.3,ci=floor(c),cf=fract(c),h=(i==0?.075:i==1?.045:.022)*(.55+.75*gh(ci+f*31.));float gen=.02+.1*gh(ci+f*13.);
-   float ic=step(gen,cf)*step(gen,1.-cf);h*=ic;float an=step(.8,gh(ci+f*5.))*step(abs(cf-.5),.03)*.012;vec3 k=i==0?uT3:i==1?uT2:uT1;float ys=(cf<.5+.2*(gh(ci+.7)-.5))?1.06:.93;k*=ys;
+   float ic=step(gen,cf)*step(gen,1.-cf);if(i==0)ic=1.;h*=ic;float an=step(.8,gh(ci+f*5.))*step(abs(cf-.5),.03)*.012;vec3 k=i==0?uT3:i==1?uT2:uT1;float ys=(cf<.5+.2*(gh(ci+.7)-.5))?1.06:.93;k*=ys;
    vec2 pc=vec2(cf*(i==2?9.:7.),e*(i==2?230.:330.)),pi2=floor(pc);vec2 pf=fract(pc);float cm=step(.25,pf.x)*step(pf.x,.75)*step(.3,pf.y)*step(pf.y,.75);float yan=step(.52,gh2(pi2+ci*3.+f*17.));
    k=mix(k,k*.9,cm*.7);k=mix(k,vec3(1.,.8,.46),cm*yan*uGece2*(i==0?.45:.8));o=mix(o,vec4(k,1.),smoothstep(p,-p,e-h-an)*ic);}}
  return o;}

@@ -74,3 +74,4 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #can{color:#ff6a55;font-size:21px;letter-spacing:1px;font-family:system-ui,sans-serif}
 #hud p>span{white-space:nowrap}
 @media(max-width:350px){#hud #alt{font-size:13px}#hud p{font-size:18px}}
+#bol{transition:opacity .25s}

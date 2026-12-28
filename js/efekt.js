@@ -59,7 +59,7 @@ if(uOda>.5&&vIs>.02&&vIs<1.5&&abs(vWP.x)>5.2&&vFogDepth<52.&&abs(inverseTransfor
 outgoingLight+=diffuseColor.rgb*uGece*.2;
 #endif
 /* Dengo'nun feneri: gece çevresine sıcak ışık verir */
-if(uFen.w>0.){vec3 fv=uFen.xyz-vWP;float fd=dot(fv,fv);vec3 fn=inverseTransformDirection(normal,viewMatrix);outgoingLight+=diffuseColor.rgb*vec3(1.,.56,.2)*uFen.w*(.25+.75*saturate(dot(fn,fv)*inversesqrt(fd+.01)))/(1.+fd*.16)*smoothstep(110.,10.,fd);}
+if(uFen.w>0.){vec3 fv=uFen.xyz-vWP;float fd=dot(fv,fv);vec3 fn=inverseTransformDirection(normal,viewMatrix);outgoingLight+=diffuseColor.rgb*vec3(1.,.64,.31)*uFen.w*(.25+.75*saturate(dot(fn,fv)*inversesqrt(fd+.01)))/(1.+fd*.16)*smoothstep(110.,10.,fd);}
 {float fr=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);outgoingLight+=uRim*fr*(.25+diffuseColor.rgb)*(.35+.65*saturate(normal.y+.35));
 /* seken ışık: güneşin vurduğu zeminin rengi, yere yakın ve aşağı bakan yüzeylere yansır */
 float ay=inverseTransformDirection(normal,viewMatrix).y;outgoingLight+=diffuseColor.rgb*uSek*saturate(.55-ay*.75)*exp(-max(vWP.y,0.)*.42);}
