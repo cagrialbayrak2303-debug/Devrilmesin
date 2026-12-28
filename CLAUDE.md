@@ -27,6 +27,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 ## Dosyalar
 - `js/veri.js` dünyalar, zorluk eğrisi ve güçlendirmeler; `js/oyun.js` kurallar, kontrol, çizim, ses; `stil.css` ekranlar
 - `js/uc.js` dört dünyanın 3D sahnesi (three.js, `lib/`), `js/modeller.js` 3D modeller; yalnız çizer, kural içermez. `js/cevre.js` yol kenarları ve zeminler. Ölçü Çarşı'dır: dolu ama düzenli kenar, dokulu zemin, iki yandan çerçevelenen yol; küçük dağınık süs ve çiçek konmaz. 3D açılamazsa oyun 2D çizime döner. Hareketli nesne sayısı az tutulur, dükkânlar tek geometride birleşir
+- `js/efekt.js` görüntü efektleri: kabartma, sis, ıslak yol yansıması, ışık haleleri, dokunma gölgesi, çim, yağmur, huzme, kuşlar, kurdele, katı cisim. Tam ekran geçiş (post-processing) eklenmez; yavaş telefonda önce netlik, sonra süsler (`az`), sonra gölge düşer. Trafik'te gece yağmur yağar
 - `js/ses.js` müzik ve efekt çalar; `ses/` dosyalarını `araclar/muzik.py` üretir (özgün beste, hazır kayıt yok). Ses değişince `ses.js` içindeki `?v=` de artar
 - `test/oyun.test.js` dört oyunu insana benzeyen oyuncuyla tarayıcısız oynatıp zorluğu ve kuralları denetler
 - Kurulum ya da derleme adımı yok, düz HTML ve JavaScript.
