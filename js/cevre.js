@@ -4,7 +4,7 @@ import {ucg,kume,mlz,T,PI,hash,put,yak,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,p
 import {sirt,dallar} from './efekt.js?v=22';
 const P2=PI/2,bit=g=>pisir(g,true);
 /* --- ortak parçalar --- */
-function cati(g,w,d,h,x,y,z,c,c2){const a=Math.atan2(h,d/2),l=Math.hypot(h,d/2)+.3,n=Math.round(w/.42);for(const e of[-1,1]){const oy=y+h/2-.02,oz=z+e*(d/4+.05);put(g,box(w,.12,l),c,x,oy,oz,e*a);for(let i=0;i<=n;i++)put(g,cy(.1,.1,l,6),i%2?c:c2,x-w/2+i*w/n,oy+.07,oz,P2+e*a)}put(g,cy(.13,.13,w+.1,8),c2,x,y+h+.05,z,0,0,P2);const s=new T.Shape([new T.Vector2(-d/2,0),new T.Vector2(d/2,0),new T.Vector2(0,h)]);put(g,new T.ExtrudeGeometry(s,{depth:w-.3,bevelEnabled:false}),'#efdcb9',x-(w-.3)/2,y,z,0,P2)}
+function cati(g,w,d,h,x,y,z,c,c2){const a=Math.atan2(h,d/2),l=Math.hypot(h,d/2)+.3,n=Math.round(w/.42);for(const e of[-1,1]){const oy=y+h/2-.02,oz=z+e*(d/4+.05);put(g,box(w,.12,l),c,x,oy,oz,e*a);for(let i=0;i<=n;i++)put(g,cy(.1,.1,l*.9,6),i%2?c:c2,x-w/2+i*w/n,oy+.07,oz,P2+e*a)}put(g,cy(.13,.13,w+.1,8),c2,x,y+h+.05,z,0,0,P2);const s=new T.Shape([new T.Vector2(-d/2,0),new T.Vector2(d/2,0),new T.Vector2(0,h)]);put(g,new T.ExtrudeGeometry(s,{depth:w-.3,bevelEnabled:false}),'#efdcb9',x-(w-.3)/2,y,z,0,P2)}
 function pencere(g,x,y,z,c,w=.7,h=.85){put(g,rb(w+.2,h+.2,.12,.04),'#fff8e8',x,y,z);{const k=hash(x*3.1+y*7.7+z);yak(put(g,box(w,h,.08),'#6fa6b8',x,y,z+.04),k<.3?.03:.45+k*.6)}put(g,box(.05,h,.1),'#fff8e8',x,y,z+.05);put(g,box(w,.05,.1),'#fff8e8',x,y,z+.05);if(c)for(const e of[-1,1])put(g,rb(w*.48,h+.14,.08,.03),c,x+e*(w*.76+.02),y,z+.04);put(g,box(w+.34,.09,.24),'#e7d3ae',x,y-h/2-.12,z+.08)}
 function kapi(g,x,y,z,c){put(g,rb(1.15,1.95,.14,.05),'#d8bf97',x,y+.95,z);put(g,rb(.88,1.75,.12,.05),c,x,y+.88,z+.06);for(const e of[-1,1])put(g,box(.32,.62,.05),'#ffffff',x+e*.2,y+1.22,z+.12).userData.c.set(c).multiplyScalar(1.25);put(g,k2,'#f0c860',x+.3,y+.85,z+.15,0,0,0,.05);put(g,rb(1.4,.14,.5,.04),'#d9cbb0',x,y+.05,z+.25)}
 /* gövde ve dallar uzayda büyütülür (efekt.js dallar), yapraklar dal uçlarına oturur */
@@ -80,7 +80,7 @@ function sandalye(g,x,z){put(g,rb(.56,.1,.56,.04),'#fffaf2',x,.55,z);put(g,rb(.5
 export function dugun(i){const g=yeni(),L=6;put(g,rb(L,.14,.4,.05),'#f7e3b4',0,.04,1.75);
  for(let k=0;k<4;k++)for(const z of[.55,-.65])sandalye(g,-2.1+k*1.4,z);
  /* fenerli direk ve kumaş */
- put(g,cy(.3,.36,.26,14),'#fbf1e2',-3,.13,1.45);put(g,cy(.08,.1,3.1,10),'#fbf1e2',-3,1.6,1.45);put(g,k1,'#4f8f6a',-3,3.05,1.45,0,0,0,.36,.3,.36);yak(parla(put(g,k1,'#ffe3a0',-3,3.42,1.45,0,0,0,.24,.3,.24),2.3),.01,2);
+ put(g,cy(.3,.36,.26,14),'#fbf1e2',-3,.13,1.45);put(g,cy(.08,.1,3.1,10),'#fbf1e2',-3,1.6,1.45);mlz(put(g,cy(.17,.1,.12,14),'#e3b95c',-3,3.16,1.45),.3,.7);yak(parla(put(g,K,'#ffe6b0',-3,3.42,1.45,0,0,0,.25),1.5),.9,2);mlz(put(g,k2,'#e3b95c',-3,3.68,1.45,0,0,0,.06),.3,.7);kume(g,-3,.42,1.45,.36,.26,.36,'#5a9a62',60,.24);
  for(let k=0;k<9;k++){const u=(k+.5)/9,x=-3+u*L,y=2.75-Math.sin(u*PI)*.85;put(g,rb(.74,.4,.1,.05),k%2?'#fffaf0':'#f6ead6',x,y,1.45,0,0,-Math.cos(u*PI)*.42)}
  if(i===0){agac(g,-1.2,-3.4,1.35,['#336b57','#3f7d64','#4d8f72']);for(let k=0;k<14;k++){const a=k*2.4,y=1.9+k*.17,q=1.45*Math.sqrt(Math.max(.12,1-((y-3)/1.45)**2));yak(parla(put(g,k2,'#ffdf90',-1.2+Math.cos(a)*q,y,-3.4+Math.sin(a)*q,0,0,0,.09),2.8),.01,k%2?.7:0)}}
  if(i===1){put(g,cy(1.15,1.25,.95,22),'#fdf3f2',.6,.48,-3.2);put(g,cy(1.18,1.18,.06,22),'#fff',.6,.98,-3.2);put(g,cy(.1,.16,.5,10),'#f2cf76',.6,1.25,-3.2);put(g,k1,'#e98fa4',.6,1.68,-3.2,0,0,0,.42,.34,.42);for(const a of[.4,2.5,4.6])sandalye(g,.6+Math.cos(a)*1.75,-3.2+Math.sin(a)*1.5)}

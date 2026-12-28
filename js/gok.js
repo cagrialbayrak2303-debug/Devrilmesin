@@ -47,8 +47,8 @@ vec3 gokYan(vec3 R){vec3 d=egik(R),y=egik(uGun);float e=max(d.y,0.),mu=dot(norma
 /* sis: yolun bittiği yerde her şey tam arkasındaki fona erir, kesik çizgi kalmaz */
 export const SIS=`uniform float uGz,uT,uSis,uGece;
 #define uGece2 uGece
-`+GOK+YANSI+`float sisK(vec3 w,float d){float n=.5+.5*sin(w.x*.21+uT*.25+sin((w.z-uGz)*.13));float u=smoothstep(18.,58.,d);return clamp(u*.44+.56*smoothstep(52.,65.,d)+uSis*exp(-max(w.y,0.)*.32)*(1.-exp(-max(d-13.,0.)*.045))*(.62+.38*n),0.,1.);}
-vec3 sisR(vec3 r,float d){vec3 y=kat2(uUf,parilti(dot(r,uGun)));if(d<48.)return y;return mix(y,arka(r),smoothstep(48.,62.,d));}
+`+GOK+YANSI+`float sisK(vec3 w,float d){float n=.5+.5*sin(w.x*.21+uT*.25+sin((w.z-uGz)*.13));float u=smoothstep(18.,58.,d);return clamp(u*.44+.56*smoothstep(53.,62.,d)+uSis*exp(-max(w.y,0.)*.32)*(1.-exp(-max(d-13.,0.)*.045))*(.62+.38*n),0.,1.);}
+vec3 sisR(vec3 r,float d){vec3 y=kat2(uUf,parilti(dot(r,uGun)));if(d<50.)return y;return mix(y,arka(r),smoothstep(50.,60.,d));}
 `;
 const BULUT=`uniform vec3 uBi,uBg;uniform float uBul,uYil,uDisk;
 float gurz(vec2 p){float s=0.,k=.5;for(int i=0;i<4;i++){s+=k*g2(p);p=p*2.07+vec2(3.7,9.1);k*=.5;}return s;}
@@ -78,7 +78,7 @@ export function ortam(rn){const pm=new T.PMREMGenerator(rn),S=new T.Scene(),u={}
    az, yk: göründüğü yer (radyan, + sağ); is: ışığın geldiği yön. Güneş önde görünüyorsa ışık da önden gelir, gölge oyuncuya uzar */
 const S0={
  gunduz:{ze:'#1f6fd0',or:'#5fb2ee',uf:'#d6eef6',gr:'#fff4d8',gk:.25,is:[-.5,.8,.44],ir:'#ffe9c4',ig:3.75,or2:1.05,bul:.62,bi:'#ffffff',bg:'#b9cfe6',disk:0},
- ikindi:{ze:'#3f78c4',or:'#7fb2dc',uf:'#ffdfac',gr:'#ffcf80',gk:.7,az:-.1,yk:.115,is:[-.42,.62,-.66],ir:'#ffdca0',ig:3.7,or2:1.1,bul:.38,bi:'#fff3d8',bg:'#c9a8b4',disk:.021},
+ ikindi:{ze:'#3f78c4',or:'#7fb2dc',uf:'#f3d3a2',gr:'#ffc470',gk:.42,az:-.1,yk:.115,is:[-.42,.62,-.66],ir:'#ffdca0',ig:3.7,or2:1.1,bul:.38,bi:'#fff3d8',bg:'#c9a8b4',disk:.021},
  aksam:{ze:'#4b5aa6',or:'#ee9a78',uf:'#ffcf8c',gr:'#ffa648',gk:.82,az:-.055,yk:.075,is:[-.3,.52,-.8],ir:'#ffb873',ig:3.6,or2:1.05,bul:.6,bi:'#ffd9a8',bg:'#a5688c',disk:.026},
  alaca:{ze:'#141a4a',or:'#45468f',uf:'#d99a9c',gr:'#ffd9c0',gk:.35,az:.035,yk:.125,is:[.34,.66,-.66],ir:'#fff0de',ig:1.75,or2:1.15,bul:.45,bi:'#e9a3a6',bg:'#5b4a86',disk:.02,yil:.8,gece:1},
  gece:{ze:'#070d2b',or:'#16285c',uf:'#43598f',gr:'#a9bcff',gk:.35,az:.035,yk:.13,is:[.36,.64,-.68],ir:'#a8c0ff',ig:1.35,or2:.95,bul:.42,bi:'#5c70ac',bg:'#1c2c5e',disk:.021,yil:1,gece:1}};

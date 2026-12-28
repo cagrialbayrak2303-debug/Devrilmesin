@@ -150,13 +150,13 @@ function uc(){if(mode!=='play'||serbest()||!save.hali)return;save.hali--;store()
 function turbo(){if(mode!=='play'||!save.turbo||g.trb<1||g.fir>0)return;g.trb=0;g.turbo=1;g.fir=TURBO.sure(save.turbo)*AYAK[save.ayak].uzun;g.sp=L.speed*2;say('TURBO!','#ffb62e');cal('uc',{hiz:1.25});titre([30,30,60])}
 function halCiz(){$('hn').textContent=save.hali;$('hali').classList.toggle('bos',!save.hali)}
 function finish(){
- const s=skor(),eski=save.rekor[li],rek=s>eski,ek=Math.max(1,Math.round(s/40));titre([90,50,140]);
+ const s=skor(),eski=save.rekor[li],rek=g.rek=s>eski,ek=Math.max(1,Math.round(s/40));titre([90,50,140]);
  mode='end';g.bitti=1;say(L.kayip,'#ff8a75');g.shake=1;cal(L.tur==='pasta'?'pasta':DOK[L.tur],{kis:1});cal('kayip',{sonra:.45});g.st=[0,1,2,3,4];spill(5,Math.sign(g.l)||1,L.tur==='pasta');
  g.para+=ek;save.money+=ek;if(rek)save.rekor[li]=s;store();
  $('hud').hidden=$('pause').hidden=$('hali').hidden=$('turbo').hidden=true;
  const kim=g;setTimeout(()=>{if(g!==kim)return;
   /* sandık açılır, kazanılan para içinden saçılır, sayaç birlikte döner */
-  g.san=.001;g.flas=.8;g.bits=[];cal('sandik',{sonra:.25});cal('paralar',{sonra:.6});for(let i=0;i<6;i++)setTimeout(()=>g===kim&&titre(15),650+i*230);
+  g.san=.001;g.flas=.8;g.bits=[];g.txt=[];cal('sandik',{sonra:.25});cal('paralar',{sonra:.6});for(let i=0;i<6;i++)setTimeout(()=>g===kim&&titre(15),650+i*230);
   $('eh').textContent=rek?'Yeni rekor!':L.kayip;$('skor').textContent=sayi(s)+' puan';$('end').classList.toggle('rek',rek);$('gn').textContent='+0';
   $('em').textContent=((rek?eski?'Eski rekorun '+sayi(eski)+' idi.':'':'Rekorun '+sayi(eski)+'.')+' '+(g.sev?save.seviye[li]+'. seviyeye çıktın! ':'')+(L.d?L.d+'\u00a0durak, '+g.top+' '+L.birim+' teslim.':'Durağa varınca yükün puan olur.')).trim();
   $('var').textContent='Toplam paran: '+sayi(save.money)+' lira';

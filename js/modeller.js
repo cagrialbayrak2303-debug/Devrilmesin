@@ -12,7 +12,7 @@ function pisir(grup,ao){grup.updateMatrixWorld(true);const l=[],hl=[];let isk=0;
 /* malzeme: pürüz ve metal. BOYA araba boyası, CAM cam, KROM metal */
 const mlz=(m,r,k=0)=>{m.userData.r=r;m.userData.m=k;return m};
 const yak=(m,i,h=0)=>{m.userData.i=i;m.userData.h=h;return m};
-const box=(w,h,d)=>new T.BoxGeometry(w,h,d),rb=(w,h,d,r=.06)=>new RB(w,h,d,1,Math.min(r,w/2.01,h/2.01,d/2.01)),kure=(a=18,b=13)=>new T.SphereGeometry(1,a,b),K=kure(),k1=kure(12,9),k2=kure(8,6),cy=(a,b,h,n=14)=>new T.CylinderGeometry(a,b,h,n),cap=(r,l)=>new T.CapsuleGeometry(r,l,5,14),to=(r,t,a=PI*2,n=22)=>new T.TorusGeometry(r,t,7,n,a);
+const box=(w,h,d)=>new T.BoxGeometry(w,h,d),rb=(w,h,d,r=.06)=>new RB(w,h,d,1,Math.min(r,w/2.01,h/2.01,d/2.01)),kure=(a=18,b=13)=>new T.SphereGeometry(1,a,b),K=kure(),k1=kure(12,9),k2=kure(8,6),k3=kure(11,8),cy=(a,b,h,n=14)=>new T.CylinderGeometry(a,b,h,n),cap=(r,l)=>new T.CapsuleGeometry(r,l,5,14),to=(r,t,a=PI*2,n=22)=>new T.TorusGeometry(r,t,7,n,a);
 /* serbest üçgenler: P köşeler, N normaller, C parlaklık (köşe başına bir) */
 const ucg=(P,N,C)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.BufferAttribute(new Float32Array(P),3));g.setAttribute('normal',new T.BufferAttribute(new Float32Array(N),3));g.setAttribute('renk',new T.BufferAttribute(new Float32Array(C),1));return g};
 /* yaprak kümesi: küre kabuğuna serpilmiş baklava yapraklar. Normaller küreden gelir, ışık tacın üstünde toplanır, içi koyu kalır */
@@ -74,7 +74,7 @@ function bulutG(){const g=yeni();for(const[x,y,z,s]of[[-13,21,-66,2.6],[13,24,-7
 function ayG(){const g=yeni();parla(put(g,K,'#fff3cf',9,24,-72,0,0,0,3.2),1.5);for(let i=0;i<40;i++)parla(put(g,k2,'#fff',-40+hash(i)*80,14+hash(i+50)*24,-73,0,0,0,.1+hash(i+9)*.1),1.6);return pisir(g)}
 /* --- engeller --- */
 function kayaG(){const g=yeni();put(g,DOD,'#8d8583',0,.5,0,.4,.3,.2,.9,.72,.8);put(g,DOD,'#a39a97',-.5,.25,.4,0,1,0,.38,.3,.36);return pisir(g)}
-function cukurG(){const g=yeni();put(g,new T.CircleGeometry(1,24),'#d9b78f',0,.02,0,-PI/2,0,0,1.15,.9,1);put(g,new T.CircleGeometry(.85,24),'#33241f',0,.04,0,-PI/2,0,0,1.08,.82,1);return pisir(g)}
+function cukurG(){const g=yeni(),D=(q,r,c,y,z,a,b)=>put(g,new T.CircleGeometry(r,30),c,0,y,z,-PI/2,0,0,a,b,1);put(g,to(1,.13,PI*2,26),'#b98a5c',0,.0,0,PI/2,0,0,1.1,.88,.7);D(0,.98,'#7d583a',.03,0,1.08,.86);D(0,.95,'#5a3c27',.034,.05,1.05,.8);D(0,.9,'#33201a',.038,.13,1.02,.72);D(0,.8,'#1b110e',.042,.2,1,.62);for(let i=0;i<9;i++){const a=i*.7+hash(i),q=1.12+.16*hash(i+5);put(g,DOD,i%2?'#a77c52':'#c39a6c',Math.cos(a)*q*1.08,.04,Math.sin(a)*q*.88,0,i,0,.07+.06*hash(i+9))}return pisir(g)}
 function tavukG(){const g=yeni();put(g,K,'#fffaf0',0,.62,0,0,0,0,.4,.38,.52);for(let i=0;i<3;i++)put(g,k1,'#f1e6d3',(i-1)*.12,.95,-.5,-.7,0,(1-i)*.3,.09,.3,.12);for(const e of[-1,1]){put(g,k1,'#f1e6d3',e*.36,.64,-.02,0,0,e*.2,.1,.24,.34);put(g,cy(.03,.03,.3,6),'#f0962e',e*.14,.15);put(g,box(.16,.04,.24),'#f0962e',e*.14,.02,.05);put(g,k2,'#26140e',e*.12,1.17,.53,0,0,0,.035)}put(g,k1,'#fffaf0',0,1.12,.4,0,0,0,.22,.27,.22);put(g,KON(.08,.2,8),'#f0962e',0,1.1,.68,PI/2);for(let i=0;i<3;i++)put(g,k2,'#e0463a',0,1.4-Math.abs(i-1)*.04,.3+i*.1,0,0,0,.07,.1,.07);put(g,k2,'#e0463a',0,.97,.58,0,0,0,.05,.09,.04);return pisir(g)}
 function teker(g,x,z,r=.34,w=.26){put(g,cy(r,r,w,18),'#1f1d1e',x,r,z,0,0,PI/2);const e=Math.sign(x);put(g,to(r*.86,.05,PI*2,18),'#2c2a2b',x+e*w*.42,r,z,0,PI/2);mlz(put(g,cy(r*.58,r*.58,w+.02,14),'#c9ced3',x,r,z,0,0,PI/2),.28,.9);for(let i=0;i<5;i++)put(g,box(.02,r*.42,.05),'#6b7178',x+e*(w/2+.012),r+Math.sin(i*PI*.4)*r*.3,z+Math.cos(i*PI*.4)*r*.3,-i*PI*.4+PI/2)}
 /* yan kesit: [z,y] noktaları; köşeler yuvarlatılır */
@@ -104,7 +104,7 @@ function kaykayG(){const g=yeni();put(g,rb(.66,.07,1.5,.03),'#25a5b5',0,-.05,0);
 /* kuryenin taşıma tahtası: paketler buna dizilir, askısı omuzdan geçer */
 function sirtlikG(){const g=yeni();put(g,rb(.98,.07,.86,.03),'#b87f47',0,1.38,-.78);for(const e of[-1,1]){put(g,rb(.06,.13,.88,.02),'#8f5f33',e*.5,1.4,-.78);put(g,rb(.07,.05,1.02,.02),'#5b4030',e*.25,1.36,-.02,.55);put(g,rb(.07,.66,.05,.02),'#5b4030',e*.25,1.24,.36,-.1)}put(g,rb(.62,.08,.06,.02),'#5b4030',0,1.02,.37);return pisir(g)}
 function kasaG(){const g=yeni();put(g,rb(1.25,.44,.95,.04),'#c98f52',0,.22);for(const y of[.12,.32])for(const e of[-1,1])put(g,box(1.29,.13,.03),'#e0ad6c',0,y,e*.48);for(const x of[-.58,.58])for(const e of[-1,1])put(g,box(.13,.46,.05),'#a56f3b',x,.23,e*.48);return pisir(g)}
-function meyveG(){const g=yeni();for(let a=0;a<4;a++)for(let b=0;b<3;b++)put(g,k2,'#fff',-.43+a*.287,.45,-.28+b*.28,0,0,0,.165);put(g,k1,'#fff',0,.22,.5,0,0,0,.09,.09,.03);return pisir(g)}
+function meyveG(){const g=yeni();for(let a=0;a<4;a++)for(let b=0;b<3;b++)put(g,k3,'#fff',-.43+a*.287,.45,-.28+b*.28,0,0,0,.165);put(g,k1,'#fff',0,.22,.5,0,0,0,.09,.09,.03);return pisir(g)}
 function koliG(){const g=yeni();put(g,rb(1.05,.27,.95,.03),'#ecd9b8',0,.135);put(g,box(.14,.275,.96),'#d5b98c',0,.137);return pisir(g)}
 function kapakG(){const g=yeni();put(g,rb(1.08,.09,.98,.03),'#fff',0,.25);return pisir(g)}
 /* bitişteki sandık: gövde, kapak (menteşesi arkada, y=0), yıldızlı para */

@@ -29,6 +29,8 @@ if(!dk){float on=.3/d;vec2 k=vec2(u+s*on+(b-.5)*.5-.12*sin(uT*.4+a*40.),v+y*on);
  float pe=abs(u)-(.3+.2*oH(no+5.1))+.03*sin(v*9.);vec3 pr=a<.4?vec3(.9,.35,.25):a<.7?vec3(.95,.8,.5):vec3(.35,.6,.6);pr*=.8+.2*sin(u*60.);if(oH(no+2.2)>.35)c=mix(c,pr*(.5*(1.-.7*gece)+isik*ac*gece*.75),smoothstep(0.,.02,pe));}
 return c;}
 `;
+/* yalnız kıvrım: ışıksız malzemeler (tabela) de yolla birlikte alçalır */
+export const kivrik=m=>{m.onBeforeCompile=s=>{s.uniforms.uB=U.uB;s.vertexShader='uniform float uB;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>\n${BUK}gl_Position=projectionMatrix*mvPosition;`)};m.customProgramCacheKey=()=>'kivrik';return m};
 /* ---------- Malzeme eki: kıvrım, yanan ışıklar, Fresnel kenar ışığı, sis ---------- */
 export function isle(m){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
  s.vertexShader='uniform float uB,uT,uRz,uGz;attribute float isik;attribute vec2 mal;varying float vIs;varying vec2 vMal;varying vec3 vWP;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
@@ -94,8 +96,8 @@ vec2 pz=vec2(vWP.x,vWP.z-uGz)*1.5,hc=floor(pz);float tz=uT*1.7+h2(hc)*7.;vec2 mr
 if(uYag>.01){vec3 I=normalize(vWP-cameraPosition),R=reflect(I,normalize(vec3(eg.x*.2,1.,-eg.y*.2)));float yn=R.x>0.?1.:-1.,ts=(yn*5.6-vWP.x)/(abs(R.x)<.02?.02*yn:R.x),hy=R.y*ts,hz=vWP.z+R.z*ts,uz=uGz-hz;
 float sl=uz/6.-(yn>0.?.5:0.)+.5,si=floor(sl),ic=fract(sl);int ix=int(clamp((si-uI0)*2.+(yn>0.?1.:0.),0.,31.));vec3 ne=uNe[ix];
 float ka=smoothstep(.1,.24,ic)*smoothstep(.9,.76,ic);
-vec3 yc=vec3(0.);yc+=ne*2.6*ka*smoothstep(1.8,3.,hy)*smoothstep(5.2,3.3,hy);yc+=vec3(1.,.6,.25)*.5*ka*smoothstep(.1,.8,hy)*smoothstep(2.9,1.9,hy);
-yc+=vec3(1.,.66,.3)*.22*smoothstep(3.8,4.6,hy)*smoothstep(9.,7.5,hy)*smoothstep(.25,.4,fract(ic*3.))*smoothstep(.8,.65,fract(ic*3.))*step(.45,h2(vec2(si,floor(ic*3.)+yn)));
+vec3 yc=vec3(0.);yc+=ne*2.6*ka*smoothstep(1.8,3.,hy)*smoothstep(5.2,3.3,hy);yc+=vec3(1.,.6,.25)*.3*ka*smoothstep(.1,.8,hy)*smoothstep(2.9,1.9,hy);
+yc+=vec3(1.,.66,.3)*.05*smoothstep(3.8,4.6,hy)*smoothstep(9.,7.5,hy)*smoothstep(.25,.4,fract(ic*3.))*smoothstep(.8,.65,fract(ic*3.))*step(.45,h2(vec2(si,floor(ic*3.)+yn)));
 float F=.16+.84*pow(1.-saturate(dot(-I,vec3(0.,1.,0.))),4.);yc*=smoothstep(-62.,-44.,hz);yc+=pow(gokYan(reflect(I,kivN(vec3(eg.x*.3,1.,-eg.y*.3),vFogDepth))),vec3(2.2))*max(smoothstep(6.,13.,hy),smoothstep(-44.,-62.,hz));outgoingLight+=yc*F*uYag*mix(.75,2.3,su);}
 #endif
 #include <opaque_fragment>`)};
