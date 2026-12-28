@@ -25,6 +25,22 @@ let dev=0;const skl=[0,0];for(let w=0;w<4;w++)for(const guc of[0,5])for(const DE
  skl[DENGELE?0:1]=orta(sk);if(!DENGELE){den(o.L.tur==='pasta'&&!guc||skl[0]>skl[1]*1.25,o.L.name+' dengelemek işe yaramıyor '+skl);continue}
  den(orta(dk)>=(guc?3:2),o.L.name+' fazla zor');den(orta(sr)<420,o.L.name+' fazla kolay');
 }
+// bölümler: her oyunda en az 50; oyuncu ilerledikçe biraz güçlenir, geçme oranı yine de gittikçe düşer ama sıfırlanmaz
+function bolumOyna(w,b,to,DENGELE=true){th=1+to*977+w*31+b*101;const gu=Math.min(20,Math.floor(b*.36));for(const u of['halat','tezgah','kasa'])o.save[u]=gu;o.save.miknatis=o.save.basla=Math.min(4,Math.floor(b/12));o.save.ayak=Math.min(3,Math.floor(b/16));o.save.turbo=0;o.bolum(w,b);
+ let i=0,hedef=0,gec=-1;for(;o.mode==='play'&&i<120*200;i++){const g=o.g;
+  if(i%26===0){const a=g.it.filter(e=>!e.dead&&e.k!=='hali'&&e.k!=='para'&&e.z>g.z+.3&&e.z<g.z+24);let en=1e9,bx=g.tx;const ist=g.st.length<o.L.hedef+1;
+   for(let x=-2.4;x<=2.4;x+=.2){let c=Math.abs(x-g.x)*(1+g.st.length/6);for(const e of a){const d=Math.abs(e.x-x),y=1+(e.z-g.z)*.1;if(e.k==='kasa'){if(d<.85)c-=(ist?10:-6)/y}else if(d<1.45)c+=60/y}if(c<en){en=c;bx=x}}hedef=bx+(Math.random()+Math.random()-1)*.6;gec=i+14+Math.floor(Math.random()*10)}
+  if(i===gec)g.tx=Math.max(-2.6,Math.min(2.6,hedef+(DENGELE&&Math.abs(g.l)>.18?g.l*2.6:0)));o.step(1/120)}
+ return{y:o.g.kaz||0,sr:i/120}}
+{const DB=[[1,5],[6,15],[16,25],[26,35],[36,45],[46,50]];
+ for(let w=0;w<4;w++){const oran=[];let ys=0,say=0,en=0;for(const[a,z]of DB){let n=0,k=0;for(let b=a;b<=z;b++)for(let t=0;t<(z<6||a>45?10:5);t++){const r=bolumOyna(w,b,t);n++;if(r.y)k++;ys+=r.y;say+=r.y?1:0;en=Math.max(en,r.sr)}oran.push(Math.round(100*k/n))}
+  let k0=0;for(let t=0;t<40;t++)if(bolumOyna(w,30+t%10,t,false).y)k0++;
+  console.log(`${o.L.name} bölümleri: geçme yüzdesi ${DB.map((d,i)=>d.join('-')+': '+oran[i]).join(', ')}; 30-39 dengelemeden ${Math.round(k0/.4)}; en uzun ${Math.round(en)} sn`);
+  den(oran[0]>=80,o.L.name+' ilk bölümler zor');den(oran[5]>=8&&oran[5]<=60,o.L.name+' son bölümler ayarsız '+oran[5]);den(oran[0]>oran[2]&&oran[2]>oran[5],o.L.name+' bölümler gittikçe zorlaşmıyor')}
+ // her bölüm bir öncekinden hassas; geçince sıradaki açılır, yıldız düşmez
+ for(let w=0;w<4;w++){let h=0;for(let b=1;b<=50;b++){o.bolum(w,b);den(o.L.has>h&&o.L.b===b&&o.L.hedef>0&&o.L.obs.length>0,'bölüm bozuk '+w+' '+b);h=o.L.has}}
+ o.save.yildiz=[[],[],[],[]];o.bolum(0,1);const g=o.g;g.it.length=0;g.son=1e9;while(g.st.length<o.L.yildiz[2])g.st.push(1);g.z=o.L.len+.1;o.step(1/60);den(o.mode==='end'&&o.save.yildiz[0][0]===3,'3 yıldız yazılmadı');
+ o.bolum(0,1);o.g.st.length=o.L.hedef-1;o.g.it.length=0;o.g.z=o.L.len+.1;o.step(1/60);den(o.save.yildiz[0][0]===3&&!o.g.rek,'eksik yük geçti ya da yıldız düştü');}
 // zorluk her durakta artar, köyde dört manzara sırayla gelir
 {let h=0;const y=[];for(let d=0;d<9;d++){o.git(0,d);den(o.L.speed>h,'hızlanmıyor');h=o.L.speed;y.push(o.L.yer)}den(new Set(y.slice(0,4)).size===4&&y[4]===y[0],'manzara sırası');}
 // uçan halı: engelin içinden geçer, süre bitince iner, adet düşer

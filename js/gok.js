@@ -1,7 +1,7 @@
 /* Gökyüzü: bütün ışığın tek kaynağı. Aynı gök modeli dört yere verilir:
    1) arkadaki gök ve ufuk (kubbe), 2) sis ve uzakların rengi (SIS), 3) ortam ışığı ve yansıma (ortam), 4) güneşin/ayın yönü ve rengi.
    Dünya kıvrık olduğu için yolun bittiği yer gerçek ufkun altındadır; gök uEg açısıyla oraya indirilir. */
-import {T,clamp} from './modeller.js?v=22';
+import {T,clamp} from './modeller.js?v=23';
 export const KIV=.0022;
 const V3=()=>({value:new T.Vector3()});
 /* uZe tepe, uOr orta, uUf ufuk rengi (ekran renginde); uGun güneşin göründüğü yön; uT1..3 yakın, orta, uzak arka plan */

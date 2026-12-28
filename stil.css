@@ -75,3 +75,14 @@ button:focus-visible{outline:4px solid #fff;outline-offset:2px}
 #hud p>span{white-space:nowrap}
 @media(max-width:350px){#hud #alt{font-size:13px}#hud p{font-size:18px}}
 #bol{transition:opacity .25s}
+
+/* bölümler */
+#bbas{display:flex;justify-content:space-between;align-items:baseline;margin:0 4px 10px;font-weight:800;font-size:19px;color:#8a6100}#bbas b{font-size:28px;line-height:1;color:var(--ink)}
+#bgrid,#bgrid button{touch-action:pan-y}
+#bgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px 8px;max-height:min(58dvh,470px);overflow-y:auto;overscroll-behavior:contain;padding:3px 3px 8px;position:relative}
+#bgrid button{background:#f3dcae;border-radius:15px;min-height:58px;padding:7px 0 3px;font-size:22px;line-height:1;box-shadow:0 4px 0 #d3b67c}
+#bgrid small{display:block;font-size:14px;line-height:1;margin-top:4px;color:#a5824a;letter-spacing:-.5px;font-family:system-ui,sans-serif}#bgrid small i{font-style:normal;color:#d07a00}
+#bgrid .oz{background:#ffcf8a}#bgrid .sira{background:var(--red);color:#fff;box-shadow:0 4px 0 #96201a}#bgrid .sira small{color:#ffd9c4}
+#bgrid button:disabled{background:#eadfc4;color:#9c8b6c;box-shadow:0 4px 0 #d9cba8;cursor:default}#bgrid svg{width:14px;height:14px}
+.yl{font:400 46px/1 system-ui,sans-serif;letter-spacing:4px}.yl i{font-style:normal;color:#dcc79a}.yl .d{color:#f0a000}
+#alt2 .orta{min-height:44px;margin-top:12px;font-size:17px}#sev strong{color:#a8301f}

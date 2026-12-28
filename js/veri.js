@@ -58,7 +58,34 @@ const HALI={sure:3,artis:.4,fiyat:40,cok:9,sans:.45};
 
 /* Denge, oyunun kalbi: az yük kendi doğrulur, yük arttıkça doğrulmaz, yattığı yana gidip altına girmek gerekir.
    dur: + ise kendi doğrulur, - ise devrilmeye gider. it: yana gidişin yükü ne kadar ittiği */
-const DENGE=(tur,n,p,halat)=>{const m=tur==='pasta'?2.4+Math.min(p,10)*1.15:n,y=1-.022*halat;
- return{dur:2.2-Math.min(4.6,.36*m)*y,it:Math.min(1.05,.2+.05*m)*(1-.012*halat),ruz:Math.min(1.1,.05*m)*(1+Math.min(1.2,p*.1))*y}};
+const DENGE=(tur,n,p,halat,has=1)=>{const m=tur==='pasta'?2.4+Math.min(p,10)*1.15:n,y=1-.022*halat;
+ return{dur:2.2-Math.min(4.6,.36*m)*y*has,it:Math.min(1.05,.2+.05*m)*(1-.012*halat),ruz:Math.min(1.1,.05*m)*(1+Math.min(1.2,p*.1))*y*has}};
 /* yüksek kule cesaret ister: durakta puan ve para katlanır */
 const KULE=[[20,3],[15,2],[10,1.5]],kuleKat=n=>(KULE.find(k=>n>=k[0])||[0,1])[1];
+
+/* ---------- Bölümler ----------
+   Her oyunda 50 bölüm. Bölüm: istenen yükle varışa ulaş. Fazla yük fazla yıldız, ama denge o kadar zor.
+   Zorluk tek sayıdan (0-1) gelir: hız ve engel azar azar, denge hassasiyeti (has) hepsinden çok artar. */
+const BOLUM=50,YENI=[0,3,7,12,18,25]; /* sıradaki engel kaçıncı bölümden sonra çıkar */
+const CESIT={
+ duz:{ad:''},
+ ruzgar:{ad:'Rüzgârlı',info:'Rüzgâr yükü yana iter'},
+ viraj:{ad:'Virajlı',info:'Yol kıvrılır, yük savrulur'},
+ kalabalik:{ad:'Kalabalık',info:'Engeller daha sık'},
+ dolu:{ad:'Dolu yük',info:'Yük baştan hazır, düşürme'},
+ buyuk:{ad:'Ağır yük',info:'Çok yük, uzun yol, rüzgâr'}};
+const HEDEF={kasa:[3,9],cay:[4,10],motor:[4,11],pasta:[4,10]};
+const cesit=b=>b%10===0?'buyuk':b%5===0?'dolu':b<6?'duz':{3:'ruzgar',4:'kalabalik',6:'viraj',8:'ruzgar',9:b>10?'viraj':'duz',1:b>20?'kalabalik':'duz'}[b%10]||'duz';
+const bolumZor=(L,o)=>{const u=Math.min(1,(L.b-1+o*.6)/(BOLUM-1)),c=L.cesit;
+ L.zor=u;L.k=u*.85;L.u=0;L.speed=L.hiz*(1+.62*u**.85);L.has=.78+.3*u;
+ L.gap=L.speed*(1-L.akis)*(2.45-1.1*u)/(c==='kalabalik'?1.22:1);
+ L.curve=L.viraj*Math.min(1,.12+u*1.1)*(c==='viraj'?1.9:1);
+ L.ruzgar=c==='ruzgar'?.55+.75*u:c==='buyuk'?.35+.45*u:0;
+ L.cift=L.b<5?0:.06+.55*u;L.git=1+.6*u;return L};
+const bolum=(w,b)=>{const d=DUNYA[w],i=b-1,t=i/(BOLUM-1),y=d.yer.length,c=cesit(b),[h0,h1]=HEDEF[d.tur],s=Math.floor(i/3);
+ const L={akis:0,...d,w,b,cesit:c,d:Math.floor(i/7),yer0:d.yer,sallan0:d.sallan,yer:d.yer[s%y],vakit:(y>1?s+Math.floor(s/y):s)%3,deniz:0,dag:0,gece:0};
+ Object.assign(L,GORUNUM[L.yer]);L.obs=d.engel.filter((_,k)=>i>=YENI[k]).map(e=>e[1]);
+ L.hedef=Math.round(h0+(h1-h0)*t**.8)+(c==='buyuk'?1:0);L.yildiz=[L.hedef,L.hedef+2,L.hedef+4];L.bas=c==='dolu'||c==='buyuk'?L.hedef+1:0;
+ bolumZor(L,0);L.len=Math.round(L.speed*(20+16*t+(c==='buyuk'?6:0)));return L};
+/* yeni yıldız başına ödül */
+const bolumOdul=b=>15+b*4;

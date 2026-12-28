@@ -6,7 +6,8 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Oyunun ve kahramanın adı Dengo (dengeden). Dört dünyada aynı kahraman: kasket, turkuaz yelek, mavi pantolon. Şimdilik yalnız Türkçe. Depo adı ve yayın adresi eski adla kalır.
 - Tek parmakla oynanır, herkes birkaç saniyede anlar. Telefonda çalışmalı.
 - Asıl duygu: "bir kasa daha alsam mı?" Yük büyüdükçe kazanç da devrilme tehlikesi de artar.
-- Bölüm yok: dört oyunun her biri tek, bitmeyen koşudur ve kendi rekoru vardır. Durakta yük teslim edilir (puan, para), sonra yol hızlanır, manzara ya da günün vakti değişir. Hiçbir tur boşa gitmez.
+- Dört oyunun her birinde 50 bölüm vardır (`bolum`, `js/veri.js`): istenen yükle varışa ulaş, fazla yük fazla yıldız. Bölümler gittikçe zorlaşır, en çok da denge hassaslaşır (`has`); her 5. bölüm dolu yük, her 10. ağır yük, aralarda rüzgâr, viraj, kalabalık (`CESIT`). Geçilen bölüm sıradakini açar, yıldızlar `save.yildiz` içindedir.
+- Bölümlerin yanında bitmeyen Sonsuz koşu da durur ve kendi rekoru vardır. Durakta yük teslim edilir (puan, para), sonra yol hızlanır, manzara ya da günün vakti değişir. Hiçbir tur boşa gitmez.
 - Tur sonunda sandık açılır, para saçılır, sayaç ve para sesi birlikte döner.
 - Menüde ayarlar dişlisi, mola ekranında aynı düğmeler: ses, müzik, titreşim.
 - Akıcılık görüntüden önce gelir: koşarken model kurulmaz (`UC.hazirla` menüde kurar), uzak parçalar gölgeye girmez, zemin deseni hızla orantılı bulanır, gölge kapatılırken ışık sayısı değişmez. Ayarlar ekranı son turun kare hızını gösterir.
@@ -50,5 +51,6 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 - Kullanıcının ölçüsü: "bunu işi olan biri görse"; küçük bir ağaç bile sahte dursa göze batar. Birkaç denemede düzelmeyen şey yamanmaz, sökülüp baştan yapılır. Görüntü değişince kareler taze bir gözle (alt ajan) denetlenir.
 - Kuş sürüsü ve kurdeleler sahte durduğu için kaldırıldı. Ağaç, çam, selvi, palmiye, başak tek tek yapraktan örülür (`kume`, `camG`, `palG`); araba yan kesitten çıkarılır (`kesit`).
 - Malzeme köşe başına verilir: `mlz(put(...),pürüz,metal)`. Toplanan ve çarpılan şeyler gece seçilsin diye `ML`/`MP` malzemesini kullanır.
+- Dengo yükü gerçekten tutar: eller her karede tutunma noktasına oturur (`tut`, `js/uc.js`; kol iki parçalı hesaplanır). Tepsi ve pasta başındaki bez simidin üstündedir, elleri kenarını kavrar; el arabasının kolunu, paket tahtasının kulpunu tutar. Pasta katları birbirinin üstünde durur, hiçbir yük havada kalmaz.
 - Çarpılan nesne oyuncunun içinden geçmez, ileri ve yana savrulur. Ekranda aynı anda tek yazı durur.
 - Eski kayma denemesi kendi kopyasını kullanır (`kayma/js/`), ana oyunun sürüm numarasıyla ilgisi yoktur.
