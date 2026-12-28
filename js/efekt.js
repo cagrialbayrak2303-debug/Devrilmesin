@@ -1,11 +1,11 @@
 /* Görüntü efektleri. Tam ekran geçiş (post-processing) yok: hepsi malzemenin içinde ya da tek çizimlik katmanda, telefon akıcı kalsın.
    Kural bilmez; uc.js kurar ve her karede besler. */
-import {T,PI,clamp,hash} from './modeller.js?v=20';
+import {T,PI,clamp,hash} from './modeller.js?v=21';
 
 /* ---------- Ortak değerler ----------
    uB yol kıvrımı, uGz gidilen yol, uT zaman, uGece ışıkların yanma oranı, uYag ıslaklık,
    uGun güneşin yönü, uGunR güneş çevresinin rengi, uSis alçak sis, uRim kenar ışığı */
-export const U={uB:{value:0},uGz:{value:0},uT:{value:0},uGece:{value:0},uYag:{value:0},uGun:{value:new T.Vector3(0,0,-1)},uGunR:{value:new T.Color()},uSis:{value:0},uSisR:{value:new T.Color()},uRim:{value:new T.Color()},uSag:{value:new T.Color()},
+export const U={uB:{value:0},uGz:{value:0},uT:{value:0},uGece:{value:0},uYag:{value:0},uGun:{value:new T.Vector3(0,0,-1)},uGunR:{value:new T.Color()},uSis:{value:0},uSisR:{value:new T.Color()},uRim:{value:new T.Color()},uSag:{value:new T.Color()},uSek:{value:new T.Color()},uTon:{value:new T.Color()},uRz:{value:1},
  uNe:{value:Array.from({length:32},()=>new T.Color())},uI0:{value:0}};
 const BUK='float dd=max(0.,-mvPosition.z-9.);mvPosition.x+=uB*dd*dd;mvPosition.y-=.0016*dd*dd;';
 /* hacimli sis: yere yakın yoğun, yavaşça dalgalanır; güneşe bakınca Mie saçılmasıyla (Henyey-Greenstein) parlar */
@@ -16,20 +16,29 @@ vec3 sisR(vec3 w){float mu=dot(normalize(w-cameraPosition),uGun),g=.72;vec3 m=cl
 
 /* ---------- Malzeme eki: kıvrım, yanan ışıklar, Fresnel kenar ışığı, sis ---------- */
 export function isle(m){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
- s.vertexShader='uniform float uB;attribute float isik;varying float vIs;varying vec3 vWP;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
+ s.vertexShader='uniform float uB,uT,uRz,uGz;attribute float isik;varying float vIs;varying vec3 vWP;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
 vIs=isik;vec4 wq=vec4(transformed,1.);
 #ifdef USE_INSTANCING
 wq=instanceMatrix*wq;
 #endif
-vWP=(modelMatrix*wq).xyz;${BUK}gl_Position=projectionMatrix*mvPosition;`);
- s.fragmentShader='uniform float uGece;uniform vec3 uRim;varying float vIs;varying vec3 vWP;\n'+SIS+s.fragmentShader
+vWP=(modelMatrix*wq).xyz;
+#ifdef USE_COLOR
+/* rüzgâr: yol kenarındaki yapraklar (yeşil köşeler) yükseldikçe daha çok salınır */
+if(uRz>0.&&abs(vWP.x)>4.4&&vWP.y>.9&&color.g>color.r*1.12&&color.g>color.b*1.12){float rf=vWP.x*.8+(vWP.z-uGz)*.45,ry=min(vWP.y-.9,3.)*.045*uRz;vec3 sl=vec3(sin(uT*1.7+rf)+.45*sin(uT*4.1+rf*2.3),.25*sin(uT*3.3+rf*3.),cos(uT*1.3+rf*1.4)*.6)*ry;mvPosition.xyz+=(viewMatrix*vec4(sl,0.)).xyz;}
+#endif
+${BUK}gl_Position=projectionMatrix*mvPosition;`);
+ s.fragmentShader='uniform float uGece;uniform vec3 uRim,uSek,uTon;varying float vIs;varying vec3 vWP;\n'+SIS+s.fragmentShader
   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 #ifdef USE_COLOR
 if(vIs>.01)totalEmissiveRadiance+=(vIs>1.5?vColor.rgb*1.9:vec3(1.,.62,.24)*1.25*vIs)*uGece;
 #endif`)
-  .replace('#include <opaque_fragment>',`{float fr=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);outgoingLight+=uRim*fr*(.25+diffuseColor.rgb)*(.35+.65*saturate(normal.y+.35));}
+  .replace('#include <opaque_fragment>',`{float fr=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);outgoingLight+=uRim*fr*(.25+diffuseColor.rgb)*(.35+.65*saturate(normal.y+.35));
+/* seken ışık: güneşin vurduğu zeminin rengi, yere yakın ve aşağı bakan yüzeylere yansır */
+float ay=inverseTransformDirection(normal,viewMatrix).y;outgoingLight+=diffuseColor.rgb*uSek*saturate(.55-ay*.75)*exp(-max(vWP.y,0.)*.42);}
 #include <opaque_fragment>`)
-  .replace('#include <fog_fragment>',`gl_FragColor.rgb=mix(gl_FragColor.rgb,sisR(vWP),sisK(vWP,vFogDepth));`)};return m}
+  .replace('#include <fog_fragment>',`gl_FragColor.rgb=mix(gl_FragColor.rgb,sisR(vWP),sisK(vWP,vFogDepth));
+/* renk ayarı: canlılık, hafif karşıtlık, gölgeye soğuk ışığa sıcak ton */
+{vec3 q=saturate(gl_FragColor.rgb);float l=dot(q,vec3(.3,.59,.11));q=mix(vec3(l),q,1.1);q=mix(q,q*q*(3.-2.*q),.16);gl_FragColor.rgb=saturate(q+uTon*(l-.42)*.22);}`)};return m}
 
 /* ---------- Zemin: kabartma, pürüz, köşe karartması, ıslaklık ve yansıma ---------- */
 /* Dokunun kendi deseninden ve dikişsiz gürültüden kabartma çıkarır. r,g: eğim, b: pürüz, a: su birikintisi */
@@ -76,7 +85,10 @@ export function denizM(m){isle(m);const q=m.onBeforeCompile,n=64,o=new Uint8Arra
   .replace('#include <color_fragment>',`#include <color_fragment>
 vec2 du=vec2(vWP.x,vWP.z-uGz)*.11,yo=(texture2D(uAk,du*.35).rg-.5)*.7+vec2(-.32,.05);float p1=fract(uT*.22),p2=fract(uT*.22+.5);
 dEg=(mix(texture2D(uD,du+yo*p1).rg,texture2D(uD,du+.37+yo*p2).rg,abs(1.-2.*p1))-.5)*2.;
-float kp=vWP.x-6.6-.28*sin((vWP.z-uGz)*.55+uT*.8)-.35*sin(uT*.9);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),.85*(1.-smoothstep(.0,.5,abs(kp)+dEg.x*.35))+.3*smoothstep(.55,.85,dEg.y+dEg.x)*step(6.8,vWP.x));`)
+/* sığ suda kum görünür: bakış dalga eğimiyle kırılır, dipte ışık ağı oynar */
+if(vWP.x>6.35){vec2 kr=vec2(vWP.x,vWP.z-uGz)+dEg*.55;float dr=smoothstep(6.3,8.3,vWP.x+dEg.x*.6),ag=pow(1.-abs(sin(kr.x*2.6+sin(kr.y*1.9+uT*.9))*sin(kr.y*2.3+sin(kr.x*2.1-uT*.7))),5.);vec3 kum=vec3(.7,.66,.5)*(.78+.1*sin(kr.x*7.+kr.y*2.))+vec3(.55,.6,.45)*ag*.55;diffuseColor.rgb=mix(kum*mix(vec3(.62,.95,.92),vec3(.2,.72,.8),smoothstep(6.4,7.8,vWP.x)),diffuseColor.rgb,dr);}
+float k2=vWP.x-7.7-.4*sin((vWP.z-uGz)*.4-uT*.5)-.3*sin(uT*.9+1.2);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),.4*(1.-smoothstep(0.,.18,abs(k2)+dEg.y*.5))*step(6.6,vWP.x));
+float kp=vWP.x-6.6-.28*sin((vWP.z-uGz)*.55+uT*.8)-.35*sin(uT*.9);diffuseColor.rgb=mix(diffuseColor.rgb,vec3(1.),.85*(1.-smoothstep(.0,.5,abs(kp)+dEg.x*.35))+.12*smoothstep(.6,.9,dEg.y+dEg.x)*step(6.8,vWP.x));`)
   .replace('#include <normal_fragment_maps>','if(vWP.x>6.4)normal=normalize((viewMatrix*vec4(normalize(vec3(dEg.x,1.35,-dEg.y)),0.)).xyz);')
   .replace('#include <opaque_fragment>','{float F=.05+.95*pow(1.-saturate(dot(normal,normalize(vViewPosition))),4.);if(vWP.x>6.4)outgoingLight=mix(outgoingLight,uSag,F*.6);}\n#include <opaque_fragment>')};
  m.customProgramCacheKey=()=>'deniz';return m}
@@ -148,3 +160,12 @@ export function dallar(th){const V=(x,y,z)=>new T.Vector3(x,y,z),N=[],A=[];for(l
  for(let i=0;i<5;i++)N.push({p:V(0,i*.27,0),a:i-1,n:0});
  for(let it=0;it<9&&A.length;it++){const ek=new Map();for(const a of A){let b=-1,d=1.7;N.forEach((n,i)=>{const k=n.p.distanceTo(a);if(k<d){d=k;b=i}});if(b>=0){const y=a.clone().sub(N[b].p).normalize();ek.has(b)?ek.get(b).add(y):ek.set(b,y)}}if(!ek.size)break;for(const[b,y]of ek)if(N.length<44)N.push({p:N[b].p.clone().addScaledVector(y.normalize(),.3),a:b,n:0});for(let i=A.length-1;i>=0;i--)if(N.some(n=>n.p.distanceTo(A[i])<.42))A.splice(i,1)}
  for(let i=N.length-1;i>0;i--){N[i].uc=!N[i].n;N[i].n=Math.max(1,N[i].n);if(N[i].a>=0)N[N[i].a].n+=N[i].n}return N}
+
+/* ---------- Kıvılcım: para alınca, çarpınca ve turboda. Konum işlemcide, çizim tek seferde ---------- */
+export function kivilcim(n=110){const g=kare(),a=dizi(g,'aP',n,4),b=dizi(g,'aV',n,4),l=[],m=kat(g,{vertexShader:`uniform float uB;attribute vec4 aP,aV;varying vec2 vU;varying float vR;void main(){vU=position.xy;vR=aV.w;vec4 mvPosition=viewMatrix*vec4(aP.xyz,1.);vec2 h=(viewMatrix*vec4(aV.xyz,0.)).xy;float z=length(h);vec2 y=z>.01?h/z:vec2(0.,1.);${BUK}mvPosition.xy+=y*position.y*aP.w*(1.+min(z*.35,3.))+vec2(y.y,-y.x)*position.x*aP.w;gl_Position=projectionMatrix*mvPosition;}`,
+ fragmentShader:`varying vec2 vU;varying float vR;void main(){float d=max(0.,1.-length(vU));vec3 c=vR>1.5?vec3(1.,.2,.02):vec3(1.,.5,.03);gl_FragColor=vec4(mix(c,vec3(1.,.95,.6),smoothstep(.45,.9,d))*1.5,smoothstep(0.,.35,d));${RENK}}`});
+ return{m,sac(k,x,y,z,hiz,tur=1,yay=1){for(let i=0;i<k&&l.length<n;i++){const u=Math.random()*PI*2,r=hiz*(.4+Math.random()*.7);l.push({x:x+(Math.random()-.5)*.2,y,z:z+(Math.random()-.5)*.2,a:Math.cos(u)*r*yay,b:r*(.5+Math.random()*.8),c:Math.sin(u)*r*yay+(yay<1?r:0),t:0,o:.28+Math.random()*.32,s:.07+Math.random()*.07,r:tur})}},
+ adim(dt,yol){let q=0;for(let i=l.length-1;i>=0;i--){const p=l[i];p.t+=dt;if(p.t>p.o){l.splice(i,1);continue}p.b-=11*dt;p.x+=p.a*dt;p.y+=p.b*dt;p.z+=(p.c+yol)*dt;if(p.y<.04){p.y=.04;p.b=Math.abs(p.b)*.45}a.set([p.x,p.y,p.z,p.s*(1-p.t/p.o)],q*4);b.set([p.a,p.b,p.c+yol,p.r],q*4);q++}g.instanceCount=q;m.visible=q>0;if(q)g.attributes.aP.needsUpdate=g.attributes.aV.needsUpdate=true},sil(){l.length=0}}}
+/* ---------- Rüzgârda savrulan birkaç yaprak: konumu ekran kartı hesaplar ---------- */
+export function yaprak(n=22){const g=kare(),o=dizi(g,'aP',n,4);for(let i=0;i<n;i++)o.set([(hash(i+40)-.5)*17,.6+hash(i+540)*5.5,hash(i+940)*46,hash(i+1340)],i*4);g.instanceCount=n;const m=kat(g,{side:2,uniforms:{uC1:{value:new T.Color()},uC2:{value:new T.Color()}},vertexShader:`uniform float uB,uT,uGz;uniform vec3 uC1,uC2;attribute vec4 aP;varying vec2 vU;varying vec3 vC;void main(){vU=position.xy;vC=mix(uC1,uC2,aP.w);float f=aP.w*40.,x=mod(aP.x+uT*(.7+aP.w)+9.,18.)-9.,z=mod(aP.z+uGz+uT*.6,46.)-40.,y=aP.y+sin(uT*1.6+f)*.5;float a=uT*(2.+aP.w*2.)+f,b=uT*1.7+f*2.;vec3 u=vec3(cos(a),sin(a)*.5,sin(a)*.8),v=vec3(-sin(b)*.4,cos(b),.5);vec3 p=vec3(x,y,z)+(u*position.x*.13+v*position.y*.075);vec4 mvPosition=viewMatrix*vec4(p,1.);${BUK}gl_Position=projectionMatrix*mvPosition;}`,
+ fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float d=abs(vU.y)-(1.-vU.x*vU.x)*.95;if(d>0.)discard;gl_FragColor=vec4(vC*(abs(vU.y)<.08?.8:1.),1.);${RENK}}`});return m}

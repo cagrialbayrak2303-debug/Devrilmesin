@@ -1,7 +1,7 @@
 /* Yol kenarları ve zeminler. Her parça (chunk) yolun yanına yan yana dizilir: +z yola bakar, yol kenarı z=1.9.
    Kural: iri ve düzenli biçimler, az renk; küçük dağınık süs yok. */
-import {T,PI,hash,put,yak,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=20';
-import {sirt,dallar} from './efekt.js?v=20';
+import {T,PI,hash,put,yak,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=21';
+import {sirt,dallar} from './efekt.js?v=21';
 const P2=PI/2,bit=g=>pisir(g,true);
 /* --- ortak parçalar --- */
 function cati(g,w,d,h,x,y,z,c,c2){const a=Math.atan2(h,d/2),l=Math.hypot(h,d/2)+.3,n=Math.round(w/.42);for(const e of[-1,1]){const oy=y+h/2-.02,oz=z+e*(d/4+.05);put(g,box(w,.12,l),c,x,oy,oz,e*a);for(let i=0;i<=n;i++)put(g,cy(.1,.1,l,6),i%2?c:c2,x-w/2+i*w/n,oy+.07,oz,P2+e*a)}put(g,cy(.13,.13,w+.1,8),c2,x,y+h+.05,z,0,0,P2);const s=new T.Shape([new T.Vector2(-d/2,0),new T.Vector2(d/2,0),new T.Vector2(0,h)]);put(g,new T.ExtrudeGeometry(s,{depth:w-.3,bevelEnabled:false}),'#efdcb9',x-(w-.3)/2,y,z,0,P2)}
@@ -43,7 +43,7 @@ export function sahilSag(i){const g=yeni(),L=7;for(let k=0;k<4;k++)put(g,rb(.2,1
  if(i===0){put(g,k1,'#fdf6e6',0,.12,-4,0,0,0,2,.55,.9);put(g,k1,'#d9604f',0,-.02,-4,0,0,0,2.06,.45,.95);put(g,cy(.07,.07,3.6,8),'#a4744a',.1,2,-4);const s=new T.Shape([new T.Vector2(0,0),new T.Vector2(1.7,0),new T.Vector2(0,3)]);put(g,new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false}),'#fffaf0',.2,.7,-4);put(g,new T.ExtrudeGeometry(s,{depth:.05,bevelEnabled:false}),'#4fa3b5',0,.8,-3.95,0,PI,0,.6,.75,1)}
  if(i===1){put(g,DOD,'#b7a994',-1,.05,-1.4,0,1,0,.9,.55,.7);put(g,DOD,'#c6b9a4',.6,0,-2.2,0,2,0,.7,.45,.6)}
  return bit(g)}
-export function deniz(){const g=yeni();for(const[x,w,c]of[[8.6,4.6,'#62c3d1'],[13,5,'#48b0c8'],[43,56,'#3a9dbd']])put(g,new T.PlaneGeometry(w,90,1,30),c,x,.02,-33,-P2);put(g,new T.PlaneGeometry(1.4,90,1,30),'#f6e6c2',5.6,.03,-33,-P2);put(g,new T.PlaneGeometry(.35,90,1,30),'#ffffff',6.45,.045,-33,-P2);return pisir(g)}
+export function deniz(){const g=yeni();for(const[x,w,c]of[[8.6,4.6,'#3fb9cc'],[13,5,'#2a9fc2'],[43,56,'#1f86b4']])put(g,new T.PlaneGeometry(w,90,1,30),c,x,.02,-33,-P2);put(g,new T.PlaneGeometry(1.4,90,1,30),'#f6e6c2',5.6,.03,-33,-P2);put(g,new T.PlaneGeometry(.35,90,1,30),'#ffffff',6.45,.045,-33,-P2);return pisir(g)}
 /* --- dağ --- */
 export function dag(i){const g=yeni(),L=7;cim(g,L,'#8aa261');for(const e of[-1,0,1])put(g,cy(.13,.15,.95,8),'#7d5a3c',e*2.4,.45,1.65);for(const y of[.42,.78])put(g,cy(.1,.1,L,8),y>.5?'#a67c52':'#946b45',0,y,1.65,0,0,P2);
  if(i<2){cam(g,-2.2,-.6,1.15);cam(g,.4,-1.8,1.5);cam(g,2.6,-.4+i*-.6,1);if(i)put(g,DOD,'#a3949a',-.7,.45,.3,0,1,0,.75,.6,.6)}
