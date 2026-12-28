@@ -1,6 +1,6 @@
 /* Yol kenarları ve zeminler. Her parça (chunk) yolun yanına yan yana dizilir: +z yola bakar, yol kenarı z=1.9.
    Kural: iri ve düzenli biçimler, az renk; küçük dağınık süs yok. */
-import {T,PI,hash,put,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=18';
+import {T,PI,hash,put,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=19';
 const P2=PI/2,bit=g=>pisir(g,true);
 /* --- ortak parçalar --- */
 function cati(g,w,d,h,x,y,z,c,c2){const a=Math.atan2(h,d/2),l=Math.hypot(h,d/2)+.3,n=Math.round(w/.42);for(const e of[-1,1]){const oy=y+h/2-.02,oz=z+e*(d/4+.05);put(g,box(w,.12,l),c,x,oy,oz,e*a);for(let i=0;i<=n;i++)put(g,cy(.1,.1,l,6),i%2?c:c2,x-w/2+i*w/n,oy+.07,oz,P2+e*a)}put(g,cy(.13,.13,w+.1,8),c2,x,y+h+.05,z,0,0,P2);const s=new T.Shape([new T.Vector2(-d/2,0),new T.Vector2(d/2,0),new T.Vector2(0,h)]);put(g,new T.ExtrudeGeometry(s,{depth:w-.3,bevelEnabled:false}),'#efdcb9',x-(w-.3)/2,y,z,0,P2)}

@@ -34,17 +34,14 @@ const kosu=w=>{const d=DUNYA[w],L=zorluk(yerSec({akis:0,...d,w,d:0,yer0:d.yer,sa
 const FIYAT=[60,140,300,600,1100];
 /* Ana ekrandaki üç kart: küçük adımlarla 20 seviye, ilk fiyat düşük, her tur sonrası bir şey alınabilsin */
 const ANA={
- kalkis:{name:'Kalkış',info:'Daha uzağa fırla'},
  halat:{name:'Denge',info:'Yük az sallansın'},
+ kasa:{name:'Tutuş',info:'Çarpınca az yük düşsün'},
  tezgah:{name:'Kazanç',info:'Daha çok para'}};
 const ANASON=20,anaFiyat=l=>l<ANASON?Math.round(25*1.25**l/5)*5:undefined;
-/* fırlama süresi (saniye): çekiş 0-1, bu sırada çarpma yok, önüne çıkan savrulur */
-const firSure=(l,cek)=>(1+.13*l)*(.45+.55*cek);
 /* Hedef: her oyunun kendi seviyesi var, hedef durağa varınca seviye atlanır ve ödül gelir */
 const hedefDurak=s=>s+1,hedefOdul=s=>30+s*30;
 const UP={
  turbo:{name:'Turbo',info:'Para topladıkça dolar, basınca uçarsın'},
- kasa:{name:'Sağlam tutuş',info:'Çarpınca daha az yük düşer'},
  miknatis:{name:'Mıknatıs',info:'Yükü ve parayı uzaktan çeker'},
  basla:{name:'Hazır yük',info:'Yola fazladan yükle çık'},
  ucus:{name:'Uzun uçuş',info:'Uçan halı daha uzun gider'}};
