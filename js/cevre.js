@@ -1,11 +1,11 @@
 /* Yol kenarları ve zeminler. Her parça (chunk) yolun yanına yan yana dizilir: +z yola bakar, yol kenarı z=1.9.
    Kural: iri ve düzenli biçimler, az renk; küçük dağınık süs yok. */
-import {T,PI,hash,put,yak,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=21';
-import {sirt,dallar} from './efekt.js?v=21';
+import {T,PI,hash,put,yak,yeni,rb,box,cy,to,k1,k2,K,KON,DOD,parla,pisir,tuval,rnd,tohum} from './modeller.js?v=22';
+import {sirt,dallar} from './efekt.js?v=22';
 const P2=PI/2,bit=g=>pisir(g,true);
 /* --- ortak parçalar --- */
 function cati(g,w,d,h,x,y,z,c,c2){const a=Math.atan2(h,d/2),l=Math.hypot(h,d/2)+.3,n=Math.round(w/.42);for(const e of[-1,1]){const oy=y+h/2-.02,oz=z+e*(d/4+.05);put(g,box(w,.12,l),c,x,oy,oz,e*a);for(let i=0;i<=n;i++)put(g,cy(.1,.1,l,6),i%2?c:c2,x-w/2+i*w/n,oy+.07,oz,P2+e*a)}put(g,cy(.13,.13,w+.1,8),c2,x,y+h+.05,z,0,0,P2);const s=new T.Shape([new T.Vector2(-d/2,0),new T.Vector2(d/2,0),new T.Vector2(0,h)]);put(g,new T.ExtrudeGeometry(s,{depth:w-.3,bevelEnabled:false}),'#efdcb9',x-(w-.3)/2,y,z,0,P2)}
-function pencere(g,x,y,z,c,w=.7,h=.85){put(g,rb(w+.2,h+.2,.12,.04),'#fff8e8',x,y,z);{const k=hash(x*3.1+y*7.7+z);yak(put(g,box(w,h,.08),'#6fa6b8',x,y,z+.04),k<.3?0:.45+k*.6)}put(g,box(.05,h,.1),'#fff8e8',x,y,z+.05);put(g,box(w,.05,.1),'#fff8e8',x,y,z+.05);if(c)for(const e of[-1,1])put(g,rb(w*.48,h+.14,.08,.03),c,x+e*(w*.76+.02),y,z+.04);put(g,box(w+.34,.09,.24),'#e7d3ae',x,y-h/2-.12,z+.08)}
+function pencere(g,x,y,z,c,w=.7,h=.85){put(g,rb(w+.2,h+.2,.12,.04),'#fff8e8',x,y,z);{const k=hash(x*3.1+y*7.7+z);yak(put(g,box(w,h,.08),'#6fa6b8',x,y,z+.04),k<.3?.03:.45+k*.6)}put(g,box(.05,h,.1),'#fff8e8',x,y,z+.05);put(g,box(w,.05,.1),'#fff8e8',x,y,z+.05);if(c)for(const e of[-1,1])put(g,rb(w*.48,h+.14,.08,.03),c,x+e*(w*.76+.02),y,z+.04);put(g,box(w+.34,.09,.24),'#e7d3ae',x,y-h/2-.12,z+.08)}
 function kapi(g,x,y,z,c){put(g,rb(1.15,1.95,.14,.05),'#d8bf97',x,y+.95,z);put(g,rb(.88,1.75,.12,.05),c,x,y+.88,z+.06);for(const e of[-1,1])put(g,box(.32,.62,.05),'#ffffff',x+e*.2,y+1.22,z+.12).userData.c.set(c).multiplyScalar(1.25);put(g,k2,'#f0c860',x+.3,y+.85,z+.15,0,0,0,.05);put(g,rb(1.4,.14,.5,.04),'#d9cbb0',x,y+.05,z+.25)}
 /* gövde ve dallar uzayda büyütülür (efekt.js dallar), yapraklar dal uçlarına oturur */
 const iskelet={},Yu=new T.Vector3(0,1,0);
@@ -68,7 +68,7 @@ export function sehir(i){const g=yeni(),L=6,h=[7.4,8.8,6.6,9.4,7.9][i],c=['#d98f
  put(g,rb(L-.5,2.3,.14,.04),'#fbf4e4',0,1.4,fz+.02);for(const x of[-1.75,1.75]){yak(put(g,box(1.75,1.55,.1),'#ffd98c',x,1.45,fz+.08),1);put(g,box(.06,1.55,.14),'#fbf4e4',x,1.45,fz+.1);put(g,box(1.75,.4,.12),c2,x,.5,fz+.09)}put(g,rb(1.05,2,.14,.04),c2,0,1.15,fz+.08);yak(put(g,box(.7,1.2,.1),'#ffd98c',0,1.45,fz+.13),1);neon(g,i,fz+.24);
  for(let k=0;k<6;k++){put(g,box(.84,.08,1.15),k%2?'#fffaf0':c2,-2.1+k*.84,2.42,fz+.62,.38);put(g,box(.84,.22,.06),k%2?'#fffaf0':c2,-2.1+k*.84,2.12,fz+1.15)}
  /* katlar */
- for(let y=3.75,n=0;y<h-.7;y+=1.65,n++)for(let k=0;k<3;k++){pencere(g,-1.9+k*1.9,y,fz+.02,0,.85,1);if((n+k+i)%3===0){put(g,rb(1.45,.12,.62,.04),'#fbf4e4',-1.9+k*1.9,y-.72,fz+.32);for(let q=0;q<6;q++)put(g,box(.05,.42,.05),'#51606a',-2.52+k*1.9+q*.25,y-.46,fz+.58);put(g,box(1.4,.06,.07),'#51606a',-1.9+k*1.9,y-.24,fz+.58)}}
+ for(let y=3.75,n=0;y<h-.7;y+=1.65,n++)for(let k=0;k<3;k++){pencere(g,-1.9+k*1.9,y,fz+.02,0,1.14,1.06);if((n+k+i)%3===0){put(g,rb(1.45,.12,.62,.04),'#fbf4e4',-1.9+k*1.9,y-.72,fz+.32);for(let q=0;q<6;q++)put(g,box(.05,.42,.05),'#51606a',-2.52+k*1.9+q*.25,y-.46,fz+.58);put(g,box(1.4,.06,.07),'#51606a',-1.9+k*1.9,y-.24,fz+.58)}}
  /* kaldırım ağacı ya da lamba */
  if(i%2){put(g,rb(.95,.5,.95,.08),'#b98f6b',0,.38,1.05);agac(g,0,1.05,.82)}else{put(g,cy(.14,.18,.5,8),'#46525b',0,.4,1.35);put(g,cy(.06,.08,3.9,8),'#46525b',0,2.1,1.35);put(g,rb(.1,.1,.9,.03),'#46525b',0,4,1.7);yak(parla(put(g,k1,'#fff2c4',0,3.85,2.1,0,0,0,.2),1.5),2,2.6)}
  return bit(g)}

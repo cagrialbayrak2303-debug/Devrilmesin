@@ -1,11 +1,11 @@
 /* Görüntü efektleri. Tam ekran geçiş (post-processing) yok: hepsi malzemenin içinde ya da tek çizimlik katmanda, telefon akıcı kalsın.
    Kural bilmez; uc.js kurar ve her karede besler. */
-import {T,PI,clamp,hash} from './modeller.js?v=21';
+import {T,PI,clamp,hash} from './modeller.js?v=22';
 
 /* ---------- Ortak değerler ----------
    uB yol kıvrımı, uGz gidilen yol, uT zaman, uGece ışıkların yanma oranı, uYag ıslaklık,
    uGun güneşin yönü, uGunR güneş çevresinin rengi, uSis alçak sis, uRim kenar ışığı */
-export const U={uB:{value:0},uGz:{value:0},uT:{value:0},uGece:{value:0},uYag:{value:0},uGun:{value:new T.Vector3(0,0,-1)},uGunR:{value:new T.Color()},uSis:{value:0},uSisR:{value:new T.Color()},uRim:{value:new T.Color()},uSag:{value:new T.Color()},uSek:{value:new T.Color()},uTon:{value:new T.Color()},uRz:{value:1},
+export const U={uB:{value:0},uGz:{value:0},uT:{value:0},uGece:{value:0},uYag:{value:0},uGun:{value:new T.Vector3(0,0,-1)},uGunR:{value:new T.Color()},uSis:{value:0},uSisR:{value:new T.Color()},uRim:{value:new T.Color()},uSag:{value:new T.Color()},uSek:{value:new T.Color()},uTon:{value:new T.Color()},uRz:{value:1},uOda:{value:0},
  uNe:{value:Array.from({length:32},()=>new T.Color())},uI0:{value:0}};
 const BUK='float dd=max(0.,-mvPosition.z-9.);mvPosition.x+=uB*dd*dd;mvPosition.y-=.0016*dd*dd;';
 /* hacimli sis: yere yakın yoğun, yavaşça dalgalanır; güneşe bakınca Mie saçılmasıyla (Henyey-Greenstein) parlar */
@@ -14,6 +14,26 @@ float sisK(vec3 w,float d){float n=.5+.5*sin(w.x*.21+uT*.25+sin((w.z-uGz)*.13));
 vec3 sisR(vec3 w){float mu=dot(normalize(w-cameraPosition),uGun),g=.72;vec3 m=clamp(uGunR*(1.-g*g)/pow(1.+g*g-2.*g*mu,1.5)*.075,0.,.55);return 1.-(1.-uSisR)*(1.-m);}
 `;
 
+/* Camın arkasındaki oda: gerçek oda yok, bakış ışını hayali bir kutunun duvarlarına uzatılır (interior mapping).
+   Şehirde cepheler 6 birimde bir, pencereler 1,9 arayla, katlar 1,65 yüksek */
+const ODA=`float oH(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5);}
+vec3 odaR(vec3 w,float yan,float gece){vec3 I=normalize(w-cameraPosition);float sl=(uGz-w.z)/6.-(yan>0.?.5:0.)+.5,ev=floor(sl),q=(fract(sl)-.5)*6.,wi=floor(q/1.9+.5),u=q-wi*1.9;
+bool dk=w.y<2.9;float kt=dk?-1.:floor((w.y-2.925)/1.65),v=dk?w.y-.2:w.y-2.925-kt*1.65,H=dk?2.7:1.65,R=dk?2.6:1.7;
+vec2 no=vec2(ev*7.+wi+yan*31.,kt*3.+ev);float a=oH(no),b=oH(no+9.7),d=max(I.x*yan,.03),s=-I.z,y=I.y;s=abs(s)<.001?.001:s;y=abs(y)<.001?.001:y;
+float tz=R/d,tx=((s>0.?.95:-.95)-u)/s,ty=((y>0.?H:0.)-v)/y,t=min(tz,min(tx,ty));float pu=u+s*t,pv=v+y*t,pd=d*t;
+vec3 dv=dk?mix(vec3(.95,.8,.55),vec3(.8,.9,.85),b):a<.33?vec3(.86,.66,.48):a<.66?vec3(.6,.74,.72):vec3(.86,.6,.56),r;
+if(t==tz){r=dv;if(dk){float rf=step(.5,fract(pv*1.7)*1.);r=mix(r*.8,.45+.5*vec3(oH(floor(vec2(pu*7.,pv*1.7))+no),oH(floor(vec2(pu*7.,pv*1.7))+no+3.),oH(floor(vec2(pu*7.,pv*1.7))+no+6.)),rf*step(pv,2.2)*.8);}
+ else{vec2 tb=abs(vec2(pu-(b-.5)*.8,pv-1.02));r=mix(r,vec3(.98,.94,.84),step(max(tb.x-.27,tb.y-.2),0.));r=mix(r,mix(vec3(.3,.5,.62),vec3(.85,.5,.3),a),step(max(tb.x-.21,tb.y-.14),0.));
+  vec2 kn=vec2(abs(pu+(b-.5)*.5)-.52,pv-.52);r=mix(r,mix(vec3(.62,.25,.22),vec3(.24,.42,.5),b),step(max(kn.x,kn.y),0.));
+  if(b>.62){vec2 in2=vec2(pu-.5*sin(uT*.35+a*40.),pv);float ad=min(length((in2-vec2(0.,.98))*vec2(1.,.9))-.12,max(abs(in2.x)-.17,in2.y-.86));r=mix(r,vec3(.16,.12,.14),smoothstep(.03,0.,ad));}}}
+else if(t==ty)r=y>0.?vec3(.97,.92,.82):mix(vec3(.55,.36,.22),vec3(.44,.28,.18),step(.5,fract(pu*3.)));
+else{r=dv*.7;vec2 dl=vec2(pd-.95,pv-.55);r=mix(r,mix(vec3(.42,.2,.12),vec3(.16,.3,.36),b),step(max(abs(dl.x)-.42,abs(dl.y)-.55),0.));vec2 tb=abs(vec2(pd-.4,pv-1.12));r=mix(r,vec3(.95,.9,.78),step(max(tb.x-.17,tb.y-.17),0.));r=mix(r,mix(vec3(.75,.3,.2),vec3(.2,.45,.4),a),step(max(tb.x-.12,tb.y-.12),0.));}
+float lm=exp(-2.2*length(vec3(pu,pv-H*.86,pd-R*.5)));float ac=dk?1.:step(.3,oH(no+.37));vec3 isik=mix(vec3(1.,.6,.2),vec3(.3,.5,1.),step(.86,a)*(.75+.25*sin(uT*9.+sin(uT*5.)*3.)));
+vec3 c=r*(vec3(.4,.43,.47)*(1.-.72*gece)*exp(-pd*.55)+isik*ac*gece*(.75+2.6*lm));
+if(!dk){float on=.3/d;vec2 k=vec2(u+s*on+(b-.5)*.5-.12*sin(uT*.4+a*40.),v+y*on);if(b>.6&&on<t){float ad=min(length((k-vec2(0.,1.))*vec2(1.,.9))-.13,max(abs(k.x)-.2,k.y-.86));c=mix(c,vec3(.1,.06,.09)+.05*ac,smoothstep(.03,0.,ad));}
+ float pe=abs(u)-(.3+.2*oH(no+5.1))+.03*sin(v*9.);vec3 pr=a<.4?vec3(.9,.35,.25):a<.7?vec3(.95,.8,.5):vec3(.35,.6,.6);pr*=.8+.2*sin(u*60.);if(oH(no+2.2)>.35)c=mix(c,pr*(.5*(1.-.7*gece)+isik*ac*gece*.75),smoothstep(0.,.02,pe));}
+return c;}
+`;
 /* ---------- Malzeme eki: kıvrım, yanan ışıklar, Fresnel kenar ışığı, sis ---------- */
 export function isle(m){m.onBeforeCompile=s=>{Object.assign(s.uniforms,U);
  s.vertexShader='uniform float uB,uT,uRz,uGz;attribute float isik;varying float vIs;varying vec3 vWP;\n'+s.vertexShader.replace('#include <project_vertex>',`#include <project_vertex>
@@ -27,12 +47,16 @@ vWP=(modelMatrix*wq).xyz;
 if(uRz>0.&&abs(vWP.x)>4.4&&vWP.y>.9&&color.g>color.r*1.12&&color.g>color.b*1.12){float rf=vWP.x*.8+(vWP.z-uGz)*.45,ry=min(vWP.y-.9,3.)*.045*uRz;vec3 sl=vec3(sin(uT*1.7+rf)+.45*sin(uT*4.1+rf*2.3),.25*sin(uT*3.3+rf*3.),cos(uT*1.3+rf*1.4)*.6)*ry;mvPosition.xyz+=(viewMatrix*vec4(sl,0.)).xyz;}
 #endif
 ${BUK}gl_Position=projectionMatrix*mvPosition;`);
- s.fragmentShader='uniform float uGece;uniform vec3 uRim,uSek,uTon;varying float vIs;varying vec3 vWP;\n'+SIS+s.fragmentShader
+ s.fragmentShader='uniform float uGece,uOda;uniform vec3 uRim,uSek,uTon;varying float vIs;varying vec3 vWP;\n'+SIS+ODA+s.fragmentShader
   .replace('#include <emissivemap_fragment>',`#include <emissivemap_fragment>
 #ifdef USE_COLOR
 if(vIs>.01)totalEmissiveRadiance+=(vIs>1.5?vColor.rgb*1.9:vec3(1.,.62,.24)*1.25*vIs)*uGece;
 #endif`)
-  .replace('#include <opaque_fragment>',`{float fr=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);outgoingLight+=uRim*fr*(.25+diffuseColor.rgb)*(.35+.65*saturate(normal.y+.35));
+  .replace('#include <opaque_fragment>',`
+#ifdef USE_COLOR
+if(uOda>.5&&vIs>.02&&vIs<1.5&&abs(vWP.x)>5.2&&vFogDepth<52.&&abs(inverseTransformDirection(normal,viewMatrix).x)>.7){float yn=vWP.x>0.?1.:-1.;vec3 I=normalize(vWP-cameraPosition);float F=(.05+.42*pow(1.-saturate(abs(I.x)),4.))*(1.-.7*uGece);outgoingLight=mix(outgoingLight,mix(odaR(vWP,yn,uGece),uSisR*(.9-.55*uGece),F),smoothstep(52.,38.,vFogDepth));}
+#endif
+{float fr=pow(1.-saturate(dot(normal,normalize(vViewPosition))),3.);outgoingLight+=uRim*fr*(.25+diffuseColor.rgb)*(.35+.65*saturate(normal.y+.35));
 /* seken ışık: güneşin vurduğu zeminin rengi, yere yakın ve aşağı bakan yüzeylere yansır */
 float ay=inverseTransformDirection(normal,viewMatrix).y;outgoingLight+=diffuseColor.rgb*uSek*saturate(.55-ay*.75)*exp(-max(vWP.y,0.)*.42);}
 #include <opaque_fragment>`)
@@ -169,3 +193,9 @@ export function kivilcim(n=110){const g=kare(),a=dizi(g,'aP',n,4),b=dizi(g,'aV',
 /* ---------- Rüzgârda savrulan birkaç yaprak: konumu ekran kartı hesaplar ---------- */
 export function yaprak(n=22){const g=kare(),o=dizi(g,'aP',n,4);for(let i=0;i<n;i++)o.set([(hash(i+40)-.5)*17,.6+hash(i+540)*5.5,hash(i+940)*46,hash(i+1340)],i*4);g.instanceCount=n;const m=kat(g,{side:2,uniforms:{uC1:{value:new T.Color()},uC2:{value:new T.Color()}},vertexShader:`uniform float uB,uT,uGz;uniform vec3 uC1,uC2;attribute vec4 aP;varying vec2 vU;varying vec3 vC;void main(){vU=position.xy;vC=mix(uC1,uC2,aP.w);float f=aP.w*40.,x=mod(aP.x+uT*(.7+aP.w)+9.,18.)-9.,z=mod(aP.z+uGz+uT*.6,46.)-40.,y=aP.y+sin(uT*1.6+f)*.5;float a=uT*(2.+aP.w*2.)+f,b=uT*1.7+f*2.;vec3 u=vec3(cos(a),sin(a)*.5,sin(a)*.8),v=vec3(-sin(b)*.4,cos(b),.5);vec3 p=vec3(x,y,z)+(u*position.x*.13+v*position.y*.075);vec4 mvPosition=viewMatrix*vec4(p,1.);${BUK}gl_Position=projectionMatrix*mvPosition;}`,
  fragmentShader:`varying vec2 vU;varying vec3 vC;void main(){float d=abs(vU.y)-(1.-vU.x*vU.x)*.95;if(d>0.)discard;gl_FragColor=vec4(vC*(abs(vU.y)<.08?.8:1.),1.);${RENK}}`});return m}
+
+/* ---------- Duman ve toz: yumuşak topaklar büyür, yükselir, dağılır ---------- */
+export function duman(n=70){const g=kare(),a=dizi(g,'aP',n,4),b=dizi(g,'aC',n,4),l=[],m=kat(g,{vertexShader:`uniform float uB;attribute vec4 aP,aC;varying vec2 vU;varying vec4 vC;void main(){vU=position.xy;vC=aC;vec4 mvPosition=viewMatrix*vec4(aP.xyz,1.);${BUK}mvPosition.xy+=position.xy*aP.w;gl_Position=projectionMatrix*mvPosition;}`,
+ fragmentShader:`uniform float uT;varying vec2 vU;varying vec4 vC;void main(){float r=length(vU),k=atan(vU.y,vU.x),s=.82+.09*sin(k*3.+vC.r*40.+uT*1.3)+.07*sin(k*5.-uT);float d=smoothstep(s,s*.25,r);if(d<.01)discard;vec3 c=vC.rgb*(.82+.3*smoothstep(-.6,.8,vU.y-vU.x*.4));gl_FragColor=vec4(c,d*vC.a);${RENK}}`});m.renderOrder=4;
+ return{m,sac(k,x,y,z,o){for(let i=0;i<k&&l.length<n;i++)l.push({x:x+(Math.random()-.5)*(o.g||.4),y:y+Math.random()*.15,z:z+(Math.random()-.5)*(o.g||.4),a:(Math.random()-.5)*(o.h||1),b:(o.y||.8)*(.5+Math.random()),c:(Math.random()-.5)*(o.h||1),t:0,o:(o.o||.8)*(.7+Math.random()*.6),s:(o.s||.3)*(.7+Math.random()*.6),r:o.r,p:o.p||.5})},
+ adim(dt,yol){let q=0;for(let i=l.length-1;i>=0;i--){const p=l[i];p.t+=dt;if(p.t>p.o){l.splice(i,1);continue}const f=Math.exp(-dt*2);p.a*=f;p.c*=f;p.b*=Math.exp(-dt);p.x+=p.a*dt;p.y+=p.b*dt;p.z+=(p.c+yol)*dt;const u=p.t/p.o;a.set([p.x,p.y,p.z,p.s*(.5+1.7*Math.sqrt(u))],q*4);b.set([p.r.r,p.r.g,p.r.b,p.p*Math.min(1,u*8)*(1-u)**1.3],q*4);q++}g.instanceCount=q;m.visible=q>0;if(q)g.attributes.aP.needsUpdate=g.attributes.aC.needsUpdate=true},sil(){l.length=0}}}
