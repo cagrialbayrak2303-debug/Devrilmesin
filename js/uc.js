@@ -1,9 +1,9 @@
 /* 3D sahne (three.js). Kuralları bilmez: oyun.js'in g durumunu okur ve çizer. Modeller modeller.js'te.
    Dengo hep z=0'da durur, dünya ona doğru akar. Cihaz açamazsa oyun 2D çizime döner. */
-import * as M3 from './modeller.js?v=24';
-import * as C from './cevre.js?v=24';
-import * as E from './efekt.js?v=24';
-import * as GK from './gok.js?v=24';
+import * as M3 from './modeller.js?v=25';
+import * as C from './cevre.js?v=25';
+import * as E from './efekt.js?v=25';
+import * as GK from './gok.js?v=25';
 const {T,PI,clamp,hash,cy,to,FR,KAT}=M3;
 /* Her yerin görünüşü. yan: yolun iki yanına dizilen parçalar, sag: varsa sağ yanın parçaları, boy: parça boyu */
 const S4=f=>[0,1,2,3].map(i=>()=>f(i));

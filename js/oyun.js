@@ -101,6 +101,8 @@ function spill(k,dir,pasta){
 }
 /* tek seferde tek yazı: yenisi eskisinin yerine geçer, üst üste binmez */
 const say=(s,col='#fff')=>{g.txt=[{s,col,t:0}]};
+/* parmak: yolun kenarında da kaydırdığı kadar yükü düzeltir */
+const kay=d=>{const t=clamp(g.tx+d,-2.65,2.65);g.tas=(g.tas||0)+d-(t-g.tx);g.tx=t};
 function step(dt){
  g.t+=dt;if(g.san)g.san+=dt;g.hurt=Math.max(0,g.hurt-dt*(1+L.u*.15));g.shake=Math.max(0,g.shake-dt*2.4);g.pop=Math.max(0,g.pop-dt*5);g.flas=Math.max(0,g.flas-dt*2.2);
  for(const b of g.bits){b.t+=dt;b.vy+=900*dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.a+=b.va*dt;if(b.y>H*(B+.04)&&b.vy>0&&b.t<1.2){b.vy*=-.35;b.vx*=.6;b.va*=.5}}
@@ -110,17 +112,25 @@ function step(dt){
  g.sp+=(want-g.sp)*Math.min(1,dt*(run?2.2:3.5));const pz=g.z;g.z+=g.sp*dt;g.curve=curveAt(g.z);
  if(mode==='menu'){g.tx=Math.sin(g.t*.9)*1.1;while(g.st.length<8)g.st.push(g.st.length%5)}
  const v0=g.vx,x0=g.x;/* vi: parmağın istediği hız. Yol kenarında da sayılır ki orada yük düzeltilebilsin */
- g.vi=(g.vi||0)+(clamp((g.tx-g.x)*8,-10,10)-(g.vi||0))*Math.min(1,dt*11);g.x=clamp(g.x+g.vi*dt,-2.65,2.65);g.vx=dt>0?(g.x-x0)/dt:0;if(Math.abs(g.tx)>2.65)g.tx-=Math.sign(g.tx)*Math.min(Math.abs(g.tx)-2.65,dt*1.1);
+ g.vi=(g.vi||0)+(clamp((g.tx-g.x)*8,-10,10)-(g.vi||0))*Math.min(1,dt*11);g.x=clamp(g.x+g.vi*dt,-2.65,2.65);g.vx=dt>0?(g.x-x0)/dt:0;
  const n=g.st.length;
  if(mode==='play'){
   const D=DENGE(L.tur,n,L.b?L.zor*(L.tur==='pasta'?5.6:9):L.d+oran(),save.halat,L.has),q=serbest()?.15:1,r=Math.sin(g.t*.83+1)*.6+Math.sin(g.t*1.37)*.4;
-  /* ters yana gidiş yükü hızla ortaya getirir ve orada bırakır; aynı yana gidiş biraz daha yatırır */
-  const ters=g.vi*g.l<0&&Math.abs(g.vi)>.8,gu=ters?clamp((Math.abs(g.vi)-.8)/2.2,0,1):0;if(ters&&Math.abs(g.l)>.12)g.duz=.35;else g.duz=Math.max(0,(g.duz||0)-dt);
-  g.lv+=(-D.dur*g.l*(1-gu)-1.3*g.lv-gu*(DUZ[0]*g.l+DUZ[1]*g.lv)+(ters||g.duz>0?0:clamp(g.vx,-3.6,3.6)*D.it*q)+(r*D.ruz-g.curve*D.it*1.1)*q*(1-gu*.8))*dt;
+  /* Denge: parmak yükün yattığı yanın tersine kaydığı an düzelme hakkı birikir (g.hak). Hak bitene kadar yük ortaya döner ve
+     bu sırada hiçbir şey onu geri yatıramaz; hak yalnız gerçek parmak yolundan gelir, hızından değil. Aynı yana gitmek hakkı siler ve yükü yatırır */
+  const dp=g.tx-(g.txo??g.tx)+(g.tas||0),l0=g.l;g.tas=0;
+  if(dp*g.l<0)g.hak=Math.min(Math.abs(g.l)+.15,(g.hak||0)+Math.abs(dp)*DUZ[0]*(1+Math.abs(g.l)));else if(dp)g.hak=Math.max(0,(g.hak||0)-Math.abs(dp)*DUZ[0]);
+  /* düzelten koşu sürdükçe yük ortada kalır: aynı kaydırma onu öbür yana devirmez */
+  if(g.hak>0)g.kor=Math.sign(dp)||g.kor;else if(dp&&g.duz>0){if(dp*g.kor>0)g.duz=.8;else g.kor=0}
+  if(g.hak>0&&Math.abs(g.l)>.04){g.duz=.8;if(g.lv*g.l>0)g.lv*=Math.exp(-dt*45);g.lv-=(DUZ[1]*g.l+DUZ[2]*g.lv)*dt;const y=g.l+g.lv*dt;g.hak-=Math.max(0,Math.abs(l0)-Math.abs(y));if(g.hak<=0||y*g.l<=0){g.hak=0;g.lv*=.15}}
+  else{g.hak=0;g.duz=Math.max(0,(g.duz||0)-dt);
+   g.lv+=(-D.dur*g.l*(1-g.duz/.8)-1.3*g.lv+(g.duz>.35?0:clamp(g.vx,-3.6,3.6)*D.it*q)+(r*D.ruz-g.curve*D.it*1.1)*q*(1-g.duz/.8))*dt;}
+  /* yük insanın yetişeceği hızla yatar: eli duran da en az bir saniyeye yakın zaman bulur; yattığı yana koşan daha hızlı devirir */
+  {const m=g.vx*g.l>0&&Math.abs(g.vx)>.6?2.4:1.35;if(Math.abs(g.l)>.3&&g.lv*g.l>0&&Math.abs(g.lv)>m)g.lv=Math.sign(g.lv)*m}
   /* rüzgâr: esip durur, her esişte yön değiştirebilir; yükü olan herkesi iter */
-  if(L.ruzgar){const e=Math.sin(g.t*1.15-1.2),y=Math.sin(Math.floor((g.t*1.15-1.2)/(Math.PI*2))*7.3+L.b)>0?1:-1;g.es=e>0?y*e*e:0;g.lv+=g.es*L.ruzgar*Math.min(1,.35+n*.07)*q*dt}
+  if(L.ruzgar&&!(g.hak>0)){const e=Math.sin(g.t*1.15-1.2),y=Math.sin(Math.floor((g.t*1.15-1.2)/(Math.PI*2))*7.3+L.b)>0?1:-1;g.es=e>0?y*e*e:0;g.lv+=g.es*L.ruzgar*Math.min(1,.35+n*.07)*q*(1-(g.duz||0)/.8)*dt}
  }else g.lv+=(-24*g.l-1.25*g.lv-(g.vx-v0)/Math.max(dt,.001)*.2)*dt;
- g.l+=g.lv*dt;
+ g.l+=g.lv*dt;g.txo=g.tx;
  /* uçuş: engellere takılmaz, yük durulur, yükler uzaktan gelir */
  if(g.fir>0){g.fir=Math.max(0,g.fir-dt);g.l*=1-dt*3;if(!g.fir){g.hurt=.6;g.turbo=0}}
  if(g.hava>0){g.hava-=dt;g.l*=1-dt*2.5;if(g.hava<=0){g.hava=0;g.hurt=.49;cal('in',{ses:.8})}}
@@ -236,7 +246,7 @@ function menu(t){
 /* ---------- Kontrol ---------- */
 let px=null;const keys={};
 cv.addEventListener('pointerdown',e=>{px=e.clientX;try{cv.setPointerCapture(e.pointerId)}catch(_){}g.drag=true});
-cv.addEventListener('pointermove',e=>{if(px===null||mode!=='play')return;g.tx=clamp(g.tx+(e.clientX-px)/s0*1.25,-3.1,3.1);px=e.clientX});
+cv.addEventListener('pointermove',e=>{if(px===null||mode!=='play')return;kay((e.clientX-px)/s0*1.25);px=e.clientX});
 for(const e of['pointerup','pointercancel'])cv.addEventListener(e,()=>px=null);
 addEventListener('keydown',e=>{keys[e.key]=1;if(e.key===' '&&mode==='play'){e.preventDefault();uc()}if(e.key==='t')turbo();if(e.key.startsWith('Arrow')){e.preventDefault();if(mode==='play')g.drag=true}});addEventListener('keyup',e=>keys[e.key]=0);
 $('play').onclick=()=>{wake();start()};$('sec').onclick=()=>bolumler();$('bkapat').onclick=()=>menu('yol');$('sonsuz').onclick=()=>{wake();bo=0;start()};$('shop').onclick=()=>menu('atolye');$('t-atolye').onclick=()=>menu(tab==='atolye'?'yol':'atolye');
@@ -407,7 +417,7 @@ function frame(t){
  borc+=Math.min(.13,(t-last)/1000||.016);last=t;
  /* kare süresi yumuşatılır: tek tük geciken kare yolu sıçratmaz, toplam süre değişmez */
  ort+=(borc-ort)*.12;const dt=borc>.1?borc:Math.min(borc+.004,ort+(borc-ort)*.3);borc-=dt;
- if(mode==='play'){const k=(keys.ArrowRight||0)-(keys.ArrowLeft||0);if(k)g.tx=clamp(g.tx+k*dt*6,-3.1,3.1)}
+ if(mode==='play'){const k=(keys.ArrowRight||0)-(keys.ArrowLeft||0);if(k)kay(k*dt*6)}
  if(self.Ses){Ses.muzik(EZGI[L.tur]);Ses.tempo(mode==='play'?1+Math.min(.16,L.k*.18)+(serbest()?.05:0):mode==='end'?.96:1)}
  if(!document.hidden){if(mode!=='dur'){/* ekran yavaşlasa da oyun hızı aynı kalır */const k=Math.max(2,Math.ceil(dt/.012));for(let i=0;i<k&&mode!=='dur';i++)step(dt/k)}draw();if(sn!==g.st.length)$('n').textContent=sn=g.st.length;if(mode==='play'&&t-sp1>120){sp1=t;const s=sayi(skor());if(s!==ss)$('puan').textContent=ss=s;if(sm!==save.money)$('para').textContent=(sm=save.money)+' lira'}if(g.san)$('gn').textContent='+'+sayi(Math.round(g.para*clamp((g.san-.6)/1.5,0,1)));const tk=g.turbo?1:+g.trb.toFixed(2);if(tk!==tk0){$('turbo').style.setProperty('--k',tk0=tk);$('turbo').classList.toggle('dolu',tk===1)}$('hali').style.setProperty('--k',g.hava>0?g.hava/g.sure:0);const ky=mode==='play'&&L.len-g.z<48;if(ky!==kpY)$('bol').style.opacity=(kpY=ky)?0:1;const w=oran().toFixed(3);if(w!==bw)$('fill').style.transform='scaleX('+(bw=w)+')'}
  requestAnimationFrame(frame);
