@@ -43,7 +43,7 @@ Yanıtlar Türkçe, kısa ve sade olsun.
 
 ## Yön kararı (28 Aralık 2026)
 - Asıl oyun budur: yoldan kasa, çay, paket topla, **yük arttıkça dengede tut**. Kayma denemesi (`kayma/`) bırakıldı, ana oyuna karıştırılmaz.
-- Denge gerçek olmalı: az yük kendi doğrulur, çok yük doğrulmaz (`DENGE`). Kural tek ve her yerde aynı: yük sola yattıysa sağa git, hızla düzelir; sağa yattıysa sola (`DUZ`). Aynı yana gitmek daha çok yatırır. Düzelme parmağın kaydığı yoldan gelir (`g.hak`), hızından değil; başlayınca yarım kalmaz, öbür yana savurmaz. Eli duran oyuncuda yük en az 0,7 saniyede devrilir. Sınav bunu gerçek parmak hızıyla, en zor bölümde de dener. Ekrandaki ok gidilecek yönü gösterir. 29 Aralık'ta kullanıcı istedi: eski "altına gir" kuralı ters geliyordu.
+- Denge gerçek terazidir (`DENGE`, `TER`, 29 Aralık'ta kullanıcı tarif etti, dört oyunda aynı): dururken ve yavaş kayarken hiç bozulmaz; hızlı sağa geçilirse yük sola, hızlı sola geçilirse sağa düşer. Sola düşerken sola gidip altına girilir ve toparlanır; fazla hızlı girilirse bu kez sağa yatar. Çok hassastır, yük ve bölüm arttıkça güvenli hız düşer. Kendi kendine sallanma, otomatik düzelme ve ters yana kaçınca düzelme EKLENMEZ (denendi, saçma bulundu). Yalnız adı yazan bölümlerde rüzgâr ve viraj yükü iter. Ekrandaki ok altına girilecek yönü gösterir. Sınav bu kuralları tek tek dener.
 - Yük `DEV` kadar yatınca devrilir ve durduğu yerden, yattığı yana doğru düşer; ortaya ışınlanıp havaya fırlamaz. Dengelemeyen oyuncu belirgin biçimde kötü skor yapmalı, sınav bunu ölçer.
 - Dengo eski ayakkabıyla koşarak başlar; paten, kaykay ve turbo sonradan parayla alınır, hazır verilmez.
 - Kule devrilince yükün hepsi düşer ve üç candan biri gider. Puan taşınan yükten gelir; 10, 15, 20 yükte çarpan artar (`KULE`).

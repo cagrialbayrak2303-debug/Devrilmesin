@@ -56,15 +56,16 @@ const TURBO={dolum:.04,sure:l=>1.1+.3*l};
 /* Uçan halı: süre saniye, artış her seviyede eklenir, sans durak başına yolda çıkma olasılığı */
 const HALI={sure:3,artis:.4,fiyat:40,cok:9,sans:.45};
 
-/* Denge, oyunun kalbi: az yük kendi doğrulur, yük arttıkça doğrulmaz. Kural tek: yük sola yattıysa sağa git, hızla düzelir; sağa yattıysa sola.
-   dur: + ise kendi doğrulur, - ise devrilmeye gider. it: yana gidişin yükü ne kadar ittiği */
-/* yükün yatma isteği: üst sınır ve yük başına; sonra sallantı için aynısı */
-const ZR=[8,1.1,6,.65];
-const DENGE=(tur,n,p,halat,has=1)=>{const m=tur==='pasta'?2.4+Math.min(p,10)*1.15:n,y=1-.022*halat;
- return{dur:2.2-Math.min(ZR[0],ZR[1]*m)*y*has,it:Math.min(1.05,.2+.05*m)*(1-.012*halat),ruz:Math.min(ZR[2],ZR[3]*m)*(1+Math.min(1.2,p*.1))*y*has}};
-/* yüksek kule cesaret ister: durakta puan ve para katlanır */
-/* DUZ: ters yana kayan parmağın bir birimi yükü kaç birim doğrultur, düzelme gücü ve sönümü. DEV: yük bu kadar yatınca devrilir (1 üstü kırmızı bölge, hâlâ kurtarılır) */
-const DUZ=[1.8,150,23],DEV=tur=>tur==='kasa'||tur==='motor'?1.5:1.3;
+/* Denge, oyunun kalbi: gerçek terazi.
+   Dururken ve yavaş kayarken (vs altı) denge hiç bozulmaz. Hızlı sağa geçilirse yük sola düşer, hızlı sola geçilirse sağa.
+   Sola düşen yükü sola gidip altına girerek toplarsın; gereğinden hızlı gidersen bu kez sağa yatar.
+   b: bu kadar yatıklık kendiliğinden oturur, ötesi kendi ağırlığıyla düşer. a: düşme isteği (- ise yük hafif, kendi doğrulur).
+   vs: güvenli hız. it: hızlı geçişin savurması. al: altına girmenin toparlaması. has: bölümün hassasiyeti */
+const DENGE=(tur,n,p,halat,has=1)=>{const m=tur==='pasta'?4+Math.min(p,10)*.8:n,f=Math.min(1.15,(m+3)/15),y=1-.01*halat;
+ return{b:.26-.07*f-.004*Math.min(p,10),a:(TER.a0+TER.a*f)*(f>.3?y*has:1),vs:(TER.vs-.6*f-.06*Math.min(p,12))*(1+.012*halat),it:(TER.it+.55*f)*y*has,al:TER.al+.7*f}};
+const TER={a0:-1,a:4.6,vs:2.6,it:1.3,al:1.6,son:2.2};
+/* DEV: yük bu kadar yatınca devrilir */
+const DEV=tur=>tur==='kasa'||tur==='motor'?1.5:1.3;
 const KULE=[[20,3],[15,2],[10,1.5]],kuleKat=n=>(KULE.find(k=>n>=k[0])||[0,1])[1];
 
 /* ---------- Bölümler ----------
@@ -81,9 +82,9 @@ const CESIT={
 const HEDEF={kasa:[3,19],cay:[4,14],motor:[4,11],pasta:[4,15]};
 const cesit=b=>b%10===0?'buyuk':b%5===0?'dolu':b<6?'duz':{3:'ruzgar',4:'kalabalik',6:'viraj',8:'ruzgar',9:b>10?'viraj':'duz',1:b>20?'kalabalik':'duz'}[b%10]||'duz';
 const bolumZor=(L,o)=>{const u=Math.min(1,(L.b-1+o*.6)/(BOLUM-1)),c=L.cesit;
- L.zor=u;L.k=u*.85;L.u=0;L.speed=L.hiz*(1+.85*u**.9);L.has=.75+.7*u;
+ L.zor=u;L.k=u*.85;L.u=0;L.speed=L.hiz*(1+.85*u**.9);L.has=.85+.5*u;
  L.gap=L.speed*(1-L.akis)*(2.45-1.55*u)/(c==='kalabalik'?1.22:1);
- L.curve=L.viraj*Math.min(1,.12+u*1.1)*(c==='viraj'?1.9:1);
+ L.curve=L.viraj*Math.min(1,.12+u*1.1)*(c==='viraj'?1.9:1);L.vir=c==='viraj'?1:0;
  L.ruzgar=c==='ruzgar'?.55+.75*u:c==='buyuk'?.35+.45*u:0;
  L.cift=L.b<5?0:.06+.55*u;L.git=1+.6*u;return L};
 const bolum=(w,b)=>{const d=DUNYA[w],i=b-1,t=i/(BOLUM-1),y=d.yer.length,c=cesit(b),[h0,h1]=HEDEF[d.tur],s=Math.floor(i/3);

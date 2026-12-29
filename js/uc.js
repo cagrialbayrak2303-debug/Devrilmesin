@@ -1,9 +1,9 @@
 /* 3D sahne (three.js). Kuralları bilmez: oyun.js'in g durumunu okur ve çizer. Modeller modeller.js'te.
    Dengo hep z=0'da durur, dünya ona doğru akar. Cihaz açamazsa oyun 2D çizime döner. */
-import * as M3 from './modeller.js?v=25';
-import * as C from './cevre.js?v=25';
-import * as E from './efekt.js?v=25';
-import * as GK from './gok.js?v=25';
+import * as M3 from './modeller.js?v=26';
+import * as C from './cevre.js?v=26';
+import * as E from './efekt.js?v=26';
+import * as GK from './gok.js?v=26';
 const {T,PI,clamp,hash,cy,to,FR,KAT}=M3;
 /* Her yerin görünüşü. yan: yolun iki yanına dizilen parçalar, sag: varsa sağ yanın parçaları, boy: parça boyu */
 const S4=f=>[0,1,2,3].map(i=>()=>f(i));
@@ -144,7 +144,7 @@ export function kur(cv){
   if(g.fir>0&&!san&&!o.calm)for(const e of[-1,1]){const X=g.x+e*.17,Y=yk0+.2,Z0=(tur==='kasa'?1.25:0)+.25;for(let i=Math.floor(dt*70+Math.random());i>0;i--)DU.sac(1,X,Y,Z0+Math.random()*.3,{g:.08,h:.5,y:.5,o:.24,s:.2,p:1.6,z:5,r:AT[Math.floor(Math.random()*3)]});if(Math.random()<dt*22)KV.sac(1,X,Y,Z0+.7,4,2,.35);if(!az&&Math.random()<dt*14)DU.sac(1,X,Y+.1,Z0+1.3,{g:.2,h:1.2,y:1.9,o:.7,s:.26,p:.5,r:IS[Math.floor(Math.random()*2)]});HL.ekle(X,Y,Z0+.35,.6,FI,.3)}
   /* bitiş: Dengo sandığın yanında sevinir */
   if(san){for(const k of[...aktif.keys()])ver(k);const z=o.calm||!g.rek?0:Math.abs(Math.sin(t*7))*.22*(san>.6?1:0);DG.position.set(-1.35,z,.1);DG.rotation.y=.2;DG.u.rotation.set(0,0,0);arc.visible=tepsi.visible=false;for(const[i,e]of[[0,-1],[1,1]]){DG.b[i].rotation.set(0,0,0);g.rek?DG.k[i].rotation.set(0,0,e*(san>.6?2.5+Math.sin(t*14)*.2:.3)):DG.k[i].rotation.set(san>.5?-.55:0,0,e*(san>.5?.72+Math.sin(t*2.2)*.07:.3))}sandikCiz(g,dt,o.calm)}else{DG.rotation.y=PI;if(SD)SD.g.visible=false}
-  tepsi.scale.setScalar(tur==='pasta'?.86:.9);tepsi.rotation.set(-.08,0,clamp(g.l,-1.3,1.3)*(tur==='pasta'?.3:.46));SM.visible=tasir&&!san;DG.updateMatrixWorld(true);arc.updateMatrixWorld(true);
+  tepsi.scale.setScalar(tur==='pasta'?.86:.9);tepsi.rotation.set(-.08,0,clamp(g.l,-1.3,1.3)*(tur==='pasta'?.3:.46)-yat);SM.visible=tasir&&!san;DG.updateMatrixWorld(true);arc.updateMatrixWorld(true);
   /* eller: tepside kenarı, el arabasında kolu, pakette tahtanın kulpunu tutar */
   kM.copy(DG.u.matrixWorld).invert();for(const k of TK){const v=!san;k.a.visible=k.b.visible=k.h.visible=v;if(!v)continue;
    if(tasir){kH.set(k.e*.955,.025,-.2).applyMatrix4(tepsi.matrix);tut(k,1,0,tepsi.quaternion)}
@@ -154,7 +154,7 @@ export function kur(cv){
   /* yükler: taşınan, yolda duran, savrulan */
   let n=0;const ekle=(m,r=0)=>{if(n>=NC)return;U.a.setMatrixAt(n,m);if(U.b){U.b.setMatrixAt(n,m);if(U.r)U.b.setColorAt(n,RN[r%5])}n++},hedef=V;
   if(tur==='cay'){const N=Math.min(n0,34),s=Math.min(.98,3.05/Math.sqrt(Math.max(N,1)));for(let i=0;i<N;i++){const r=N<2?0:.8*Math.sqrt((i+.35)/N),a=i*2.4,u=i===N-1?1+g.pop*.35:1;ekle(m4.multiplyMatrices(tepsi.matrixWorld,koy(Math.cos(a)*r-g.l*.1,.04,Math.sin(a)*r,s*u)))}hedef.setFromMatrixPosition(tepsi.matrixWorld)}
-  else if(kule){const mt=tur==='motor',bh=Math.min(mt?.27:.43,(mt?2.35:2.5)/Math.max(n0,1)),bs=mt?.64:.86,y0=mt?yk0+1.21:g.h*1.75+1.06,z0=mt?-.82:-.35,LH=Math.max(n0,1)*bh;for(let i=0;i<n0&&i<60;i++){const q=(i+1)/Math.max(n0,3),u=i===n0-1?1+g.pop*.2:1;ekle(koy(g.x+g.l*Math.max(LH,1.2)*.42*q**1.6+yat*1.1,y0+i*bh,z0,u*bs,0,-g.l*.42*q-yat*.5,(hash(i)-.5)*.12,u*bh/(mt?.3:.5)),g.st[i])}hedef.set(g.x,y0+LH,z0)}
+  else if(kule){const mt=tur==='motor',bh=Math.min(mt?.27:.43,(mt?2.35:2.5)/Math.max(n0,1)),bs=mt?.64:.86,y0=mt?yk0+1.21:g.h*1.75+1.06,z0=mt?-.82:-.35,LH=Math.max(n0,1)*bh;for(let i=0;i<n0&&i<60;i++){const q=(i+1)/Math.max(n0,3),u=i===n0-1?1+g.pop*.2:1;ekle(koy(g.x+g.l*Math.max(LH,1.2)*.42*q**1.6,y0+i*bh,z0,u*bs,0,-g.l*.42*q,(hash(i)-.5)*.12,u*bh/(mt?.3:.5)),g.st[i])}hedef.set(g.x,y0+LH,z0)}
   else hedef.setFromMatrixPosition(tepsi.matrixWorld);
   const hx=hedef.x,hy=hedef.y,hz=hedef.z;
   for(let i=0,y=.04;i<4;i++){const m=kat[i];m.visible=tur==='pasta'&&!g.bitti;if(m.visible){/* her kat altındakinin üstünde durur: ondan biraz kayar, biraz yatar, havada kalmaz */D.position.set(i?-g.l*.045:0,y,0);D.rotation.set(0,0,i?g.l*.05:0);D.scale.setScalar(1);D.updateMatrix();m.matrixAutoUpdate=false;m.matrix.multiplyMatrices(i?kat[i-1].matrix:tepsi.matrixWorld,D.matrix);y=KAT[i][1]-.025}kup[i].visible=false}
