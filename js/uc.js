@@ -1,9 +1,9 @@
 /* 3D sahne (three.js). Kuralları bilmez: oyun.js'in g durumunu okur ve çizer. Modeller modeller.js'te.
    Dengo hep z=0'da durur, dünya ona doğru akar. Cihaz açamazsa oyun 2D çizime döner. */
-import * as M3 from './modeller.js?v=23';
-import * as C from './cevre.js?v=23';
-import * as E from './efekt.js?v=23';
-import * as GK from './gok.js?v=23';
+import * as M3 from './modeller.js?v=24';
+import * as C from './cevre.js?v=24';
+import * as E from './efekt.js?v=24';
+import * as GK from './gok.js?v=24';
 const {T,PI,clamp,hash,cy,to,FR,KAT}=M3;
 /* Her yerin görünüşü. yan: yolun iki yanına dizilen parçalar, sag: varsa sağ yanın parçaları, boy: parça boyu */
 const S4=f=>[0,1,2,3].map(i=>()=>f(i));
@@ -175,8 +175,13 @@ export function kur(cv){
    else if(e.k==='kaya')a.rotation.y=e.z;else if(e.k==='tabla')a.rotation.y=-.3*Math.sign(e.x||1)}
   /* listeden düşmüş nesne sahnede asılı kalmaz */
   if(!mn)for(const k of[...aktif.keys()])if(k.gor!==t)ver(k);
-  let pk=0;for(const b of g.bits){const ol=b.pasta?KBOY.pasta:KBOY[tur];if(!b.p3){const r=Math.random;b.p3={p:new T.Vector3(hx+(r()-.5)*.8,Math.max(.6,hy-(kule?r()*1.5:-.2)),hz-.2),v:new T.Vector3(Math.sign(b.va||1)*(1.4+r()*2.8),2.4+r()*2.6,-1-r()*2.5),w:new T.Vector3((r()-.5)*9,(r()-.5)*5,-Math.sign(b.va||1)*(3+r()*5)),q:new T.Quaternion()}}const q=b.p3;E.kati(q,dt,ol);
-   const s=clamp((1.6-b.t)*3,0,1);if(b.pasta){if(pk<4){const m=kup[pk++];m.visible=true;m.position.set(0,-ol[1],0).applyQuaternion(q.q).add(q.p);m.quaternion.copy(q.q);m.scale.setScalar(s||.001)}}else{const k=s*(tur==='cay'?1:U.s);D.position.set(0,-ol[1]*(tur==='pasta'?0:1),0).applyQuaternion(q.q).add(q.p);ekle(m4.compose(D.position,q.q,V.set(k,k,k)),b.f)}}
+  let pk=0;for(const b of g.bits){const ol=b.pasta?KBOY.pasta:KBOY[tur];if(!b.p3){/* yük nerede duruyorsa oradan düşer: kule yattığı eğriyle devrilir, üsttekiler daha uzağa savrulur */
+    const r=Math.random,y=b.dir,p=new T.Vector3(),q=new T.Quaternion();let u=.5;
+    if(b.pasta){const k=kat[pk%4];k.matrix.decompose(p,q,D.scale);p.y+=.2;u=(pk%4+1)/4}
+    else if(kule){const mt=tur==='motor',bh=Math.min(mt?.27:.43,(mt?2.35:2.5)/Math.max(b.N,1)),LH=Math.max(b.N,1)*bh;u=(b.i+1)/Math.max(b.N,3);b.sx=(mt?.64:.86)/U.s;b.sy=bh/(mt?.3:.5)/U.s;p.set(g.x+b.l*Math.max(LH,1.2)*.42*u**1.6,(mt?yk0+1.21:g.h*1.75+1.06)+(b.i+.5)*bh,mt?-.82:-.35);D.rotation.set(0,0,-b.l*.42*u);q.setFromEuler(D.rotation)}
+    else{const R=.8*Math.sqrt((b.i+.35)/Math.max(b.N,1)),a=b.i*2.4;p.set(Math.cos(a)*R-b.l*.1,.25,Math.sin(a)*R).applyMatrix4(tepsi.matrixWorld);tepsi.matrixWorld.decompose(D.position,q,D.scale);u=.5+Math.cos(a)*-y*.4}
+    const dv=Math.abs(b.l)>1;b.p3={p,q,v:new T.Vector3(y*(.7+u*(dv?3.4:2.4)+r()*.5),(dv?.2:1.6)+r()*.7,-.5-r()*.9),w:new T.Vector3((r()-.5)*1.6,(r()-.5)*1.4,-y*(1.2+u*2.4+r()))}}const q=b.p3;E.kati(q,dt,ol);
+   const s=clamp((1.6-b.t)*3,0,1);if(b.pasta){if(pk<4){const m=kup[pk++];m.visible=true;m.position.set(0,-ol[1],0).applyQuaternion(q.q).add(q.p);m.quaternion.copy(q.q);m.scale.setScalar(s||.001)}}else{const k=s*(tur==='cay'?1:U.s);D.position.set(0,-ol[1]*(tur==='pasta'?0:1),0).applyQuaternion(q.q).add(q.p);ekle(m4.compose(D.position,q.q,V.set(k*(b.sx||1),k*(b.sy||1),k*(b.sx||1))),b.f)}}
   while(un<3)uy[un++].visible=false;U.a.count=n;U.a.instanceMatrix.needsUpdate=true;if(U.b){U.b.count=n;U.b.instanceMatrix.needsUpdate=true;if(U.b.instanceColor)U.b.instanceColor.needsUpdate=true}PR.count=np;PR.instanceMatrix.needsUpdate=true;hal.count=h;hal.instanceMatrix.needsUpdate=true;
   HL.bit();DP.bit();YI.bit();YS.bit();rn.render(S,cam);
   /* yavaş telefonda önce çözünürlük, sonra süsler, sonra gölge düşer */
